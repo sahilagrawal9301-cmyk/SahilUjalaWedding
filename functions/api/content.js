@@ -1,8 +1,8 @@
 import { isAdmin, json } from "../_lib/auth.js";
 const DEFAULT_CONTENT = {
   welcome: "Together with our families, we invite you to be part of our forever.",
-  couple: { groom:"Sahil Agrawal", bride:"Ujala Bansal", hashtag:"#FromTrekToUS" },
-  parents: { groom:"Deepak Agrawal & Rashmi Agrawal", bride:"Sitaram Bansal & Priti Bansal", groomGrandparents:"Late Ram Bilas Agrawal & Gayatri Devi Agrawal" },
+  couple: { groom:"Sahil Agrawal", bride:"Ujala Bhojania", hashtag:"#FromTrekToUS" },
+  parents: { groom:"Deepak Agrawal & Rashmi Agrawal", bride:"Sitaram Bhojania & Priti Bhojania", groomGrandparents:"Late Ram Bilas Agrawal & Gayatri Devi Agrawal", brideGrandparents:"Biharilal Bhojania & Geeta Devi Bhojania" },
   dates: "10–11 February 2027",
   venue: { name:"Hotel Siddhartha Vilasa", location:"Bhairahawa, Nepal", mapUrl:"https://www.google.com/maps/search/?api=1&query=Hotel+Siddhartha+Vilasa+Bhairahawa+Nepal" },
   events: [
@@ -19,7 +19,14 @@ const DEFAULT_CONTENT = {
 export async function onRequestGet({request,env}) {
   const admin = await isAdmin(request,env);
   const stored = env.CONTENT_KV ? await env.CONTENT_KV.get("wedding-content","json") : null;
-  return json({content:stored || DEFAULT_CONTENT, saved:Boolean(stored), admin});
+  const content=stored || DEFAULT_CONTENT;
+  // Correct legacy saved family details without overwriting other admin edits.
+  const couple={...content.couple};
+  const parents={...content.parents};
+  if(couple.bride==="Ujala Bansal") couple.bride="Ujala Bhojania";
+  if(parents.bride==="Sitaram Bansal & Priti Bansal") parents.bride="Sitaram Bhojania & Priti Bhojania";
+  if(parents.brideGrandparents==null) parents.brideGrandparents=DEFAULT_CONTENT.parents.brideGrandparents;
+  return json({content:{...content,couple,parents}, saved:Boolean(stored), admin});
 }
 export async function onRequestPut({request,env}) {
   if (!(await isAdmin(request,env))) return json({error:"Unauthorized."},401);
