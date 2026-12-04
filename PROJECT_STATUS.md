@@ -6,7 +6,7 @@ Read this file and current index.html before changing anything. Latest explicit 
 
 ## Wedding facts
 - Groom: Sahil Agrawal, son of Deepak Agrawal & Rashmi Agrawal; grandson of Late Ram Bilas Agrawal & Gayatri Devi Agrawal (as in current site).
-- Bride: Ujala Bhojania, daughter of Sitaram Bhojania & Priti Bhojania; granddaughter of Late Biharilal Bhojania & Late Geeta Devi Bhojania. Groom always first.
+- Bride: Ujala Bhojania, daughter of Shyam Sundar Bhojania & Priti Bhojania; granddaughter of Late Biharilal Bhojania & Late Geeta Devi Bhojania. Groom always first.
 - 10–11 February 2027, Hotel Siddhartha Vilasa, Bhairahawa, Nepal.
 - 10 Feb 10 AM: Mayra; 6 PM: Ring Ceremony & Sangeet Night.
 - 11 Feb 10 AM: Haldi Carnival; 6 PM: Varmala & Reception. Local Nepal time.
@@ -105,3 +105,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Updated bride and parents surname to Bhojania; added Granddaughter of Late Biharilal Bhojania & Late Geeta Devi Bhojania beneath parents, matching groom styling. Updated static welcome, API defaults and legacy saved values, and editable admin field. Front cover unchanged. Live deployment verification pending.
 
 - Added Late before both bride grandparents’ names per user request; updated cover interior, API defaults/legacy values and admin fallback. Live verification pending.
+
+- Corrected bride’s father’s name to Shyam Sundar Bhojania in welcome and API, including legacy saved values. Live verification pending.
