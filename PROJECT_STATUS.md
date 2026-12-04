@@ -49,7 +49,7 @@ Question topics and selected meanings reconstructed from prior conversation summ
 
 ## Approved design direction
 Royal Indian/Rajasthani + cinematic experience, real photographs with cinematic effects. Blush palette replaces original maroon: blush #F8EEE9, rose gold #B89559, ivory #FFFAF5, dusty rose #8D5C60; balanced styling. Use separate background, logo, text and interactive elements, not flattened invitation artwork.
-Front page: original wedding-logo.jpeg, palace-background.png, blessings line “With the blessings of the Almighty and our elders”, “We, Sahil and Ujala”, “Invite you to celebrate our wedding”, dates, Enter the celebration, hashtag. Great Vibes, Cormorant Garamond, Cinzel. Slow overlapping reveals, approximately 12 seconds.
+Front page: original wedding-logo.jpeg, palace-background.png, blessings line “With the blessings of the Almighty and our elders”, “We, Sahil and Ujala”, “Invite you to celebrate our wedding”, dates, Enter the celebration, hashtag. Great Vibes, Cormorant Garamond, Cinzel. Slow overlapping reveals, approximately 8.4 seconds (updated timing).
 Interior: visually connected but distinct backgrounds; welcome courtyard approved for implementation; proposed ivory floral couple introduction, romantic garden story, subtle architectural celebrations, champagne ivory gallery, courtyard venue, blush floral RSVP. Remaining section backgrounds are proposals, not final approvals.
 
 ## Implementation status
@@ -81,4 +81,6 @@ Current stage: interior welcome section implemented; refine/confirm welcome befo
 - adfbf8aa5183f7da3eb917e69fb9c8969b514021 — curtains.
 - 8d2e9156b9f3da23df851aa9116a6152b45700fd — courtyard welcome.
 
-- 49fb0a2597202b253baa51b7ed8f1b49e7734742 — earlier logo reveal (1.1s after page start, 0.6s after curtains begin); other timings unchanged. Pending live review.
+- 49fb0a2597202b253baa51b7ed8f1b49e7734742 — earlier logo reveal (1.1s after page start, 0.6s after curtains begin); other timings unchanged at that commit. Pending live review.
+
+- 14b109bdc889e1f6e81aa54b44f0171e3fc6c3b2 — accelerated overlapping front-cover text: blessings 2.0s, names 2.9s, invitation 3.8s, date/rule 4.7s, button/hashtag 5.6s; complete 8.4s. Curtain and logo timing unchanged. Pending live review.
