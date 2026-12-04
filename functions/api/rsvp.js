@@ -7,6 +7,8 @@ export async function onRequestPost({request,env}) {
   try {
     const upstream=await fetch(env.RSVP_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({choice,submittedAt:new Date().toISOString(),source:"Sahil & Ujala wedding invitation",token:env.RSVP_WEBHOOK_TOKEN})});
     if (!upstream.ok) return json({error:"We could not save your response. Please try again later."},502);
+    const result = await upstream.json().catch(() => null);
+    if (!result || result.ok !== true) return json({error:"The RSVP service did not confirm that your response was saved."},502);
     return json({ok:true});
   } catch { return json({error:"We could not reach RSVP storage. Please try again later."},502); }
 }
