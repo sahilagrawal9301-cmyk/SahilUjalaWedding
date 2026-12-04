@@ -172,7 +172,7 @@
    <div class="names couple-amp" aria-label="and">&amp;</div>
    <div class="names" id="brideName">Ujala Bhojania</div>
    <div class="parents" >Daughter of<br><span id="brideParents">Sitaram Bhojania &amp; Priti Bhojania</span></div>
-   <div class="parents" id="brideGrandparentsBlock">Granddaughter of<br><span id="brideGrandparents">Biharilal Bhojania &amp; Geeta Devi Bhojania</span></div>
+   <div class="parents" id="brideGrandparentsBlock">Granddaughter of<br><span id="brideGrandparents">Late Biharilal Bhojania &amp; Late Geeta Devi Bhojania</span></div>
   </div>
   <div class="rule"></div><div class="eyebrow">Counting down to forever</div>
   <div class="countdown" aria-live="polite">
@@ -282,7 +282,7 @@ async function loadPublishedContent(){
     document.getElementById('welcomeCopy').textContent=c.welcome||'';
     document.getElementById('groomParents').textContent=(c.parents?.groom||'Deepak Agrawal & Rashmi Agrawal');
     document.getElementById('brideParents').textContent=(c.parents?.bride||'Sitaram Bhojania & Priti Bhojania');
-    const brideGrandparents=c.parents?.brideGrandparents??'Biharilal Bhojania & Geeta Devi Bhojania';
+    const brideGrandparents=c.parents?.brideGrandparents??'Late Biharilal Bhojania & Late Geeta Devi Bhojania';
     document.getElementById('brideGrandparents').textContent=brideGrandparents;
     document.getElementById('brideGrandparentsBlock').classList.toggle('hidden',!brideGrandparents);
     const grandparents=c.parents?.groomGrandparents??'Late Ram Bilas Agrawal & Gayatri Devi Agrawal';
