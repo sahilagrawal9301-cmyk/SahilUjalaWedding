@@ -2,7 +2,7 @@ import { isAdmin, json } from "../_lib/auth.js";
 const DEFAULT_CONTENT = {
   welcome: "Together with our families, we invite you to be part of our forever.",
   couple: { groom:"Sahil Agrawal", bride:"Ujala Bhojania", hashtag:"#FromTrekToUS" },
-  parents: { groom:"Deepak Agrawal & Rashmi Agrawal", bride:"Sitaram Bhojania & Priti Bhojania", groomGrandparents:"Late Ram Bilas Agrawal & Gayatri Devi Agrawal", brideGrandparents:"Late Biharilal Bhojania & Late Geeta Devi Bhojania" },
+  parents: { groom:"Deepak Agrawal & Rashmi Agrawal", bride:"Shyam Sundar Bhojania & Priti Bhojania", groomGrandparents:"Late Ram Bilas Agrawal & Gayatri Devi Agrawal", brideGrandparents:"Late Biharilal Bhojania & Late Geeta Devi Bhojania" },
   dates: "10–11 February 2027",
   venue: { name:"Hotel Siddhartha Vilasa", location:"Bhairahawa, Nepal", mapUrl:"https://www.google.com/maps/search/?api=1&query=Hotel+Siddhartha+Vilasa+Bhairahawa+Nepal" },
   events: [
@@ -24,7 +24,7 @@ export async function onRequestGet({request,env}) {
   const couple={...content.couple};
   const parents={...content.parents};
   if(couple.bride==="Ujala Bansal") couple.bride="Ujala Bhojania";
-  if(parents.bride==="Sitaram Bansal & Priti Bansal") parents.bride="Sitaram Bhojania & Priti Bhojania";
+  if(parents.bride==="Sitaram Bansal & Priti Bansal" || parents.bride==="Sitaram Bhojania & Priti Bhojania") parents.bride="Shyam Sundar Bhojania & Priti Bhojania";
   if(parents.brideGrandparents==null || parents.brideGrandparents==='Biharilal Bhojania & Geeta Devi Bhojania') parents.brideGrandparents=DEFAULT_CONTENT.parents.brideGrandparents;
   return json({content:{...content,couple,parents}, saved:Boolean(stored), admin});
 }
