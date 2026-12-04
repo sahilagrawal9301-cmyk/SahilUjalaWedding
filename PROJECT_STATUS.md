@@ -107,3 +107,6 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Added Late before both bride grandparents’ names per user request; updated cover interior, API defaults/legacy values and admin fallback. Live verification pending.
 
 - Corrected bride’s father’s name to Shyam Sundar Bhojania in welcome and API, including legacy saved values. Live verification pending.
+
+## RSVP removed — 4 December 2026
+- User superseded earlier RSVP choices: removed entire guest RSVP section, navigation link, styles and submission handler; removed admin RSVP toggle and disabled content flag. Existing backend endpoint and historical responses retained, not exposed on invitation. Venue and footer unchanged. Live deployment verification pending.
