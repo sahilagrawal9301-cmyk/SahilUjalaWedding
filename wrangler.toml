@@ -1,0 +1,5 @@
+name = "sahil-ujala-wedding"
+compatibility_date = "2026-12-04"
+pages_build_output_dir = "."
+# In Cloudflare Pages dashboard, bind a KV namespace with variable name CONTENT_KV.
+# Configure ADMIN_PASSWORD, SESSION_SECRET and RSVP_WEBHOOK_URL as encrypted environment variables.
