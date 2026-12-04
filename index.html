@@ -140,7 +140,7 @@ async function loadPublishedContent(){
     renderStory(c.story);
     renderEvents(c.events);
     renderGallery(c.gallery);
-    if(c.musicUrl&&/^https:\/\//i.test(c.musicUrl)){const audio=document.getElementById('weddingAudio');audio.src=c.musicUrl;document.getElementById('musicPlayer').classList.remove('hidden');}
+    if(c.musicUrl&&/^https:\/\//i.test(c.musicUrl)){const audio=document.getElementById('weddingAudio');audio.src=c.musicUrl;document.getElementById('musicPlayer').classList.remove('hidden');if(!document.getElementById('invitation').classList.contains('hidden'))audio.play().catch(()=>{});}
     document.getElementById('venueName').textContent=c.venue?.name||'';
     document.getElementById('venueLocation').textContent=c.venue?.location||'';
     const mapUrl=c.venue?.mapUrl||'';
