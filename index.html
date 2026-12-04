@@ -112,7 +112,26 @@
 @keyframes curtain-right{0%{transform:translateX(0) scaleX(1);opacity:1;visibility:visible}65%{opacity:1}99%{visibility:visible}100%{transform:translateX(105%) scaleX(.65);opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.intro .palace-curtain{display:none}}
 
+
+/* Courtyard welcome */
+#welcome{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;background:#f8e7dc}
+#welcome:before{content:"";position:absolute;inset:0;z-index:-2;background:url('./palace-courtyard.png') center center/cover no-repeat;animation:courtyard-arrive 3.5s ease-out both}
+#welcome:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(255,246,233,.91) 0%,rgba(255,246,233,.79) 30%,rgba(255,246,233,.25) 62%,transparent 85%),linear-gradient(0deg,#f8e7dc 0%,transparent 12%)}
+#welcome .inner{position:relative;color:#57362f}
+#welcome h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+#welcome .names{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400}
+#welcome .parents,#welcome .copy{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+#welcome .inner>*{animation:soft-cover-rise 2.2s ease-out both}
+#welcome .inner>:nth-child(1),#welcome .inner>:nth-child(2){animation-delay:.3s}
+#welcome .inner>:nth-child(3),#welcome .inner>:nth-child(4){animation-delay:.7s}
+#welcome .couple-stack{animation-delay:1.2s}
+#welcome .inner>:nth-child(n+6){animation-delay:1.8s}
+@keyframes courtyard-arrive{from{transform:scale(1.045);opacity:.3}to{transform:scale(1);opacity:1}}
+@media(max-width:600px){#welcome:after{background:radial-gradient(ellipse at center,rgba(255,246,233,.94),rgba(255,246,233,.79) 50%,rgba(255,246,233,.25) 100%),linear-gradient(0deg,#f8e7dc,transparent 12%)}}
+@media(prefers-reduced-motion:reduce){#welcome:before,#welcome .inner>*{animation:none}}
+
 </style>
+<link rel="preload" as="image" href="./palace-courtyard.png">
 </head>
 <body>
 <section class="intro" id="intro">
