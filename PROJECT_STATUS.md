@@ -95,3 +95,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 ## Front cover background refinement — 4 December 2026
 - User approved revised palace artwork with both embedded wooden half-doors removed and surrounding architecture reconstructed. Preserve existing curtain animation, logo, text, reveal timings and interior background.
 - Approved image generated; replacement of palace-background.png in repository pending manual binary upload and live verification.
+
+- Replacement uploaded in commit 8a5b1367a3067cbe4b209b114b9d2f6df379510b; current repository PNG fetched and visually verified door-free. Live deployment/browser cache verification pending. No HTML or animation changes.
