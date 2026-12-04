@@ -15,7 +15,7 @@
 <script>
 const $=id=>document.getElementById(id);
 async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{"Content-Type":"application/json",...(opts.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||"Request failed ("+r.status+")");return d}
-async function load(){const d=await api("/api/content");$("content").value=JSON.stringify(d.content,null,2);$("loginPanel").classList.add("hidden");$("editor").classList.remove("hidden");}
+async function load(){const d=await api("/api/content");if(!d.admin)return false;$("content").value=JSON.stringify(d.content,null,2);$("loginPanel").classList.add("hidden");$("editor").classList.remove("hidden");return true;}
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginStatus").textContent="Signing in…";try{await api("/api/admin/login",{method:"POST",body:JSON.stringify({password:$("password").value})});await load()}catch(err){$("loginStatus").textContent=err.message}});
 $("save").addEventListener("click",async()=>{const s=$("editorStatus");try{const content=JSON.parse($("content").value);await api("/api/content",{method:"PUT",body:JSON.stringify({content})});s.textContent="Saved successfully."}catch(e){s.textContent=e instanceof SyntaxError?"The JSON has a syntax error. Please correct it and try again.":e.message}});
 $("reload").addEventListener("click",async()=>{try{await load();$("editorStatus").textContent="Latest saved content loaded."}catch(e){$("editorStatus").textContent=e.message}});
