@@ -97,3 +97,6 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Approved image generated; replacement of palace-background.png in repository pending manual binary upload and live verification.
 
 - Replacement uploaded in commit 8a5b1367a3067cbe4b209b114b9d2f6df379510b; current repository PNG fetched and visually verified door-free. Live deployment/browser cache verification pending. No HTML or animation changes.
+
+## Front cover typography — 4 December 2026
+- Increased responsive front-page font sizes: blessings 20–28px, names 42–72px, invitation 14–18px, date 26–38px, entry button 12–16px, hashtag 23px. Widened cover text container to accommodate larger type. Existing fonts, logo, background, animation timing and interior unchanged. Commit 351aed022340f24a67c58342c47b09a7411655f1. Pending live desktop/mobile visual review.
