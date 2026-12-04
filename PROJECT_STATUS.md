@@ -91,3 +91,7 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Pic7 welcome portrait approved and implemented in 59673c1b011e2bca74924bf48d69c3786cf4a57c. Antique gold arch, original 2:3 image, responsive sizing, scroll-triggered fade/rise, reduced-motion support. Other photo allocations remain proposals. Pending live visual review.
 
 - Reverted Pic7 welcome portrait at user request in d4a50f02dd1b3882dfac79af7d3fcdcee312b273. Placement felt odd; original courtyard welcome restored. All eight photo files retained. TO REVISIT: decide couple photo placement and framing later; do not implement proposed allocations until approved.
+
+## Front cover background refinement — 4 December 2026
+- User approved revised palace artwork with both embedded wooden half-doors removed and surrounding architecture reconstructed. Preserve existing curtain animation, logo, text, reveal timings and interior background.
+- Approved image generated; replacement of palace-background.png in repository pending manual binary upload and live verification.
