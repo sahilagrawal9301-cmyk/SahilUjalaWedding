@@ -67,7 +67,7 @@
   <div class="eyebrow">Kindly respond</div><h2>Will you join us?</h2><p class="copy">Your presence will make our celebration even more special.</p>
   <div class="rsvp-options"><button class="btn filled" data-choice="Attending">Joyfully attending</button><button class="btn" data-choice="Unable to attend">Unable to attend</button></div>
   <div class="rsvp-note" id="rsvp-note" aria-live="polite"></div>
-  <p class="small">Please note: RSVP responses are not connected to a storage service yet.</p>
+  <p class="small">Your response is anonymous. No name or guest count is collected.</p>
  </div></section>
  <footer class="footer"><div class="ornament">✧ ❦ ✧</div><h2>Forever starts here.</h2><div class="names" style="font-size:38px">Sahil <span class="amp">&</span> Ujala</div><p class="hashtag">#FromTrekToUS</p><div class="rule"></div>
   <button class="btn" id="share">Share invitation</button> <button class="btn" id="print">Save as PDF</button>
@@ -80,7 +80,7 @@ enter.addEventListener('click',()=>{document.getElementById('intro').classList.a
 const target=new Date('2027-02-10T10:00:00+05:45').getTime();
 function tick(){let d=Math.max(0,target-Date.now());const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));}
 tick();setInterval(tick,1000);
-document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('rsvp-note').textContent='Thank you for letting us know: '+b.dataset.choice+'. Please contact the hosts directly to confirm your response.';}));
+document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',async()=>{const note=document.getElementById('rsvp-note');document.querySelectorAll('[data-choice]').forEach(x=>x.disabled=true);note.textContent='Submitting your response…';try{const r=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:b.dataset.choice})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Unable to save your response.');note.textContent='Thank you. Your response has been recorded: '+b.dataset.choice+'.';}catch(e){note.textContent=e.message+' You may contact the hosts directly.';}finally{document.querySelectorAll('[data-choice]').forEach(x=>x.disabled=false);}}));
 document.getElementById('share').addEventListener('click',async()=>{const data={title:'Sahil & Ujala — Wedding Invitation',text:'Join us on 10–11 February 2027 in Bhairahawa, Nepal. #FromTrekToUS',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Invitation link copied.');}}catch(e){}});
 document.getElementById('print').addEventListener('click',()=>window.print());
 </script>
