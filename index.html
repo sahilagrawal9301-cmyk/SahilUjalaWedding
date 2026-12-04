@@ -50,6 +50,26 @@
 @keyframes cover-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:620px){.intro{padding:16px 18px}.intro .palace-scene{background-size:100% 100%}.intro .palace-scene:after{background:radial-gradient(ellipse 48% 60% at 50% 50%,rgba(255,247,234,.95),rgba(255,247,234,.73) 65%,transparent 100%)}.intro .arch{padding:8px 14px}.intro .wedding-logo{width:min(100%,270px,35svh)}.intro .sub{max-width:250px}}
 @media(prefers-reduced-motion:reduce){.intro *, .intro .palace-scene{animation:none!important;transition:none!important}}
+
+/* Opening gates: independent hinged leaves, followed by the invitation reveal. */
+.intro .palace-scene{animation:none}
+.intro .palace-door{display:block;width:50.1%;z-index:4;top:0;bottom:0;border:8px double #d9b477;background:linear-gradient(90deg,#482b20aa,transparent 18%,transparent 82%,#482b20aa),repeating-linear-gradient(90deg,#795039 0,#986842 12px,#8a5938 24px);box-shadow:inset 0 0 45px #352017aa;backface-visibility:hidden;animation:gate-left 2s .5s cubic-bezier(.55,.05,.25,1) both}
+.intro .palace-door.right{animation-name:gate-right}
+.intro .palace-door:before{content:"";position:absolute;inset:5% 9%;border:5px double #d6ae68;border-radius:48% 48% 5px 5px / 20% 20% 5px 5px;box-shadow:inset 0 0 0 12px #6b422c,inset 0 0 0 14px #c49a59}
+.intro .palace-door:after{content:"❦";font-size:clamp(40px,9vw,110px);color:#e5c181}
+@keyframes gate-left{0%{transform:rotateY(0);visibility:visible}99%{visibility:visible}100%{transform:rotateY(-100deg);visibility:hidden}}
+@keyframes gate-right{0%{transform:rotateY(0);visibility:visible}99%{visibility:visible}100%{transform:rotateY(100deg);visibility:hidden}}
+.intro .wedding-logo{animation:logo-reveal 1s 2.5s both}
+.intro .arch .eyebrow{animation:cover-rise .8s 3.5s both;line-height:1.6}
+.intro .intro-inviting{animation:cover-rise .7s 4.3s both}
+.intro .sub{animation:cover-rise .7s 5s both}
+.intro .rule,.intro .date{animation:cover-rise .5s 5.7s both}
+.intro .btn.filled,.intro .tag{animation:cover-rise .8s 6.2s both}
+.intro .btn.filled{visibility:hidden;animation-name:cover-button}
+@keyframes cover-button{from{visibility:visible;opacity:0;transform:translateY(12px)}to{visibility:visible;opacity:1;transform:none}}
+.intro.entering .arch{transition:opacity .8s,transform .8s}
+@media(prefers-reduced-motion:reduce){.intro .palace-door{display:none}.intro .btn.filled{visibility:visible}}
+
 </style>
 </head>
 <body>
@@ -57,9 +77,9 @@
  <div class="palace-scene" aria-hidden="true"></div>
  <div class="palace-door left" aria-hidden="true"></div><div class="palace-door right" aria-hidden="true"></div><div class="palace-petals" aria-hidden="true"><i class="spark" style="--x:0%;--w:8px;--t:9s;--d:-0s"></i><i class="" style="--x:37%;--w:9px;--t:10s;--d:-1s"></i><i class="" style="--x:74%;--w:10px;--t:11s;--d:-2s"></i><i class="spark" style="--x:11%;--w:11px;--t:12s;--d:-3s"></i><i class="" style="--x:48%;--w:12px;--t:13s;--d:-4s"></i><i class="" style="--x:85%;--w:13px;--t:14s;--d:-5s"></i><i class="spark" style="--x:22%;--w:14px;--t:15s;--d:-6s"></i><i class="" style="--x:59%;--w:15px;--t:16s;--d:-7s"></i><i class="" style="--x:96%;--w:16px;--t:9s;--d:-8s"></i><i class="spark" style="--x:33%;--w:8px;--t:10s;--d:-9s"></i><i class="" style="--x:70%;--w:9px;--t:11s;--d:-10s"></i><i class="" style="--x:7%;--w:10px;--t:12s;--d:-11s"></i><i class="spark" style="--x:44%;--w:11px;--t:13s;--d:-0s"></i><i class="" style="--x:81%;--w:12px;--t:14s;--d:-1s"></i><i class="" style="--x:18%;--w:13px;--t:15s;--d:-2s"></i><i class="spark" style="--x:55%;--w:14px;--t:16s;--d:-3s"></i><i class="" style="--x:92%;--w:15px;--t:9s;--d:-4s"></i><i class="" style="--x:29%;--w:16px;--t:10s;--d:-5s"></i><i class="spark" style="--x:66%;--w:8px;--t:11s;--d:-6s"></i><i class="" style="--x:3%;--w:9px;--t:12s;--d:-7s"></i><i class="" style="--x:40%;--w:10px;--t:13s;--d:-8s"></i><i class="spark" style="--x:77%;--w:11px;--t:14s;--d:-9s"></i><i class="" style="--x:14%;--w:12px;--t:15s;--d:-10s"></i><i class="" style="--x:51%;--w:13px;--t:16s;--d:-11s"></i></div>
  <div class="arch">
-  <div class="eyebrow">Together with our families</div>
   <h1 id="coupleIntro" class="visually-hidden">Sahil &amp; Ujala</h1>
   <img class="wedding-logo" src="./wedding-logo.jpeg" alt="Sahil &amp; Ujala — US Forever wedding emblem" width="1024" height="1024" fetchpriority="high">
+  <div class="eyebrow">With the blessings of the Almighty and our elders</div>
   <div class="intro-inviting">We, Sahil and Ujala</div>
   <div class="sub">Invite you to celebrate our wedding</div>
   <div class="rule"></div>
