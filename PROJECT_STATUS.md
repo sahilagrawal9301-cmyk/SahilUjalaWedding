@@ -87,3 +87,5 @@ Current stage: interior welcome section implemented; refine/confirm welcome befo
 
 ## Couple photographs — 4 December 2026
 All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos/Pic8.jpeg. Pic7 is portrait; others landscape. Proposed allocation (not yet approved or implemented): Pic7 boat ride in gold arch frame between welcome message and family introduction; Pic1 outdoor white outfits, Pic2 picnic, Pic3 playful cafe and Pic5 cafe conversation for Our Story (illustrative, not documentary evidence of specific milestones); Pic4 outdoor laughter and Pic8 garden embrace for gallery; Pic6 black outfits hand kiss for closing. All eight may feature in slideshow. Await layout approval. No website code changed.
+
+- Pic7 welcome portrait approved and implemented in 59673c1b011e2bca74924bf48d69c3786cf4a57c. Antique gold arch, original 2:3 image, responsive sizing, scroll-triggered fade/rise, reduced-motion support. Other photo allocations remain proposals. Pending live visual review.
