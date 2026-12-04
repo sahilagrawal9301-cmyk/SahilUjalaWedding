@@ -30,10 +30,11 @@
   <p class="copy" id="welcomeCopy">Together with our families, we invite you to be part of our forever.</p>
   <div class="couple-stack" id="coupleNames">
    <div class="names" id="groomName">Sahil Agrawal</div>
-   <div class="parents" id="groomParents">Son of Deepak &amp; Rashmi Agrawal</div>
+   <div class="parents" >Son of<br><span id="groomParents">Deepak Agrawal &amp; Rashmi Agrawal</span></div>
+   <div class="parents" id="grandparentsBlock">Grandson of<br><span id="groomGrandparents">Late Ram Bilas Agrawal &amp; Gayatri Devi Agrawal</span></div>
    <div class="names couple-amp" aria-label="and">&amp;</div>
    <div class="names" id="brideName">Ujala Bansal</div>
-   <div class="parents" id="brideParents">Daughter of Sitaram &amp; Priti Bansal</div>
+   <div class="parents" >Daughter of<br><span id="brideParents">Sitaram Bansal &amp; Priti Bansal</span></div>
   </div>
   <div class="rule"></div><div class="eyebrow">Counting down to forever</div>
   <div class="countdown" aria-live="polite">
@@ -141,8 +142,11 @@ async function loadPublishedContent(){
     document.getElementById('groomName').textContent=groom;
     document.getElementById('brideName').textContent=bride;
     document.getElementById('welcomeCopy').textContent=c.welcome||'';
-    document.getElementById('groomParents').textContent='Son of '+(c.parents?.groom||'Deepak & Rashmi Agrawal');
-    document.getElementById('brideParents').textContent='Daughter of '+(c.parents?.bride||'Sitaram & Priti Bansal');
+    document.getElementById('groomParents').textContent=(c.parents?.groom||'Deepak Agrawal & Rashmi Agrawal');
+    document.getElementById('brideParents').textContent=(c.parents?.bride||'Sitaram Bansal & Priti Bansal');
+    const grandparents=c.parents?.groomGrandparents??'Late Ram Bilas Agrawal & Gayatri Devi Agrawal';
+    document.getElementById('groomGrandparents').textContent=grandparents;
+    document.getElementById('grandparentsBlock').classList.toggle('hidden',!grandparents);
     document.getElementById('dateIntro').textContent=c.dates||'10–11 February 2027';
     renderStory(c.story);
     renderEvents(c.events);
