@@ -84,3 +84,6 @@ Current stage: interior welcome section implemented; refine/confirm welcome befo
 - 49fb0a2597202b253baa51b7ed8f1b49e7734742 — earlier logo reveal (1.1s after page start, 0.6s after curtains begin); other timings unchanged at that commit. Pending live review.
 
 - 14b109bdc889e1f6e81aa54b44f0171e3fc6c3b2 — accelerated overlapping front-cover text: blessings 2.0s, names 2.9s, invitation 3.8s, date/rule 4.7s, button/hashtag 5.6s; complete 8.4s. Curtain and logo timing unchanged. Pending live review.
+
+## Couple photographs — 4 December 2026
+All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos/Pic8.jpeg. Pic7 is portrait; others landscape. Proposed allocation (not yet approved or implemented): Pic7 boat ride in gold arch frame between welcome message and family introduction; Pic1 outdoor white outfits, Pic2 picnic, Pic3 playful cafe and Pic5 cafe conversation for Our Story (illustrative, not documentary evidence of specific milestones); Pic4 outdoor laughter and Pic8 garden embrace for gallery; Pic6 black outfits hand kiss for closing. All eight may feature in slideshow. Await layout approval. No website code changed.
