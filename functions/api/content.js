@@ -2,7 +2,7 @@ import { isAdmin, json } from "../_lib/auth.js";
 const DEFAULT_CONTENT = {
   welcome: "Together with our families, we invite you to be part of our forever.",
   couple: { groom:"Sahil Agrawal", bride:"Ujala Bansal", hashtag:"#FromTrekToUS" },
-  parents: { groom:"Deepak & Rashmi Agrawal", bride:"Sitaram & Priti Bansal" },
+  parents: { groom:"Deepak Agrawal & Rashmi Agrawal", bride:"Sitaram Bansal & Priti Bansal", groomGrandparents:"Late Ram Bilas Agrawal & Gayatri Devi Agrawal" },
   dates: "10–11 February 2027",
   venue: { name:"Hotel Siddhartha Vilasa", location:"Bhairahawa, Nepal", mapUrl:"https://www.google.com/maps/search/?api=1&query=Hotel+Siddhartha+Vilasa+Bhairahawa+Nepal" },
   events: [
