@@ -130,13 +130,6 @@
 @media(max-width:600px){#welcome:after{background:radial-gradient(ellipse at center,rgba(255,246,233,.94),rgba(255,246,233,.79) 50%,rgba(255,246,233,.25) 100%),linear-gradient(0deg,#f8e7dc,transparent 12%)}}
 @media(prefers-reduced-motion:reduce){#welcome:before,#welcome .inner>*{animation:none}}
 
-/* Royal portrait in courtyard welcome */
-#welcome .welcome-portrait{width:min(76vw,300px);margin:32px auto 38px;padding:7px;border:1px solid #b89559;border-radius:50% 50% 5px 5px / 31% 31% 5px 5px;background:linear-gradient(135deg,#fff5df,#c5a16a 48%,#f9e8c7 70%,#b89559);box-shadow:0 12px 35px #69452e35;animation:none}
-.portrait-arch{overflow:hidden;border:2px solid #fff2d6;border-radius:inherit;aspect-ratio:2/3;background:#f8eee9}
-.portrait-arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-#welcome .welcome-portrait.portrait-pending{opacity:0;transform:translateY(18px);transition:opacity 1.5s ease,transform 1.5s ease}
-#welcome .welcome-portrait.portrait-visible{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){#welcome .welcome-portrait.portrait-pending{opacity:1;transform:none;transition:none}}
 </style>
 <link rel="preload" as="image" href="./palace-courtyard.png">
 </head>
@@ -162,7 +155,6 @@
   <div class="eyebrow">With the blessings of the Almighty and our elders</div><div class="ornament">✧ ❦ ✧</div>
   <h2>Two hearts. One beautiful journey.</h2>
   <p class="copy" id="welcomeCopy">Together with our families, we invite you to be part of our forever.</p>
-  <figure class="welcome-portrait"><div class="portrait-arch"><img src="./photos/Pic7.jpeg" alt="The couple smiling together on a boat" width="992" height="1488" loading="lazy" decoding="async"></div></figure>
   <div class="couple-stack" id="coupleNames">
    <div class="names" id="groomName">Sahil Agrawal</div>
    <div class="parents" >Son of<br><span id="groomParents">Deepak Agrawal &amp; Rashmi Agrawal</span></div>
@@ -218,12 +210,6 @@
 </div>
 <script>
 
-const portrait=document.querySelector('.welcome-portrait');
-if(portrait&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- portrait.classList.add('portrait-pending');
- const portraitObserver=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){portrait.classList.add('portrait-visible');portraitObserver.disconnect();}},{threshold:.15});
- portraitObserver.observe(portrait);
-}
 const enter=document.getElementById('enter');
 enter.addEventListener('click',()=>{enter.disabled=true;const intro=document.getElementById('intro');intro.classList.add('entering');const audio=document.getElementById('weddingAudio');if(audio.src)audio.play().catch(()=>{});setTimeout(()=>{intro.classList.add('hidden');document.getElementById('invitation').classList.remove('hidden');window.scrollTo(0,0);},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1000);});
 const target=new Date('2027-02-10T10:00:00+05:45').getTime();
