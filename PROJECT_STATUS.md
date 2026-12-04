@@ -1,0 +1,82 @@
+# Sahil & Ujala — Wedding website project status
+Updated: 4 December 2026. Repository: https://github.com/sahilagrawal9301-cmyk/SahilUjalaWedding
+
+## Continuation instructions
+Read this file and current index.html before changing anything. Latest explicit user decisions override earlier questionnaire answers. Work one section at a time; preserve approved sections. Update this file after significant changes. Do not ask the original questionnaire again. Distinguish committed code from deployed/visually verified behavior.
+
+## Wedding facts
+- Groom: Sahil Agrawal, son of Deepak Agrawal & Rashmi Agrawal; grandson of Late Ram Bilas Agrawal & Gayatri Devi Agrawal (as in current site).
+- Bride: Ujala Bansal, daughter of Sitaram Bansal & Priti Bansal. Groom always first.
+- 10–11 February 2027, Hotel Siddhartha Vilasa, Bhairahawa, Nepal.
+- 10 Feb 10 AM: Mayra; 6 PM: Ring Ceremony & Sangeet Night.
+- 11 Feb 10 AM: Haldi Carnival; 6 PM: Varmala & Reception. Local Nepal time.
+- Hashtag: #FromTrekToUS.
+- Story: met on a group trek with mutual friends, became friends, realised feelings, started dating; approximately 4.5 years together by wedding.
+- No travel/accommodation section; contact details deferred; photos supplied later.
+
+## Original planning questionnaire (28 answers)
+Question topics and selected meanings reconstructed from prior conversation summaries, not a verbatim transcript. All answer codes preserved.
+| Q | Topic | Answer / requirement |
+|---|---|---|
+| 1 | Logo | User to supply original logo (now supplied). |
+| 2 | Opening | A — royal palace gates; later curtains trial, final choice pending. |
+| 3 | Welcome wording | B — Together with our families, we invite you to be part of our forever. |
+| 4 | Music style | C — traditional + cinematic fusion, shehnai, piano, strings/orchestration. |
+| 5 | Hashtag placement | C — opening and closing. |
+| 6 | Countdown | C — royal clock style. |
+| 7 | Event presentation | C — cinematic reveal. |
+| 8 | Event illustrations | A — each event gets its own illustration. |
+| 9 | Animation intensity | C — balanced. |
+| 10 | Device priority | A — mobile-first. |
+| 11 | Entry experience | C — cinematic intro with Enter button. |
+| 12 | Music playback | A — automatic on entry (subject to browser restrictions). |
+| 13 | Additional guest features | Nothing, only RSVP. |
+| 14 | Invitation links | A — common link initially; family-specific links deferred. |
+| 15 | Sharing | C — WhatsApp sharing, copy link, download/save PDF. |
+| 16 | Gallery style | B — cinematic slideshow. |
+| 17 | Gallery content | C — couple photos, pre-wedding memories, short videos. |
+| 18 | Our Story | C — cinematic timeline with photos, captions and transitions. |
+| 19 | Admin users | B — both Sahil and Ujala manage. |
+| 20 | Admin editability | A — everything editable: photos/videos, events, story, welcome text, venue/map, music, RSVP, colours and text. |
+| 21 | Domain preference | B — personalised domain, subject to free cost. |
+| 22 | RSVP format | A — Attending / Unable to attend only. |
+| 23 | Music source | C — royalty-free instrumental initially, replaceable in admin. |
+| 24 | Admin login | B — one shared login for both. |
+| 25 | Preferred domain | sahilwedsujala.com (only if free). |
+| 26 | Budget | Free of cost; use free hosting/subdomain if custom domain costs money. |
+| 27 | Admin URL | Separate private URL, authenticated. |
+| 28 | RSVP storage | A — Google Sheets, response and timestamp; no name or guest count. |
+
+## Approved design direction
+Royal Indian/Rajasthani + cinematic experience, real photographs with cinematic effects. Blush palette replaces original maroon: blush #F8EEE9, rose gold #B89559, ivory #FFFAF5, dusty rose #8D5C60; balanced styling. Use separate background, logo, text and interactive elements, not flattened invitation artwork.
+Front page: original wedding-logo.jpeg, palace-background.png, blessings line “With the blessings of the Almighty and our elders”, “We, Sahil and Ujala”, “Invite you to celebrate our wedding”, dates, Enter the celebration, hashtag. Great Vibes, Cormorant Garamond, Cinzel. Slow overlapping reveals, approximately 12 seconds.
+Interior: visually connected but distinct backgrounds; welcome courtyard approved for implementation; proposed ivory floral couple introduction, romantic garden story, subtle architectural celebrations, champagne ivory gallery, courtyard venue, blush floral RSVP. Remaining section backgrounds are proposals, not final approvals.
+
+## Implementation status
+- Front cover and original logo integrated; palace background uploaded.
+- Inward ornate rosewood doors implemented then replaced with dusty rose silk-effect CSS curtains with champagne gold borders. Current curtains open sideways over 4.5 seconds; logo starts at 2.8s; overlapping text/button reveals. Final door/curtain choice deferred.
+- Latest welcome implementation: palace-courtyard.png, full-height responsive background, radial ivory readability overlay, subtle zoom/fade, staggered welcome/family/countdown reveal and premium fonts. User responded positively. Latest website commit 8d2e9156b9f3da23df851aa9116a6152b45700fd.
+- Existing index.html contains navigation, welcome and family details, countdown, basic story text, event cards, conditional gallery, venue/map, two-option RSVP, footer/share/print, content API integration and optional audio. These are baseline implementations, not all final designs.
+- Repository also contains admin.html, functions/, google-apps-script/, wrangler.toml, README.md, CLOUDFLARE_SETUP.md. Cloudflare deployment intended/used; verify live URL, deployment and backend configuration rather than assuming operational.
+- No live browser verification performed by assistant for latest changes. User has uploaded courtyard asset; code references it. Google Fonts external dependency with fallbacks.
+
+## To revisit later
+1. Front-page opening: palace doors vs curtains; realistic appearance, colours, opening speed, fade and overlap with logo. Keep current curtains until decision.
+2. Fine-tune welcome overlay, framing, mobile crop and animation if needed after live review.
+
+## Next work
+Current stage: interior welcome section implemented; refine/confirm welcome before moving to Our Story. Do not redesign front page without request.
+- Finalise welcome layout and countdown royal clock styling.
+- Build cinematic story timeline when photos supplied.
+- Design individually illustrated cinematic event reveals.
+- Build cinematic photo/video slideshow.
+- Refine venue and RSVP visual sections.
+- Verify sharing options, royalty-free music and playback, private authenticated admin, full editability, Google Sheets response storage, free deployment and mobile/desktop accessibility/performance. Do not expose secrets in repo. A private URL alone is not authentication.
+- Family-specific links and contact details remain deferred.
+
+## Key commits
+- 2d50c3d626871c0e6660c362d8844ea4e03ce1c5 — initial door/reveal animation.
+- 941ddc3b512f66c229c0d13e3cfc92d4051809ab — ornate inward doors.
+- b1a634f89df37a006600df4c92ae4ac66aa6a7a8 — slower overlapping reveal and fonts.
+- adfbf8aa5183f7da3eb917e69fb9c8969b514021 — curtains.
+- 8d2e9156b9f3da23df851aa9116a6152b45700fd — courtyard welcome.
