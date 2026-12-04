@@ -3,7 +3,7 @@
 ## 1. Deploy
 1. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git**.
 2. Select `sahilagrawal9301-cmyk/SahilUjalaWedding` and branch `main`.
-3. Framework preset: **None**. Build command: leave blank. Build output directory: `/` (repository root).
+3. Framework preset: **None**. Build command: leave blank. Build output directory: `.` (repository root).
 4. Deploy. Guest invitation: `/`. Private admin screen: `/admin.html`.
 
 ## 2. Configure admin
