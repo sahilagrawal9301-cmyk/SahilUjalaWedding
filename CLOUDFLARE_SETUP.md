@@ -1,31 +1,40 @@
 # Cloudflare Pages setup
 
-## 1. Deploy the site
+## 1. Deploy
 1. In Cloudflare, open **Workers & Pages → Create → Pages → Connect to Git**.
-2. Select `sahilagrawal9301-cmyk/SahilUjalaWedding` and the `main` branch.
+2. Select `sahilagrawal9301-cmyk/SahilUjalaWedding` and branch `main`.
 3. Framework preset: **None**. Build command: leave blank. Build output directory: `/` (repository root).
-4. Deploy. The public invitation is `/`; the private admin screen is `/admin.html`.
+4. Deploy. Guest invitation: `/`. Private admin screen: `/admin.html`.
 
-## 2. Configure admin access
-In the Pages project, open **Settings → Variables and Secrets → Add**:
-- `ADMIN_PASSWORD`: a strong, unique shared password for Sahil and Ujala.
-- `SESSION_SECRET`: a long random secret (at least 32 random bytes).
+## 2. Configure admin
+In Pages project settings, add encrypted variables:
+- `ADMIN_PASSWORD`: strong, unique shared password.
+- `SESSION_SECRET`: long random secret (at least 32 random bytes).
 
-Add a KV namespace under **Settings → Functions → KV namespace bindings**:
+Create a Cloudflare KV namespace and bind it under **Settings → Functions → KV namespace bindings**:
 - Variable name: `CONTENT_KV`
-- Namespace: create a new namespace, e.g. `sahil-ujala-content`.
+- Namespace: e.g. `sahil-ujala-content`
 
-Redeploy after configuring bindings/secrets. Admin sessions are signed, HTTP-only, Secure, SameSite cookies with an eight-hour expiry. The password and signing secret must never be committed to Git.
+Redeploy after setting variables and binding. Admin sessions use signed, HTTP-only, Secure, SameSite cookies with an eight-hour expiry. Never commit credentials to GitHub.
 
-## 3. RSVP → Google Sheets
-The API accepts only `Attending` or `Unable to attend` and forwards the choice plus an ISO timestamp to `RSVP_WEBHOOK_URL`. Create a Google Apps Script web app that accepts JSON POSTs and appends the values to a spreadsheet, then set its deployment URL as the encrypted `RSVP_WEBHOOK_URL` secret. Keep the Apps Script deployment access and spreadsheet sharing settings appropriately restricted. The endpoint is not live until this variable is configured and tested.
+## 3. Connect RSVP to Google Sheets
+1. Create a Google Sheet for RSVP responses.
+2. Create a Google Apps Script project and paste in `google-apps-script/Code.gs`.
+3. In **Project Settings → Script Properties**, set:
+   - `RSVP_SPREADSHEET_ID`: the spreadsheet ID.
+   - `RSVP_WEBHOOK_TOKEN`: a long random shared token.
+4. Deploy the Apps Script as a web app (execute as you; allow access required for the guest endpoint).
+5. In Cloudflare Pages encrypted variables, set:
+   - `RSVP_WEBHOOK_URL`: the Apps Script deployment URL.
+   - `RSVP_WEBHOOK_TOKEN`: the same token as Script Properties.
 
-Suggested sheet columns: `Submitted At`, `Response`.
+The API accepts only `Attending` or `Unable to attend`, and forwards the choice plus an ISO timestamp. The script appends `Submitted At` and `Response` to the first sheet. Keep the spreadsheet private; the web app should be the only writer. The endpoint is not live until configured and end-to-end tested.
 
-## 4. Content editing
-Open `/admin.html`, sign in, edit the JSON content and save. A KV binding is required for persistence. Gallery items are URL-based at this stage; direct media uploads and a visual drag-and-drop editor are not included yet.
+## 4. Edit content
+Open `/admin.html`, sign in, edit the JSON content and save. The KV binding is required for persistence. Gallery items currently use media URLs; direct uploads and a visual drag-and-drop editor are not included yet.
 
 ## Current limitations
-- The existing public `index.html` is still a static prototype; it does not yet read the saved content API or submit RSVP choices to it.
-- Do not announce that RSVP is saving to Sheets until the Apps Script URL is configured and an end-to-end test succeeds.
-- Do not publish the admin URL as a guest navigation link.
+- The guest page's RSVP buttons now call `/api/rsvp`, but they will report that storage is unavailable until the Apps Script URL and shared token are configured.
+- The guest page does not yet render its text dynamically from the saved content API; the admin content API and editor are in place, but this final public-page binding remains to be built.
+- Hosting, Cloudflare configuration, and Google Sheets integration have not been performed or tested from this repository.
+- Keep `/admin.html` private; do not add it to guest navigation.
