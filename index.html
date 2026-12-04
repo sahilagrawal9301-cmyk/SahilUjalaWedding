@@ -13,10 +13,10 @@
 <section class="intro" id="intro">
  <div class="arch">
   <div class="eyebrow">Together with our families</div>
-  <h1>Sahil <span class="amp">&</span><br>Ujala</h1>
+  <h1 id="coupleIntro">Sahil <span class="amp">&</span><br>Ujala</h1>
   <div class="sub">Invite you to celebrate their wedding</div>
   <div class="rule"></div>
-  <div class="date">10 — 11 February 2027</div>
+  <div class="date" id="dateIntro">10 — 11 February 2027</div>
   <button class="btn filled" id="enter">Enter the celebration</button>
   <div class="tag">#FromTrekToUS</div>
  </div>
@@ -26,10 +26,10 @@
  <section class="section welcome" id="welcome"><div class="inner">
   <div class="eyebrow">With the blessings of the Almighty and our elders</div><div class="ornament">✧ ❦ ✧</div>
   <h2>Two hearts. One beautiful journey.</h2>
-  <p class="copy">Together with our families, we invite you to be part of our forever.</p>
-  <div class="names">Sahil <span class="amp">&</span> Ujala</div>
+  <p class="copy" id="welcomeCopy">Together with our families, we invite you to be part of our forever.</p>
+  <div class="names" id="coupleNames">Sahil <span class="amp">&</span> Ujala</div>
   <div class="rule"></div>
-  <div class="parents"><strong>Son of</strong><br>Deepak & Rashmi Agrawal<br><br><strong>Daughter of</strong><br>Sitaram & Priti Bansal</div>
+  <div class="parents" id="parentNames" style="white-space:pre-line"><strong>Son of</strong><br>Deepak & Rashmi Agrawal<br><br><strong>Daughter of</strong><br>Sitaram & Priti Bansal</div>
   <div class="rule"></div><div class="eyebrow">Counting down to forever</div>
   <div class="countdown" aria-live="polite">
    <div class="time"><strong id="days">—</strong><span>Days</span></div><div class="time"><strong id="hours">—</strong><span>Hours</span></div><div class="time"><strong id="minutes">—</strong><span>Minutes</span></div><div class="time"><strong id="seconds">—</strong><span>Seconds</span></div>
@@ -38,7 +38,7 @@
  </div></section>
  <section class="section story" id="story"><div class="inner">
   <div class="eyebrow">A little bit of us</div><h2>Our Story</h2><div class="ornament">❦</div>
-  <div class="story-text">
+  <div class="story-text" id="storyText">
    <p><em>Some journeys begin with a destination. Ours began on a trek.</em></p>
    <p>What started as a group adventure with common friends soon turned into something neither of us had planned. Somewhere between conversations, laughter and shared moments, two strangers became good friends.</p>
    <p>And before we knew it, friendship blossomed into something more. We discovered feelings for each other, took a chance on love, and began a journey together.</p>
@@ -50,7 +50,7 @@
  </div></section>
  <section class="section events" id="celebrations"><div class="inner">
   <div class="eyebrow">The wedding festivities</div><h2>Celebrations</h2><p class="small">TWO DAYS · FOUR MOMENTS · A LIFETIME OF MEMORIES</p>
-  <div class="event-grid">
+  <div class="event-grid" id="eventGrid">
    <article class="event"><div class="symbol">❧</div><div class="when">10 February 2027 · 10:00 AM</div><h3>Mayra</h3><p>A beautiful celebration of family traditions, blessings and the special bond between loved ones.</p></article>
    <article class="event"><div class="symbol">♫</div><div class="when">10 February 2027 · 6:00 PM</div><h3>Ring Ceremony & Sangeet Night</h3><p>An evening of promises, music, dance and endless celebrations as two hearts come together.</p></article>
    <article class="event"><div class="symbol">✿</div><div class="when">11 February 2027 · 10:00 AM</div><h3>Haldi Carnival</h3><p>A splash of yellow, a whole lot of laughter and beautiful moments filled with love and blessings.</p></article>
@@ -59,9 +59,9 @@
  </div></section>
  <section class="section venue" id="venue"><div class="inner">
   <div class="eyebrow">Where we celebrate</div><h2>The Venue</h2><div class="ornament">⌖</div>
-  <div class="hotel">Hotel Siddhartha Vilasa</div><p>Bhairahawa, Nepal</p>
+  <div class="hotel" id="venueName">Hotel Siddhartha Vilasa</div><p id="venueLocation">Bhairahawa, Nepal</p>
   <p>We look forward to celebrating with you at the same venue for all wedding festivities.</p>
-  <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Siddhartha+Vilasa+Bhairahawa+Nepal" target="_blank" rel="noopener">Get directions</a>
+  <a class="btn" id="mapLink" href="https://www.google.com/maps/search/?api=1&query=Hotel+Siddhartha+Vilasa+Bhairahawa+Nepal" target="_blank" rel="noopener">Get directions</a>
  </div></section>
  <section class="section rsvp" id="rsvp"><div class="inner">
   <div class="eyebrow">Kindly respond</div><h2>Will you join us?</h2><p class="copy">Your presence will make our celebration even more special.</p>
@@ -75,11 +75,65 @@
  </footer>
 </div>
 <script>
+
 const enter=document.getElementById('enter');
 enter.addEventListener('click',()=>{document.getElementById('intro').classList.add('hidden');document.getElementById('invitation').classList.remove('hidden');window.scrollTo(0,0);});
 const target=new Date('2027-02-10T10:00:00+05:45').getTime();
 function tick(){let d=Math.max(0,target-Date.now());const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));}
 tick();setInterval(tick,1000);
+
+function setCouple(el,groom,bride){
+  el.replaceChildren(document.createTextNode(groom+' '));
+  const amp=document.createElement('span');amp.className='amp';amp.textContent='&';
+  el.append(amp,document.createTextNode(' '+bride));
+}
+function renderEvents(events){
+  const grid=document.getElementById('eventGrid'); if(!Array.isArray(events)) return;
+  const symbols=['❧','♫','✿','❀','✧'];
+  grid.replaceChildren();
+  events.forEach((event,i)=>{
+    const article=document.createElement('article');article.className='event';
+    const symbol=document.createElement('div');symbol.className='symbol';symbol.textContent=symbols[i%symbols.length];
+    const when=document.createElement('div');when.className='when';when.textContent=[event.date,event.time].filter(Boolean).join(' · ');
+    const title=document.createElement('h3');title.textContent=event.name||'Celebration';
+    const description=document.createElement('p');description.textContent=event.description||'';
+    article.append(symbol,when,title,description);grid.append(article);
+  });
+}
+function renderStory(story){
+  const box=document.getElementById('storyText');if(typeof story!=='string')return;
+  box.replaceChildren();
+  story.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).forEach((line,i,all)=>{
+    const p=document.createElement('p');
+    if(i===0||i===all.length-1){const em=document.createElement('em');em.textContent=line;p.append(em);}
+    else p.textContent=line;
+    box.append(p);
+  });
+}
+async function loadPublishedContent(){
+  try{
+    const response=await fetch('/api/content',{headers:{'Accept':'application/json'}});
+    if(!response.ok) return;
+    const payload=await response.json();const c=payload.content;if(!c)return;
+    const groom=c.couple?.groom||'Sahil Agrawal',bride=c.couple?.bride||'Ujala Bansal';
+    setCouple(document.getElementById('coupleIntro'),groom,bride);
+    document.getElementById('coupleIntro').append(document.createElement('br'));
+    setCouple(document.getElementById('coupleNames'),groom,bride);
+    document.getElementById('welcomeCopy').textContent=c.welcome||'';
+    document.getElementById('parentNames').textContent='Son of\n'+(c.parents?.groom||'')+'\n\nDaughter of\n'+(c.parents?.bride||'');
+    document.getElementById('dateIntro').textContent=c.dates||'10–11 February 2027';
+    renderStory(c.story);
+    renderEvents(c.events);
+    document.getElementById('venueName').textContent=c.venue?.name||'';
+    document.getElementById('venueLocation').textContent=c.venue?.location||'';
+    const mapUrl=c.venue?.mapUrl||'';
+    if(/^https:\/\//i.test(mapUrl))document.getElementById('mapLink').href=mapUrl;
+    document.querySelectorAll('.tag,.hashtag').forEach(el=>el.textContent=c.couple?.hashtag||'#FromTrekToUS');
+    if(c.rsvpEnabled===false)document.getElementById('rsvp').classList.add('hidden');
+  }catch(error){console.warn('Using invitation defaults; published content could not be loaded.',error);}
+}
+loadPublishedContent();
+
 document.querySelectorAll('[data-choice]').forEach(b=>b.addEventListener('click',async()=>{const note=document.getElementById('rsvp-note');document.querySelectorAll('[data-choice]').forEach(x=>x.disabled=true);note.textContent='Submitting your response…';try{const r=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({choice:b.dataset.choice})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Unable to save your response.');note.textContent='Thank you. Your response has been recorded: '+b.dataset.choice+'.';}catch(e){note.textContent=e.message+' You may contact the hosts directly.';}finally{document.querySelectorAll('[data-choice]').forEach(x=>x.disabled=false);}}));
 document.getElementById('share').addEventListener('click',async()=>{const data={title:'Sahil & Ujala — Wedding Invitation',text:'Join us on 10–11 February 2027 in Bhairahawa, Nepal. #FromTrekToUS',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Invitation link copied.');}}catch(e){}});
 document.getElementById('print').addEventListener('click',()=>window.print());
