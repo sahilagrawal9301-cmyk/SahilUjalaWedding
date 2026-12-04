@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="./palace-background.png">
 <meta name="theme-color" content="#f8eee9"><meta name="description" content="Sahil & Ujala invite you to celebrate their wedding on 10–11 February 2027 in Bhairahawa, Nepal.">
 <title>Sahil & Ujala — From Trek to Us</title>
 <style>
@@ -27,10 +28,33 @@
 @keyframes petal-fall{from{transform:translate3d(0,-20px,0) rotate(0)}to{transform:translate3d(55px,110svh,0) rotate(420deg)}}
 @media(max-width:620px){.palace-door{width:7%}.intro .arch{padding:24px 12px}.intro .wedding-logo{width:min(100%,290px,38svh)}}
 @media(prefers-reduced-motion:reduce){.palace-petals{display:none}}
+
+/* Cinematic cover: independently animated artwork, emblem and live text. */
+.intro{background:#f6e1d0;min-height:100svh;padding:24px 16px;overflow:hidden}
+.intro .palace-scene{position:absolute;inset:0;z-index:0;background:url('./palace-background.png') center center/cover no-repeat;animation:palace-reveal 1.1s ease both;transition:transform 1s ease,opacity 1s ease}
+.intro .palace-scene:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 32% 60% at 50% 50%,rgba(255,247,234,.94),rgba(255,247,234,.66) 65%,transparent 100%)}
+.intro .arch{background:none;animation:none;max-width:520px;width:100%;padding:12px 10px;z-index:2}
+.intro .arch .eyebrow{animation:cover-rise .7s .9s both;color:#79502f}
+.intro .wedding-logo{width:min(100%,320px,38svh);margin:12px auto 10px;animation:logo-reveal 1s 1s both;mix-blend-mode:multiply}
+.intro .intro-inviting{font-family:Georgia,serif;font-style:italic;font-size:clamp(24px,4vw,42px);color:#742e37;margin:10px 0;animation:cover-rise .8s 1.9s both}
+.intro .sub{font-size:clamp(10px,1.4vw,13px);max-width:340px;margin:auto;color:#742e37;animation:cover-rise .8s 2.1s both}
+.intro .rule{margin:18px auto;animation:cover-rise .7s 2.5s both}
+.intro .date{color:#742e37;font-size:clamp(17px,2.5vw,25px);letter-spacing:.04em;margin:14px 0 22px;animation:cover-rise .7s 2.7s both}
+.intro .btn.filled{background:linear-gradient(120deg,#67282e,#943f45);border:3px double #f4cc82;border-radius:12px;box-shadow:0 4px 14px #673c3560;font-size:clamp(10px,1.4vw,13px);padding:16px 22px;animation:cover-rise .7s 3.2s both}
+.intro .tag{font-family:Georgia,serif;font-size:15px;font-style:italic;letter-spacing:.03em;animation:cover-rise .7s 3.5s both}
+.intro .palace-door{display:none}
+.intro.entering .palace-scene{transform:scale(1.16);opacity:0}
+.intro.entering .arch{opacity:0;transform:scale(1.06)}
+@keyframes palace-reveal{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+@keyframes logo-reveal{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes cover-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){.intro{padding:16px 18px}.intro .palace-scene{background-size:100% 100%}.intro .palace-scene:after{background:radial-gradient(ellipse 48% 60% at 50% 50%,rgba(255,247,234,.95),rgba(255,247,234,.73) 65%,transparent 100%)}.intro .arch{padding:8px 14px}.intro .wedding-logo{width:min(100%,270px,35svh)}.intro .sub{max-width:250px}}
+@media(prefers-reduced-motion:reduce){.intro *, .intro .palace-scene{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <section class="intro" id="intro">
+ <div class="palace-scene" aria-hidden="true"></div>
  <div class="palace-door left" aria-hidden="true"></div><div class="palace-door right" aria-hidden="true"></div><div class="palace-petals" aria-hidden="true"><i class="spark" style="--x:0%;--w:8px;--t:9s;--d:-0s"></i><i class="" style="--x:37%;--w:9px;--t:10s;--d:-1s"></i><i class="" style="--x:74%;--w:10px;--t:11s;--d:-2s"></i><i class="spark" style="--x:11%;--w:11px;--t:12s;--d:-3s"></i><i class="" style="--x:48%;--w:12px;--t:13s;--d:-4s"></i><i class="" style="--x:85%;--w:13px;--t:14s;--d:-5s"></i><i class="spark" style="--x:22%;--w:14px;--t:15s;--d:-6s"></i><i class="" style="--x:59%;--w:15px;--t:16s;--d:-7s"></i><i class="" style="--x:96%;--w:16px;--t:9s;--d:-8s"></i><i class="spark" style="--x:33%;--w:8px;--t:10s;--d:-9s"></i><i class="" style="--x:70%;--w:9px;--t:11s;--d:-10s"></i><i class="" style="--x:7%;--w:10px;--t:12s;--d:-11s"></i><i class="spark" style="--x:44%;--w:11px;--t:13s;--d:-0s"></i><i class="" style="--x:81%;--w:12px;--t:14s;--d:-1s"></i><i class="" style="--x:18%;--w:13px;--t:15s;--d:-2s"></i><i class="spark" style="--x:55%;--w:14px;--t:16s;--d:-3s"></i><i class="" style="--x:92%;--w:15px;--t:9s;--d:-4s"></i><i class="" style="--x:29%;--w:16px;--t:10s;--d:-5s"></i><i class="spark" style="--x:66%;--w:8px;--t:11s;--d:-6s"></i><i class="" style="--x:3%;--w:9px;--t:12s;--d:-7s"></i><i class="" style="--x:40%;--w:10px;--t:13s;--d:-8s"></i><i class="spark" style="--x:77%;--w:11px;--t:14s;--d:-9s"></i><i class="" style="--x:14%;--w:12px;--t:15s;--d:-10s"></i><i class="" style="--x:51%;--w:13px;--t:16s;--d:-11s"></i></div>
  <div class="arch">
   <div class="eyebrow">Together with our families</div>
@@ -40,7 +64,7 @@
   <div class="sub">Invite you to celebrate our wedding</div>
   <div class="rule"></div>
   <div class="date" id="dateIntro">10 — 11 February 2027</div>
-  <button class="btn filled" id="enter">Enter the celebration</button>
+  <button class="btn filled" id="enter">Enter the celebration &nbsp; →</button>
   <div class="tag">#FromTrekToUS</div>
  </div>
 </section>
