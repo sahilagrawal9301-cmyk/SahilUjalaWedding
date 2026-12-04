@@ -54,8 +54,8 @@ Interior: visually connected but distinct backgrounds; welcome courtyard approve
 
 ## Implementation status
 - Front cover and original logo integrated; palace background uploaded.
-- Inward ornate rosewood doors implemented then replaced with dusty rose silk-effect CSS curtains with champagne gold borders. Current curtains open sideways over 4.5 seconds; logo starts at 2.8s; overlapping text/button reveals. Final door/curtain choice deferred.
-- Latest welcome implementation: palace-courtyard.png, full-height responsive background, radial ivory readability overlay, subtle zoom/fade, staggered welcome/family/countdown reveal and premium fonts. User responded positively. Latest website commit 8d2e9156b9f3da23df851aa9116a6152b45700fd.
+- Inward ornate rosewood doors implemented then replaced with dusty rose silk-effect CSS curtains with champagne gold borders. Current curtains open sideways over 4.5 seconds; logo starts at 1.1s (ease-out; previously 2.8s); overlapping text/button reveals. Final door/curtain choice deferred.
+- Latest welcome implementation: palace-courtyard.png, full-height responsive background, radial ivory readability overlay, subtle zoom/fade, staggered welcome/family/countdown reveal and premium fonts. User responded positively. Courtyard implementation commit 8d2e9156b9f3da23df851aa9116a6152b45700fd.
 - Existing index.html contains navigation, welcome and family details, countdown, basic story text, event cards, conditional gallery, venue/map, two-option RSVP, footer/share/print, content API integration and optional audio. These are baseline implementations, not all final designs.
 - Repository also contains admin.html, functions/, google-apps-script/, wrangler.toml, README.md, CLOUDFLARE_SETUP.md. Cloudflare deployment intended/used; verify live URL, deployment and backend configuration rather than assuming operational.
 - No live browser verification performed by assistant for latest changes. User has uploaded courtyard asset; code references it. Google Fonts external dependency with fallbacks.
@@ -80,3 +80,5 @@ Current stage: interior welcome section implemented; refine/confirm welcome befo
 - b1a634f89df37a006600df4c92ae4ac66aa6a7a8 — slower overlapping reveal and fonts.
 - adfbf8aa5183f7da3eb917e69fb9c8969b514021 — curtains.
 - 8d2e9156b9f3da23df851aa9116a6152b45700fd — courtyard welcome.
+
+- 49fb0a2597202b253baa51b7ed8f1b49e7734742 — earlier logo reveal (1.1s after page start, 0.6s after curtains begin); other timings unchanged. Pending live review.
