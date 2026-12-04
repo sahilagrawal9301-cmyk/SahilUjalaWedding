@@ -130,6 +130,16 @@
 @media(max-width:600px){#welcome:after{background:radial-gradient(ellipse at center,rgba(255,246,233,.94),rgba(255,246,233,.79) 50%,rgba(255,246,233,.25) 100%),linear-gradient(0deg,#f8e7dc,transparent 12%)}}
 @media(prefers-reduced-motion:reduce){#welcome:before,#welcome .inner>*{animation:none}}
 
+/* Front cover typography enlargement — responsive, cover only. */
+.intro .arch{max-width:600px}
+.intro .arch .eyebrow{font-size:clamp(20px,3vw,28px);max-width:460px}
+.intro .intro-inviting{font-size:clamp(42px,7vw,72px)}
+.intro .sub{font-size:clamp(14px,1.8vw,18px);max-width:420px}
+.intro .date{font-size:clamp(26px,3.6vw,38px)}
+.intro .btn.filled{font-size:clamp(12px,1.7vw,16px)}
+.intro .tag{font-size:23px}
+@media(max-width:620px){.intro .sub{max-width:100%}.intro .arch .eyebrow{max-width:100%}}
+
 </style>
 <link rel="preload" as="image" href="./palace-courtyard.png">
 </head>
