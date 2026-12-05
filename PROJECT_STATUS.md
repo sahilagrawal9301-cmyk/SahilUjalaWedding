@@ -335,3 +335,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Mobile welcome second stop now targets full couple-stack rather than bride alone; compact family panel spacing and reduced bottom whitespace to fit both complete family details within typical mobile viewport. First stop and 5s holds retained; desktop unchanged. Very short screens may still require manual scrolling; live verification pending.
 
 - Added approved Option D welcome poem and closing invitation sentence; retained Almighty and elders eyebrow and existing heading. Legacy default welcome copy maps to new sentence, custom admin copy retained. Staggered italic poem reveal and compact mobile spacing; existing full-family second stop unchanged. Live verification pending.
+
+- Mobile welcome now uses two viewport-height scenes: centered enlarged text-only introduction, then complete groom/bride family stack centered on second screen. Auto-scroll targets exact family scene top below sticky nav; both 5s holds retained. Desktop wrapper display:contents retains layout; short screens may overflow naturally instead of clipping. Live visual verification pending.
