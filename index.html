@@ -686,21 +686,24 @@
 </style><style>
 #story .story-heading-initial{opacity:1!important;visibility:visible!important}
 #story .story-editorial{box-sizing:border-box;gap:8px}
-#story .story-orbit{--orbit-height:min(650px,max(200px,calc(100svh - 200px)));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:". top ." "lu reel ru" "ll reel rl" ". bottom .";width:min(100%,calc(var(--orbit-height) * 1.12),740px);gap:8px 12px;align-items:center;justify-items:center}
+#story .story-orbit{--orbit-height:min(650px,max(200px,calc(100svh - 200px)));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto repeat(3,minmax(0,auto)) auto;grid-template-areas:". top ." "lu reel ru" "lm reel rm" "ll reel rl" ". bottom .";width:min(100%,calc(var(--orbit-height) * 1.12),740px);gap:4px 10px;align-items:center;justify-items:center}
 #story .story-orbit .story-top{grid-area:top}
 #story .story-orbit .story-bottom{grid-area:bottom}
 #story .story-orbit .story-left-upper{grid-area:lu}
 #story .story-orbit .story-left-lower{grid-area:ll}
+#story .story-orbit .story-left-middle{grid-area:lm}
+#story .story-orbit .story-right-middle{grid-area:rm}
 #story .story-orbit .story-right-upper{grid-area:ru}
 #story .story-orbit .story-right-lower{grid-area:rl}
 #story .story-orbit .story-video-slot{grid-area:reel;width:100%;max-height:calc(var(--orbit-height) * .58);aspect-ratio:9/16;width:min(100%,calc(var(--orbit-height) * .58 * 9 / 16))}
-#story .story-orbit .story-side{width:100%;max-width:calc(var(--orbit-height) * .25);aspect-ratio:3/4;box-sizing:border-box}
+#story .story-orbit .story-side{width:100%;max-width:calc(var(--orbit-height) * .135);aspect-ratio:3/4;box-sizing:border-box;max-height:calc(var(--orbit-height) * .175)}
+#story .story-orbit .story-side img{object-fit:contain;background:#fffaf5}
 #story .story-orbit .story-pole{width:max-content;max-width:100%;aspect-ratio:auto;box-sizing:border-box}
 #story .story-orbit .story-pole img{width:auto;height:auto;max-width:100%;max-height:calc(var(--orbit-height) * .19);object-fit:contain;display:block}
 @media(max-width:767px) and (orientation:portrait){
-#story .story-orbit{--orbit-height:max(200px,calc(var(--scene-height,calc(100dvh - 48px)) - 145px));width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:6px}
+#story .story-orbit{--orbit-height:max(200px,calc(var(--scene-height,calc(100dvh - 48px)) - 145px));width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);gap:4px}
 #story .story-editorial{gap:6px}
-#story .story-orbit .story-side{max-width:none}
+#story .story-orbit .story-side{max-width:calc(var(--orbit-height) * .135)}
 }
 </style><style>
 #story .story-orbit .story-video-slot{min-height:0;overflow:hidden;aspect-ratio:9/16}
@@ -808,7 +811,7 @@
   </div>
 <div class="story-editorial" id="royalFilm">
 <header class="story-heading"><div class="story-heading-initial"><div class="story-flourish">✧ ❦ ✧</div><h2>Our Story</h2><p>A journey to forever</p></div></header>
-<div class="story-composition story-orbit"><figure class="story-memory story-pole story-top"><img src="photos/Pic1.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-side story-left-upper"><img src="photos/Pic3.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-side story-left-lower"><img src="photos/Pic8.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><div class="story-video-slot"><video class="editorial-reel" data-src="assets/story-couple.mp4" poster="photos/Pic7.jpeg" muted playsinline preload="none" aria-label="Sahil and Ujala — Our Story"></video><button type="button" class="story-reel-play" aria-label="Play our story video">▶</button></div><figure class="story-memory story-side story-right-upper"><img src="photos/Pic2.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-side story-right-lower"><img src="photos/Pic5.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-pole story-bottom"><img src="photos/Pic6.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure></div>
+<div class="story-composition story-orbit"><figure class="story-memory story-pole story-top"><img src="photos/Pic1.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-side story-left-upper"><img src="photos/Pic3.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-side story-left-middle"><img src="photos/Pic4.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-side story-left-lower"><img src="photos/Pic8.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><div class="story-video-slot"><video class="editorial-reel" data-src="assets/story-couple.mp4" poster="photos/Pic7.jpeg" muted playsinline preload="none" aria-label="Sahil and Ujala — Our Story"></video><button type="button" class="story-reel-play" aria-label="Play our story video">▶</button></div><figure class="story-memory story-side story-right-upper"><img src="photos/Pic2.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-side story-right-middle"><img src="photos/Pic7.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-side story-right-lower"><img src="photos/Pic5.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure><figure class="story-memory story-pole story-bottom"><img src="photos/Pic6.jpeg" alt="A memory of Sahil and Ujala" loading="eager" decoding="async"></figure></div>
 <footer class="story-signoff"><span></span><p>#FromTrekToUS</p><span></span></footer>
 </div></div></section>
  <section class="section events" id="celebrations"><div class="inner">
