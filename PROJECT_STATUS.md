@@ -153,3 +153,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Verified all three new wide palace assets at expected assets/ paths on main. No path changes needed. Live deployment, door alignment and mobile framing remain pending verification.
 
 - User reported old default doors still visible. Confirmed inline SVG fallback and 2.2-second asset deadline remained in index.html. Removed SVG markup and deadline, preloaded three wide assets, synchronized reveal on successful load; on image error skip entrance rather than display rejected doors. Live deployment and playback not yet verified.
+
+## Approved palace and avatar synchronization requirements
+- User confirmed current wide palace entrance looks perfect after removal of SVG fallback. Preserve approved architecture, framing, native flooring and original logo.
+- Avatars: groom left in ivory sherwani and royal safa, bride right in blush pink gold-embroidered lehenga. Greet together, bow, turn, reach handles, push doors inward and walk along with them into palace, then gradually fade. No sideways exit.
+- User explicitly requires high-resolution artwork and precise synchronization of door opening and camera focus. Use one master animation clock; proposed timing (seconds): greet/bow 0–1.5, turn/reach 1.5–2.5, inward hinges 2.5–4.5, walking 2.5–4.8, camera advance 3.2–5.6, avatar fade 4.5–5.5, original logo 5–6.2, invitation text from 5.8. Timing may be refined after visual testing.
+- Storyboard is a choreography reference only, not a playback asset. Independent high-resolution transparent poses or rigged characters still required. Avatar implementation and live synchronization testing pending; index.html unchanged at this checkpoint.
