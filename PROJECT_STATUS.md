@@ -315,3 +315,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Farewell residual blue and knee translucency feedback: reprocessed original video with saturation-aware blue key, preserved opaque foreground and removed previous large hole-fill rule. Sample composite checked; replacement forever-walk.webm pending upload. Fade now frame-synchronized smoothstep over final 1.05s, cache-busting v=3. Full playback and edge verification pending.
 
 - Refined farewell video replacement verified: 2641287 bytes, blob b444f275d1c1640e909b5413e05b74f1e1a90b00. Live blue-gap, knee-opacity and smooth fade review pending.
+
+- Fixed Forever text flashing before reveal: hide copy children until forever-arrived, including replay reset; retain visible text for reduced motion and print. Timing unchanged; live verification pending.
