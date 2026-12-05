@@ -163,3 +163,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User requested shorter logo-to-text delay in upcoming synchronized avatar timeline: logo starts at 5.0s, invitation text starts at 5.3s (previously 5.8s), overlapping logo reveal. Other choreography unchanged. Implementation pending.
 
 - Applied shorter reveal intervals to current avatar-free website: logo 2.7s, blessings 3.0s, names 3.3s, message 3.6s, date 3.9s, button/hashtag 4.2s. Door and camera timings unchanged. Future avatar master timeline remains separately planned; Cloudflare deployment and live appearance unverified.
+
+- User reported missing Enter button and dark empty interval after doors open. Confirmed legacy visibility:hidden and opaque brown gate backing. Restored button visibility with timed reveal, removed opaque backing during active opening, preloaded and awaited invitation background alongside door assets. Existing door/camera choreography retained. Live verification pending.
