@@ -294,11 +294,11 @@
 @media(max-width:640px){.royal-countdown{padding:32px 12px}.royal-countdown .countdown{grid-template-columns:repeat(2,minmax(0,1fr));max-width:350px;gap:5px}.royal-countdown .time strong{font-size:clamp(32px,10vw,48px)}.royal-countdown .time span{font-size:12px}.royal-countdown:before{background-position:50% center}}
 @media(prefers-reduced-motion:no-preference){.royal-countdown.count-in-view:before{animation:count-terrace-glide 5s ease-out both}@keyframes count-terrace-glide{from{transform:scale(1.045)}to{transform:scale(1)}}}
 </style><style>
-.royal-countdown .count-gold-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.royal-countdown .count-gold-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
 .royal-countdown .inner{z-index:1}
-.count-gold-dust i{position:absolute;left:var(--px);top:var(--py);width:var(--ps);height:var(--ps);border-radius:50%;background:#ffe7a0;box-shadow:0 0 5px 1px #eab84d80;opacity:0;animation:count-gold-float var(--pd) var(--delay) linear infinite;animation-play-state:paused}
+.count-gold-dust i{position:absolute;left:var(--px);top:var(--py);width:calc(var(--ps) + 2px);height:calc(var(--ps) + 2px);border-radius:50%;background:#fff0a6;box-shadow:0 0 4px 1px #fff0a6,0 0 12px 3px #e6a52c99;opacity:.88;animation:count-gold-float var(--pd) var(--delay) ease-in-out infinite alternate;animation-play-state:running}
 .royal-countdown.count-in-view .count-gold-dust i{animation-play-state:running}
-@keyframes count-gold-float{0%{transform:translate(0,35px);opacity:0}20%{opacity:.55}65%{opacity:.38}100%{transform:translate(var(--drift),-90px);opacity:0}}
+@keyframes count-gold-float{0%{transform:translate(0,20px)}100%{transform:translate(var(--drift),-65px)}}
 @media(prefers-reduced-motion:reduce){.count-gold-dust{display:none}}
 </style></head>
 <body>
