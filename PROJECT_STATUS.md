@@ -137,3 +137,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Commit fcdc04c. SVG door artwork is a provisional vector interpretation, not the exact approved photorealistic door. Avatars intentionally omitted at this stage. Live desktop/mobile verification and visual refinement pending.
 
 - User requested full original Design 1 architecture including flooring and side decorations. Prepared three masked WebP layers from original collage top-left tile, excluding caption: royal-entrance-frame.webp, royal-entrance-left.webp, royal-entrance-right.webp. Added asset-driven architecture with hinged doors and camera pass into existing invitation; SVG fallback retained. User upload to assets/ pending. Original crop resolution 504×430, approximate arch mask; responsive cropping, alignment, loading and live visual quality not yet tested. Avatars deferred.
+
+- Verified all three Design 1 architecture WebP assets uploaded at expected assets/ paths. No path correction needed. Live deployment and visual alignment remain unverified.
