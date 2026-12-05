@@ -207,3 +207,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Front cover automatic opening now waits 3 seconds after viewport arrival; chapter hold remains 4s and opening animation 1.4s. Live verification pending.
 
 - Refined final cover transition to 2.6s overlapping right leaf sweep, open spread fade and back cover rotation; keep both layers mounted until transition completes, avoiding midpoint layout swap. Other timings unchanged. Live visual verification pending.
+
+- Front cover opening now 2.6s with overlapping cover rotation and gradual first spread reveal, matching final transition duration and easing. First spread populated before reveal; 3s initial cover hold, 4s chapter hold and 2s regular flips unchanged. Live visual verification pending.
