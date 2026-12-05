@@ -239,3 +239,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Top navigation: removed Memories link and added Countdown immediately after Welcome. Existing sections and guided scrolling unchanged.
 
 - Approved five mobile celebration avatar illustrations; all five assets/celebration-{mayra,sangeet,haldi,reception,phera}-avatar-mobile.png verified in repository. Mayra features relatives rather than the couple. Other four feature ceremony-specific couple illustrations. Integrated only portrait mobile breakpoint, retained original assets and desktop art. Mobile copy centered at 29% height with compact responsive type to avoid avatars. Existing guided scroll and five-second transitions unchanged. Await live mobile visual verification.
+
+- User approved mobile celebration avatar result and explicitly prioritised mobile phones as the primary audience. Adopt mobile-first design, portrait readability, Android/iPhone compatibility and mobile loading/performance as primary acceptance criteria; desktop secondary, preserve approved desktop designs. Next proposed section: venue.
