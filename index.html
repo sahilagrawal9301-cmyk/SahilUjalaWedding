@@ -293,6 +293,13 @@
 .royal-countdown .count-date{background:rgba(255,235,207,.9);border:1px solid #b89559;padding:9px 18px;color:#67372d;margin:12px auto 0;font-size:clamp(10px,1.2vw,15px)}
 @media(max-width:640px){.royal-countdown{padding:32px 12px}.royal-countdown .countdown{grid-template-columns:repeat(2,minmax(0,1fr));max-width:350px;gap:5px}.royal-countdown .time strong{font-size:clamp(32px,10vw,48px)}.royal-countdown .time span{font-size:12px}.royal-countdown:before{background-position:50% center}}
 @media(prefers-reduced-motion:no-preference){.royal-countdown.count-in-view:before{animation:count-terrace-glide 5s ease-out both}@keyframes count-terrace-glide{from{transform:scale(1.045)}to{transform:scale(1)}}}
+</style><style>
+.royal-countdown .count-gold-dust{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.royal-countdown .inner{z-index:1}
+.count-gold-dust i{position:absolute;left:var(--px);top:var(--py);width:var(--ps);height:var(--ps);border-radius:50%;background:#ffe7a0;box-shadow:0 0 5px 1px #eab84d80;opacity:0;animation:count-gold-float var(--pd) var(--delay) linear infinite;animation-play-state:paused}
+.royal-countdown.count-in-view .count-gold-dust i{animation-play-state:running}
+@keyframes count-gold-float{0%{transform:translate(0,35px);opacity:0}20%{opacity:.55}65%{opacity:.38}100%{transform:translate(var(--drift),-90px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.count-gold-dust{display:none}}
 </style></head>
 <body>
 <section class="intro" id="intro">
@@ -332,7 +339,7 @@
    </div>
   </div>
  </div></section>
-<section class="section royal-countdown" id="countdown"><div class="inner">
+<section class="section royal-countdown" id="countdown"><div class="count-gold-dust" aria-hidden="true"><i style="--px:7%;--py:11%;--ps:2px;--pd:8s;--delay:-0.00s;--drift:-22px"></i><i style="--px:44%;--py:34%;--ps:3px;--pd:9s;--delay:-1.73s;--drift:22px"></i><i style="--px:81%;--py:57%;--ps:4px;--pd:10s;--delay:-3.46s;--drift:-22px"></i><i style="--px:21%;--py:80%;--ps:5px;--pd:11s;--delay:-5.19s;--drift:22px"></i><i style="--px:58%;--py:13%;--ps:2px;--pd:12s;--delay:-6.92s;--drift:-22px"></i><i style="--px:95%;--py:36%;--ps:3px;--pd:13s;--delay:-8.65s;--drift:22px"></i><i style="--px:35%;--py:59%;--ps:4px;--pd:14s;--delay:-10.38s;--drift:-22px"></i><i style="--px:72%;--py:82%;--ps:5px;--pd:8s;--delay:-12.11s;--drift:22px"></i><i style="--px:12%;--py:15%;--ps:2px;--pd:9s;--delay:-13.84s;--drift:-22px"></i><i style="--px:49%;--py:38%;--ps:3px;--pd:10s;--delay:-15.57s;--drift:22px"></i><i style="--px:86%;--py:61%;--ps:4px;--pd:11s;--delay:-17.30s;--drift:-22px"></i><i style="--px:26%;--py:84%;--ps:5px;--pd:12s;--delay:-19.03s;--drift:22px"></i><i style="--px:63%;--py:17%;--ps:2px;--pd:13s;--delay:-20.76s;--drift:-22px"></i><i style="--px:3%;--py:40%;--ps:3px;--pd:14s;--delay:-22.49s;--drift:22px"></i><i style="--px:40%;--py:63%;--ps:4px;--pd:8s;--delay:-24.22s;--drift:-22px"></i><i style="--px:77%;--py:86%;--ps:5px;--pd:9s;--delay:-25.95s;--drift:22px"></i><i style="--px:17%;--py:19%;--ps:2px;--pd:10s;--delay:-27.68s;--drift:-22px"></i><i style="--px:54%;--py:42%;--ps:3px;--pd:11s;--delay:-29.41s;--drift:22px"></i><i style="--px:91%;--py:65%;--ps:4px;--pd:12s;--delay:-31.14s;--drift:-22px"></i><i style="--px:31%;--py:88%;--ps:5px;--pd:13s;--delay:-32.87s;--drift:22px"></i><i style="--px:68%;--py:21%;--ps:2px;--pd:14s;--delay:-34.60s;--drift:-22px"></i><i style="--px:8%;--py:44%;--ps:3px;--pd:8s;--delay:-36.33s;--drift:22px"></i></div><div class="inner">
 <div class="eyebrow">The moment we have been waiting for</div>
 <h2>Counting Down to Our Forever</h2>
 <div class="count-ornament" aria-hidden="true">❦</div>
