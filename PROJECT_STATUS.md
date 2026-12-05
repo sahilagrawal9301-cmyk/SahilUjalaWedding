@@ -225,3 +225,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Exhibition opening caption Sahil & Ujala / A gallery of our memories now fades from 1.5s to 2s and stays hidden during the walkthrough. Other motion and alignment unchanged. Live review pending.
 
 - User requested simple static exhibition: removed automatic camera movement and scene advancement, fixed plane at original scale, hid walkthrough controls. Six photos remain visible indefinitely, opening caption still fades after 2s. Central video can be manually played when uploaded. No automatic closing transition. Live review pending.
+
+- Approved portrait mobile exhibition with front-facing frames; verified assets/story-exhibition-mobile.png. Added <=767px portrait media query, 928:1646 stage, six independent rectangular photo positions (same desktop photo ordering, front row at bottom), responsive resize/orientation recalculation. Desktop artwork and homography unchanged. Generated mobile artwork lacks baked video screen; transparent central placeholder becomes gold-bordered video when uploaded. Static layout and 2s caption fade preserved. Mobile visual review pending.
