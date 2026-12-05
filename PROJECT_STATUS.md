@@ -116,3 +116,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Target ~5 seconds: closed doors, male and female avatars perform Namaste and bow, straighten and turn, each opens one door, move aside to reveal existing palace background and logo. Avatar designs and animation assets pending approval; current live opening unchanged.
 
 - Approved avatar style C: semi-realistic royal hosts; male ivory sherwani and royal safa, female blush pink lehenga with golden embroidery. Concept artwork and motion implementation pending; existing website unchanged.
+
+- Final combined opening artwork approved: both semi-realistic avatars standing immediately next to each other at center, male left and female right, in Namaste before floral inlay doors. Approved static visual only; animation assets and website integration still pending.
