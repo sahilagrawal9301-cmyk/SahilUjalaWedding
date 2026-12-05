@@ -199,3 +199,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Synchronized storybook photo with page turn: retain old left photo during flip, show next photo on reverse of rotating leaf, commit new left photo when animation finishes; retain 4s hold and 2s flip. Live visual verification pending.
 
 - User requested reverting the latest photo synchronization change. Restored index.html exactly to commit 69577ae62db4a5ec01f286cf0dd1d3c43c3a31c7 (4s reading hold, 2s overlapping page flip). Latest reverse-leaf photo change removed. Live verification pending.
+
+- All four approved storybook PNG assets verified in assets/ and integrated: palace marble table/chairs background, front and back cover, open ivory spread. Dynamic photos/text over artwork, original logo over generated medallion, CSS clipping of cover backgrounds (not true alpha removal), continuous gold particles, responsive two-page layout. Existing 4s hold/2s flip and opening/closing preserved. Visual alignment, logo masking, mobile legibility and live animation require user testing.
