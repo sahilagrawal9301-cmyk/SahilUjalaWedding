@@ -205,3 +205,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Final storybook cover now revealed via right-hand leaf rotation and matching cover arrival over 2s instead of whole-spread closing. Front cover still opens immediately at 60% book visibility, with 1.4s animation and no intentional hold. Four-second chapter hold unchanged. Live visual verification pending.
 
 - Front cover automatic opening now waits 3 seconds after viewport arrival; chapter hold remains 4s and opening animation 1.4s. Live verification pending.
+
+- Refined final cover transition to 2.6s overlapping right leaf sweep, open spread fade and back cover rotation; keep both layers mounted until transition completes, avoiding midpoint layout swap. Other timings unchanged. Live visual verification pending.
