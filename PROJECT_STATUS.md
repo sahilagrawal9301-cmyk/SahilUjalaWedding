@@ -311,3 +311,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Replacement forever-walk.webm verified in main: 2476261 bytes, blob a1f3eac4c5a98c621e5fcdf0750ac060eb81d42e. Awaiting live opacity/fade/replay review.
 
 - User requested Venue as final section. Moved Forever before Venue in markup and guided tour, retained its styling and buttons, allowed 9.5s farewell hold before advancing, removed final forced bottom scroll to preserve venue framing. Live verification pending.
+
+- Farewell residual blue and knee translucency feedback: reprocessed original video with saturation-aware blue key, preserved opaque foreground and removed previous large hole-fill rule. Sample composite checked; replacement forever-walk.webm pending upload. Fade now frame-synchronized smoothstep over final 1.05s, cache-busting v=3. Full playback and edge verification pending.
