@@ -524,6 +524,8 @@
 .intro .btn.filled{font-size:clamp(12px,3.4vw,15px)}
 .intro .tag{font-size:clamp(17px,4.5vw,21px)}
 }
+
+.intro .cover-calendar{width:min(250px,100%);margin:8px auto 14px;font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:0;color:#742e37}.calendar-month{font-size:24px;font-style:italic;font-weight:600;line-height:1.1;margin-bottom:5px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px 2px;align-items:center}.calendar-weekday{font-size:12px;color:#79502f;font-weight:600}.calendar-day{position:relative;display:grid;place-items:center;height:23px;font-size:16px;line-height:1}.calendar-day b{font-weight:500;z-index:1}.calendar-day.wedding-day b{font-weight:700}.calendar-day svg{position:absolute;width:31px;height:28px;overflow:visible;fill:#efd2cc80;stroke:#ad626a;stroke-width:1.6;animation:calendar-heart .65s 8s both}.calendar-day svg path{stroke-dasharray:125;animation:calendar-draw .85s 8s both}@keyframes calendar-heart{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@keyframes calendar-draw{from{stroke-dashoffset:125}to{stroke-dashoffset:0}}@media(max-width:767px) and (orientation:portrait){.intro .cover-calendar{width:min(224px,100%);margin:6px auto 10px}.calendar-month{font-size:21px}.calendar-day{height:20px;font-size:14px}.calendar-day svg{width:27px;height:25px}.intro .wedding-logo{width:min(100%,210px,24svh)}.intro .rule{margin:7px auto}.intro .arch{margin-top:-3svh}}@media(prefers-reduced-motion:reduce){.calendar-day svg,.calendar-day svg path{animation:none!important;stroke-dashoffset:0}}
 </style></head>
 <body>
 <section class="intro" id="intro">
@@ -536,7 +538,7 @@
   <div class="intro-inviting">We, Sahil and Ujala</div>
   <div class="sub">Invite you to celebrate our wedding</div>
   <div class="rule"></div>
-  <div class="date" id="dateIntro">10 — 11 February 2027</div>
+  <div class="date cover-calendar" id="dateIntro" role="img" aria-label="February 2027 calendar, wedding on Wednesday 10 and Thursday 11"><div class="calendar-month">February 2027</div><div class="calendar-grid" aria-hidden="true"><span class="calendar-weekday">M</span><span class="calendar-weekday">T</span><span class="calendar-weekday">W</span><span class="calendar-weekday">T</span><span class="calendar-weekday">F</span><span class="calendar-weekday">S</span><span class="calendar-weekday">S</span><span class="calendar-day"><b>1</b></span><span class="calendar-day"><b>2</b></span><span class="calendar-day"><b>3</b></span><span class="calendar-day"><b>4</b></span><span class="calendar-day"><b>5</b></span><span class="calendar-day"><b>6</b></span><span class="calendar-day"><b>7</b></span><span class="calendar-day"><b>8</b></span><span class="calendar-day"><b>9</b></span><span class="calendar-day wedding-day"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33 C14 27 2 19 2 10 C2 0 14 -1 20 8 C26 -1 38 0 38 10 C38 19 26 27 20 33Z"/></svg><b>10</b></span><span class="calendar-day wedding-day"><svg viewBox="0 0 40 36" aria-hidden="true"><path d="M20 33 C14 27 2 19 2 10 C2 0 14 -1 20 8 C26 -1 38 0 38 10 C38 19 26 27 20 33Z"/></svg><b>11</b></span><span class="calendar-day"><b>12</b></span><span class="calendar-day"><b>13</b></span><span class="calendar-day"><b>14</b></span><span class="calendar-day"><b>15</b></span><span class="calendar-day"><b>16</b></span><span class="calendar-day"><b>17</b></span><span class="calendar-day"><b>18</b></span><span class="calendar-day"><b>19</b></span><span class="calendar-day"><b>20</b></span><span class="calendar-day"><b>21</b></span><span class="calendar-day"><b>22</b></span><span class="calendar-day"><b>23</b></span><span class="calendar-day"><b>24</b></span><span class="calendar-day"><b>25</b></span><span class="calendar-day"><b>26</b></span><span class="calendar-day"><b>27</b></span><span class="calendar-day"><b>28</b></span></div></div>
   <button class="btn filled" id="enter">Unlock Our Forever &nbsp; →</button>
   <div class="tag">#FromTrekToUS</div>
  </div>
@@ -684,7 +686,7 @@ async function loadPublishedContent(){
     const grandparents=c.parents?.groomGrandparents??'Late Ram Bilas Agrawal & Gayatri Devi Agrawal';
     document.getElementById('groomGrandparents').textContent=grandparents;
     document.getElementById('grandparentsBlock').classList.toggle('hidden',!grandparents);
-    document.getElementById('dateIntro').textContent=c.dates||'10–11 February 2027';
+    /* Calendar retains confirmed wedding dates. */
     renderStory(c.story);
     renderEvents(c.events);
     renderGallery(c.gallery);
