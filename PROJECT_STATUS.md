@@ -193,3 +193,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Storybook refinement: opening triggers at 60% book visibility, autoplay pauses offscreen, 1.4s page flip and opening/closing transitions, final chapter closes to back cover with Replay. Three-second reading hold between transitions (actual start-to-start ~4.4s). Live testing pending.
 
 - User requested slower right-hand flip and six-second reading interval. Updated page-turn animation to 2s and reading hold to 6s (approximately 8s start-to-start); opening and closing remain 1.4s. No other design changes. Live verification pending.
+
+- Storybook: reduced reading hold to 4s; retained 2s flip, replaced midpoint right-page content swap with outgoing cloned leaf rotating over incoming page, with gradual shading/opacity transition. Mobile overlay sized to outgoing text page. Opening/closing unchanged. Live visual verification pending.
