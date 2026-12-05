@@ -257,3 +257,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User reported Phera and Varmala text overlapping couple, especially Varmala description. Mobile-only correction: top-align both tall images at natural aspect ratio to preserve upper negative space (lower stage may crop); Phera copy center raised to 18%; Varmala copy starts at 7% with compact responsive typography and spacing. Full text retained, desktop/other events unchanged. Live mobile crop and overlap verification pending.
 
 - Mobile Phera and Varmala date lines overlapped upper decorations. Lowered entire copy blocks by 3 percentage points (Phera 18% to 21%, Varmala 7% to 10%); all other styling unchanged. Await live clearance verification above and below text.
+
+- Lowered mobile Phera text block further from 21% to 25% at user request; Varmala and all other styling unchanged. Live clearance verification pending.
