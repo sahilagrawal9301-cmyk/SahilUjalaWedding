@@ -275,3 +275,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Mobile front cover: user chose dedicated portrait artwork (Option B), approved text-free palace arch and uploaded assets/palace-background-mobile.png. Verified asset and integrated portrait-only cover background, cover sizing without stretching, narrower centered content, logo sizing and compact typography/spacing. Mobile entrance waits for new cover asset. Existing logo, wording, reveal timing and desktop retained. Live mobile layout and transition verification pending.
 
 - Front cover typography refinement: increased mobile invitation line sizes, changed cover date to Cinzel semibold on mobile and desktop, bold cover hashtag on both. Button wording options offered; existing wording retained pending selection. Live mobile text fit verification pending.
+
+- User selected Unlock Our Forever for front cover entry button on both mobile and desktop. Date font options presented; Cinzel retained pending selection.
