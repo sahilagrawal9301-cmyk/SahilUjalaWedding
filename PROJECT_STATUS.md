@@ -339,3 +339,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Mobile welcome now uses two viewport-height scenes: centered enlarged text-only introduction, then complete groom/bride family stack centered on second screen. Auto-scroll targets exact family scene top below sticky nav; both 5s holds retained. Desktop wrapper display:contents retains layout; short screens may overflow naturally instead of clipping. Live visual verification pending.
 
 - Mobile family scene compacted vertical panel spacing, name line heights, ornament spacing and outline offsets, with dedicated short-screen rules and bottom breathing room to avoid clipping bride border. First welcome scene, desktop and scroll timing unchanged. User live verification pending.
+
+- Previous fixed spacing did not resolve bride border cropping per user. Added mobile-only family-fit wrapper with measured natural height and adaptive scale, visualViewport-aware scene height, bottom safety reserve, recalculation before second scroll and on viewport/font changes. Desktop wrapper display:contents. Live device verification pending.
