@@ -209,3 +209,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Refined final cover transition to 2.6s overlapping right leaf sweep, open spread fade and back cover rotation; keep both layers mounted until transition completes, avoiding midpoint layout swap. Other timings unchanged. Live visual verification pending.
 
 - Front cover opening now 2.6s with overlapping cover rotation and gradual first spread reveal, matching final transition duration and easing. First spread populated before reveal; 3s initial cover hold, 4s chapter hold and 2s regular flips unchanged. Live visual verification pending.
+
+- User approved replacing storybook with Royal Cinematic Gallery (A+B with trekking narrative). Initial implementation uses existing palace courtyard background, gold arched photo frames, 0.9s crossfades, opening title, five story photo scenes, optional muted inline assets/story-couple.mp4 detected via metadata, closing title, viewport playback and manual controls. Story text admin source preserved. Storybook assets retained unused. New bespoke gallery artwork and couple video pending; live visual verification pending.
