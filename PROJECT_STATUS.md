@@ -325,3 +325,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Venue mosaic base and dividers changed to pure white; first photo visible immediately once loaded, removed all-image loading gate. Remaining 2s reveal intervals unchanged. Live verification pending.
 
 - Finale now repeats destination heading, hotel, location, dates and directions in a translucent ivory/gold panel after avatar ended; copies current venue values, resets on replay, fallback on playback error/reduced motion. Existing venue mosaic retained. Live responsive overlap/readability verification pending.
+
+- Venue post-reveal hold reduced from 5s to 1s (800ms text fade plus 1000ms hold), then auto-scroll to Forever. All other timings unchanged. Live verification pending.
