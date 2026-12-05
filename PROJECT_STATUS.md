@@ -223,3 +223,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User reported right three and rear-left misalignment. Corrected remaining homography denominator: horizontal component of vertical basis divides by source height 140, not width 100. Refined four frame corner sets and enforced exact source box dimensions without inherited borders/padding. Straight 18s camera unchanged. Live visual review pending.
 
 - Exhibition opening caption Sahil & Ujala / A gallery of our memories now fades from 1.5s to 2s and stays hidden during the walkthrough. Other motion and alignment unchanged. Live review pending.
+
+- User requested simple static exhibition: removed automatic camera movement and scene advancement, fixed plane at original scale, hid walkthrough controls. Six photos remain visible indefinitely, opening caption still fades after 2s. Central video can be manually played when uploaded. No automatic closing transition. Live review pending.
