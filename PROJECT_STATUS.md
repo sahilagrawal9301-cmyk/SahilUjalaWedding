@@ -221,3 +221,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User requested no individual photo focus: corrected homography matrix first-column vertical scaling (100px source width), refined frame corners against actual artwork, removed individual click focus, continuous centered 18s zoom towards video screen with pause/resume. Video remains optional; ending follows walkthrough if absent. Live alignment and motion verification pending.
 
 - User reported right three and rear-left misalignment. Corrected remaining homography denominator: horizontal component of vertical basis divides by source height 140, not width 100. Refined four frame corner sets and enforced exact source box dimensions without inherited borders/padding. Straight 18s camera unchanged. Live visual review pending.
+
+- Exhibition opening caption Sahil & Ujala / A gallery of our memories now fades from 1.5s to 2s and stays hidden during the walkthrough. Other motion and alignment unchanged. Live review pending.
