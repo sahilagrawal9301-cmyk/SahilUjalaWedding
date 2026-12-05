@@ -329,3 +329,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Venue post-reveal hold reduced from 5s to 1s (800ms text fade plus 1000ms hold), then auto-scroll to Forever. All other timings unchanged. Live verification pending.
 
 - Farewell video now preloads automatically as venue approaches (200px observer margin), rather than first requesting video at finale arrival. No forced seek on first play; reduced-motion preference respected. Existing text, fade and venue reveal timings retained. Mobile network/browser buffering and live verification pending.
+
+- User confirmed mobile farewell avatar delay resolved after venue-stage video preloading. Mark playback-delay issue closed.
