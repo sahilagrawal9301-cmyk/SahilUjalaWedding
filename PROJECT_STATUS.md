@@ -321,3 +321,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User approved restoring Forever Starts Here as final section after Venue. Updated markup and guided tour order; retained venue slideshow, farewell reveal/fade/replay, buttons and existing timings. Tour ends on Forever without forced extra scroll. Live verification pending.
 
 - Venue redesigned as responsive full-screen five-photo mosaic, replacing framed slideshow. Photos reveal cumulatively at 2s intervals, then shade and venue copy reveal, followed by 5s hold. Desktop hero plus four tiles; mobile wide top plus four tiles. Existing venue IDs, directions, finale order retained; reduced-motion/print fallback. Live crop and timing verification pending.
+
+- Venue mosaic base and dividers changed to pure white; first photo visible immediately once loaded, removed all-image loading gate. Remaining 2s reveal intervals unchanged. Live verification pending.
