@@ -341,3 +341,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Mobile family scene compacted vertical panel spacing, name line heights, ornament spacing and outline offsets, with dedicated short-screen rules and bottom breathing room to avoid clipping bride border. First welcome scene, desktop and scroll timing unchanged. User live verification pending.
 
 - Previous fixed spacing did not resolve bride border cropping per user. Added mobile-only family-fit wrapper with measured natural height and adaptive scale, visualViewport-aware scene height, bottom safety reserve, recalculation before second scroll and on viewport/font changes. Desktop wrapper display:contents. Live device verification pending.
+
+- Verified uploaded assets/story-couple.mp4 (11,642,770 bytes, blob 4813122e772905a21e4ce0a7e911acba0021afaf). Existing story exhibition integration targets this path. Live playback and portrait fitting review pending.
