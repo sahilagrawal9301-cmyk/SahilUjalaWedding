@@ -367,3 +367,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Reel preparation now actively fetches the complete MP4 as Countdown approaches (existing 300px observer margin), attaches downloaded Blob to video and calls load() for decoding before Story. Uses one preparation promise, direct streaming fallback on failure or 3.5s arrival timeout, and existing first-frame gate/3s shared reveal. Slow connections/browser restrictions may still cause delay; live verification pending.
 
 - At user's request, removed duplicate venue reminder panel after farewell avatars fade. Removed associated rendering/copying logic and print hook; preserved main Venue section, farewell text, buttons, avatar preload/playback/fade, and short-screen farewell spacing. User plans to propose a new ending idea later. Live verification pending.
+
+- Removed Share Invitation and Save as PDF buttons from Forever at user's request, including their click listeners to avoid errors. All remaining finale elements and avatar animation retained. Live verification pending.
