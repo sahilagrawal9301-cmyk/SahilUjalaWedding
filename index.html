@@ -170,6 +170,26 @@
 #invitation.welcome-arrived #welcome #welcomeCopy{animation-delay:1.4s}
 @media(max-width:767px) and (orientation:portrait){#welcome{padding-top:clamp(22px,5svh,44px)}#welcome .welcome-poetry{font-size:clamp(16px,4.5vw,19px);line-height:1.3;margin:8px auto}#welcome h2{margin:8px 0}#welcome #welcomeCopy{font-size:clamp(16px,4.5vw,19px);line-height:1.3;margin:8px auto 12px}#welcome .couple-stack{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){#invitation.welcome-arrived #welcome .welcome-poetry span,#invitation.welcome-arrived #welcome #welcomeCopy{animation:none!important}}
+
+#welcome .welcome-intro{display:contents}
+@media(max-width:767px) and (orientation:portrait){
+#welcome{padding:0 18px;min-height:0}
+#welcome .inner{margin:0 auto}
+#welcome .welcome-intro{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:var(--scene-height,calc(100dvh - 48px));padding:24px 8px;box-sizing:border-box}
+#welcome .welcome-intro .eyebrow{font-size:clamp(11px,3.3vw,14px);line-height:1.7;letter-spacing:.16em;max-width:330px}
+#welcome .welcome-intro .ornament{margin:16px 0 10px}
+#welcome .welcome-intro h2{font-size:clamp(34px,min(10vw,6.5svh),48px);line-height:1.1;margin:8px 0 20px}
+#welcome .welcome-poetry{font-size:clamp(20px,min(6vw,4svh),29px);line-height:1.4;margin:0 auto}
+#welcome .welcome-poetry span+span{margin-top:10px}
+#welcome #welcomeCopy{font-size:clamp(19px,min(5.5vw,3.6svh),26px);line-height:1.4;margin:24px auto 0}
+#welcome .couple-stack{min-height:var(--scene-height,calc(100dvh - 48px));margin:0 auto;padding:18px 8px;align-content:center;border-bottom:0}
+}
+#invitation.welcome-arrived #welcome .welcome-intro{animation:none}
+#invitation.welcome-arrived #welcome .welcome-intro>.eyebrow,#invitation.welcome-arrived #welcome .welcome-intro>.ornament,#invitation.welcome-arrived #welcome .welcome-intro>h2{animation:royal-welcome-reveal .95s ease-out both}
+#invitation.welcome-arrived #welcome .welcome-intro>.eyebrow{animation-delay:.15s}
+#invitation.welcome-arrived #welcome .welcome-intro>.ornament{animation-delay:.3s}
+#invitation.welcome-arrived #welcome .welcome-intro>h2{animation-delay:.45s}
+@media(prefers-reduced-motion:reduce){#invitation.welcome-arrived #welcome .welcome-intro>*{animation:none!important}}
 </style>
 <link rel="preload" as="image" href="./palace-courtyard.png" media="(min-width:768px), (orientation:landscape)">
 <link rel="preload" as="image" href="assets/palace-courtyard-mobile.png" media="(max-width:767px) and (orientation:portrait)">
@@ -606,11 +626,12 @@
 </section>
 <div id="invitation" class="hidden">
  <nav class="nav"><a href="#welcome">Welcome</a><a href="#countdown">Countdown</a><a href="#story">Our Story</a><a href="#celebrations">Celebrations</a><a href="#venue">Venue</a></nav>
- <section class="section welcome" id="welcome"><div class="inner">
+ <section class="section welcome" id="welcome"><div class="inner"><div class="welcome-intro">
   <div class="eyebrow">With the blessings of the Almighty and our elders</div><div class="ornament">✧ ❦ ✧</div>
   <h2>Two hearts. One beautiful journey.</h2>
   <div class="welcome-poetry"><span>Two souls, brought together by destiny.</span><span>Two families, united by love.</span><span>A thousand little moments, leading to one beautiful forever.</span></div>
   <p class="copy" id="welcomeCopy">With hearts full of joy, we invite you to celebrate this special beginning with us.</p>
+  </div>
   <div class="couple-stack" id="coupleNames">
    <div class="family-wing groom-wing">
    <div class="family-kicker">The groom</div>
@@ -782,7 +803,7 @@ function move(y,k){return new Promise(resolve=>{if(!valid(k)){resolve();return}c
 async function section(el,hold,k,resume){if(!valid(k))return;if(!resume)await move(top(el),k);if(!valid(k))return;if(!resume)await wait(hold);if(!valid(k))return;const bottom=top(el)+el.offsetHeight-innerHeight;if(bottom>scrollY+40){await move(bottom,k);if(valid(k))await wait(1800)}}
 const mobileWelcome=()=>matchMedia('(max-width:767px) and (orientation:portrait)').matches;
 const navH=()=>document.querySelector('.nav')?.offsetHeight||0;function sceneMetrics(){if(!mobileWelcome())return;const inv=document.getElementById('invitation');inv.style.setProperty('--scene-height',Math.max(200,innerHeight-navH())+'px');inv.style.setProperty('--scene-nav',navH()+'px');}const sceneTop=el=>top(el)-navH();window.addEventListener('resize',sceneMetrics);
-async function welcomeMobile(el,k,resume){const bride=el.querySelector('.bride-wing');if(!bride)return section(el,5000,k,resume);const stack=el.querySelector('.couple-stack');const brideStop=()=>Math.max(sceneTop(el),Math.min(top(el)+el.offsetHeight-innerHeight,top(stack)-navH()-Math.max(0,(innerHeight-navH()-stack.offsetHeight)/2)));if(!resume){await move(sceneTop(el),k);if(!valid(k))return;await wait(5000)}else if(scrollY>=brideStop()-40)return;if(!valid(k))return;await move(brideStop(),k);if(valid(k))await wait(5000)}
+async function welcomeMobile(el,k,resume){const bride=el.querySelector('.bride-wing');if(!bride)return section(el,5000,k,resume);const stack=el.querySelector('.couple-stack');const brideStop=()=>Math.max(sceneTop(el),top(stack)-navH());if(!resume){await move(sceneTop(el),k);if(!valid(k))return;await wait(5000)}else if(scrollY>=brideStop()-40)return;if(!valid(k))return;await move(brideStop(),k);if(valid(k))await wait(5000)}
 async function story(el,k,resume){if(mobileWelcome()){if(!resume){await move(sceneTop(el),k);if(valid(k))await wait(5500)}}else await section(el,5500,k,resume);if(!valid(k))return;let v=el.querySelector('.ex-screen video');if(!v){await wait(1200);v=el.querySelector('.ex-screen video')}if(!v||!valid(k))return;if(!mobileWelcome())await move(top(v)+v.offsetHeight/2-innerHeight/2,k);if(!valid(k))return;if(v.ended)v.currentTime=0;v.play().catch(()=>{v.controls=true});while(valid(k)&&!v.ended&&!v.error)await wait(250)}
 async function run(resume){if(!entered||reduced.matches||atEnd())return;sceneMetrics();const k=++epoch;manual=false;window.invitationTourActive=true;const list=sections();let start=0;if(resume){const line=scrollY+Math.min(innerHeight*.35,180);for(let n=0;n<list.length;n++)if(top(list[n])<=line)start=n}
 for(let n=start;n<list.length&&valid(k);n++){const el=list[n],here=resume&&n===start;if(el.id==='welcome'&&mobileWelcome())await welcomeMobile(el,k,here);else if(here&&!['story','celebrations','venue'].includes(el.id))continue;else if(el.id==='countdown'&&mobileWelcome()){const navHeight=document.querySelector('.nav')?.offsetHeight||0;el.style.setProperty('--count-nav',navHeight+'px');await move(top(el)-navHeight,k);if(valid(k))await wait(5000)}else if(el.id==='story')await story(el,k,here);else if(el.id==='celebrations'){const stage=el.querySelector('.celebration-stage');if(!here||mobileWelcome())await move(mobileWelcome()?sceneTop(el):top(el),k);if(!valid(k))break;if(!here)await wait(1200);if(!valid(k))break;if(!mobileWelcome()&&stage&&stage.offsetHeight+stage.getBoundingClientRect().top>innerHeight)await move(top(stage),k);if(valid(k))await window.runCelebrations?.()}else if(el.id==='venue'){if(!here||mobileWelcome())await move(sceneTop(el),k);if(!valid(k))break;if(valid(k))await window.runVenueSlides?.()}else if(el.id==='forever'){await move(mobileWelcome()?sceneTop(el):top(el)-navH(),k);if(valid(k)){window.startForever?.();await wait(9500)}}else await section(el,el.id==='welcome'?6500:el.id==='countdown'?5000:el.id==='memories'?5000:2000,k,here)}
