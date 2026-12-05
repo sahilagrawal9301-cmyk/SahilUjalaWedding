@@ -163,7 +163,7 @@
 </style><style>
 .intro.royal-art-ready .royal-gates{perspective:none;animation:none;overflow:hidden;background:transparent;animation:royal-surround 5.6s both}
 @keyframes royal-surround{0%,65%{background-color:#42291e;opacity:1}100%{opacity:0;visibility:hidden}}
-.royal-architecture{position:absolute;left:50%;top:60%;width:min(80vw,93.768svh);aspect-ratio:504/430;transform:translate(-50%,-50%);perspective:1200px;animation:architecture-pass 5.6s cubic-bezier(.45,.05,.2,1) both}
+.royal-architecture{position:absolute;left:50%;top:44%;width:min(80vw,93.768svh);aspect-ratio:504/430;transform:translate(-50%,-50%);perspective:1200px;animation:architecture-pass 5.6s cubic-bezier(.45,.05,.2,1) both}
 .royal-architecture .royal-side{position:absolute;top:0;height:100%;width:300%;overflow:hidden;z-index:0;pointer-events:none;transform:none!important;animation:none!important;filter:none!important}
 .royal-architecture .royal-side.side-west{right:100%;left:auto}
 .royal-architecture .royal-side.side-east{left:100%;right:auto}
@@ -176,6 +176,12 @@
 .royal-architecture .royal-leaf img{width:100%;height:100%;display:block}
 @keyframes architecture-pass{0%,48%{transform:translate(-50%,-50%) scale(1);opacity:1}90%{opacity:1}100%{transform:translate(-50%,-50%) scale(3.8);opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.royal-architecture{display:none}}
+</style><style>
+.royal-architecture .royal-vertical{position:absolute;left:-300%;width:700%;height:100%;pointer-events:none;z-index:-1;filter:none!important}
+.royal-architecture .royal-vertical.ceiling{bottom:100%;top:auto}
+.royal-architecture .royal-vertical.floor{top:100%;bottom:auto}
+.intro.royal-art-ready .royal-gates:before,.intro.royal-art-ready .royal-gates:after{display:none!important}
+.royal-architecture{isolation:isolate}
 </style></head>
 <body>
 <section class="intro" id="intro">
@@ -334,5 +340,5 @@ document.getElementById('share').addEventListener('click',async()=>{const data={
 document.getElementById('print').addEventListener('click',()=>window.print());
 </script>
 <script>
-(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const intro=document.querySelector('.intro'),gates=intro?.querySelector('.royal-gates');if(!gates)return;const names=['frame','left','right'];Promise.all(names.map(n=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='assets/royal-entrance-'+n+'.webp'}))).then(([frame,left,right])=>{if(performance.now()>2200)return;const scene=document.createElement('div');scene.className='royal-architecture';frame.className='royal-frame';scene.append(frame);for(const side of ['left','right']){const panel=document.createElement('div');panel.className='royal-side '+(side==='left'?'side-west':'side-east');const canvas=document.createElement('canvas');const w=frame.naturalWidth,h=frame.naturalHeight,strip=Math.floor(w*.19);canvas.width=w*3;canvas.height=h;const ctx=canvas.getContext('2d');const sx=side==='left'?0:w-strip;for(let offset=0,j=0;offset<canvas.width;offset+=strip,j++){const x=side==='left'?canvas.width-offset-strip:offset;ctx.save();ctx.translate(x,0);if(j%2===0){ctx.translate(strip,0);ctx.scale(-1,1)}ctx.drawImage(frame,sx,0,strip,h,0,0,strip,h);ctx.restore()}panel.append(canvas);scene.prepend(panel)}for(const [side,img] of [['left',left],['right',right]]){const leaf=document.createElement('div');leaf.className='royal-leaf '+side;leaf.append(img);scene.append(leaf)}intro.classList.add('royal-art-ready');gates.replaceChildren(scene)}).catch(()=>{});})();
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const intro=document.querySelector('.intro'),gates=intro?.querySelector('.royal-gates');if(!gates)return;const names=['frame','left','right'];Promise.all(names.map(n=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='assets/royal-entrance-'+n+'.webp'}))).then(([frame,left,right])=>{if(performance.now()>2200)return;const scene=document.createElement('div');scene.className='royal-architecture';frame.className='royal-frame';scene.append(frame);for(const edge of ['ceiling','floor']){const panel=document.createElement('canvas');panel.className='royal-vertical '+edge;const w=frame.naturalWidth,h=frame.naturalHeight,strip=Math.max(1,Math.floor(h*(edge==='floor'?.085:.025)));panel.width=w*7;panel.height=h;const ctx=panel.getContext('2d');for(let x=0;x<panel.width;x+=w){ctx.drawImage(frame,0,edge==='floor'?h-strip:0,w,strip,x,0,w,h)}scene.prepend(panel)}for(const side of ['left','right']){const panel=document.createElement('div');panel.className='royal-side '+(side==='left'?'side-west':'side-east');const canvas=document.createElement('canvas');const w=frame.naturalWidth,h=frame.naturalHeight,strip=Math.floor(w*.19);canvas.width=w*3;canvas.height=h;const ctx=canvas.getContext('2d');const sx=side==='left'?0:w-strip;for(let offset=0,j=0;offset<canvas.width;offset+=strip,j++){const x=side==='left'?canvas.width-offset-strip:offset;ctx.save();ctx.translate(x,0);if(j%2===0){ctx.translate(strip,0);ctx.scale(-1,1)}ctx.drawImage(frame,sx,0,strip,h,0,0,strip,h);ctx.restore()}panel.append(canvas);scene.prepend(panel)}for(const [side,img] of [['left',left],['right',right]]){const leaf=document.createElement('div');leaf.className='royal-leaf '+side;leaf.append(img);scene.append(leaf)}intro.classList.add('royal-art-ready');gates.replaceChildren(scene)}).catch(()=>{});})();
 </script></body></html>
