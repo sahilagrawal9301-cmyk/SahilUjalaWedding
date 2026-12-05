@@ -225,7 +225,37 @@
 .intro.avatar-ready .sub{animation-delay:7.1s}
 .intro.avatar-ready .rule,.intro.avatar-ready .date{animation-delay:7.4s}
 .intro.avatar-ready #enter,.intro.avatar-ready .tag{animation-delay:7.7s}
-</style></head>
+</style><style>
+/* Royal courtyard welcome: independent from the approved entrance. */
+#welcome{padding:clamp(60px,8vw,110px) 20px}
+#welcome .inner{max-width:1000px}
+#welcome:before{animation:none;transform:scale(1)}
+#welcome .inner>*{animation:none}
+#invitation.welcome-arrived #welcome:before{animation:royal-courtyard-glide 4s cubic-bezier(.2,.65,.3,1) both}
+@keyframes royal-courtyard-glide{from{transform:scale(1.07)}to{transform:scale(1)}}
+#welcome h2{font-size:clamp(32px,5vw,54px);margin:12px 0}
+#welcome .copy{font-size:clamp(18px,2.5vw,24px);max-width:620px;margin:12px auto 30px}
+#welcome .couple-stack{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:center;gap:12px;margin:34px auto 40px;padding:24px 12px;position:relative;border-block:1px solid #b8955970}
+#welcome .family-wing{position:relative;padding:34px 16px 28px;min-width:0;background:linear-gradient(180deg,rgba(255,250,245,.83),rgba(255,246,233,.55));border:1px solid #b8955990;border-radius:48% 48% 3px 3px / 22% 22% 3px 3px;outline:1px solid #b8955940;outline-offset:5px}
+#welcome .family-wing:before{content:"✧";display:block;color:#a47c42;font-size:22px;margin-bottom:10px}
+#welcome .family-kicker{font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.25em;color:#896338;margin-bottom:12px}
+#welcome .family-wing .names{font-size:clamp(32px,4.3vw,52px);line-height:1.2;overflow-wrap:break-word}
+#welcome .family-wing .parents{font-size:clamp(16px,2vw,20px);line-height:1.55;margin:14px 0 0;color:#654039}
+#welcome .family-wing .parents span{display:inline-block;font-weight:600}
+#welcome .couple-amp{margin:0;font-size:44px}
+#invitation.welcome-arrived #welcome .inner>:nth-child(-n+4),#invitation.welcome-arrived #welcome .family-wing,#invitation.welcome-arrived #welcome .couple-amp{animation:royal-welcome-reveal .95s ease-out both}
+#invitation.welcome-arrived #welcome .inner>:nth-child(1){animation-delay:.15s}
+#invitation.welcome-arrived #welcome .inner>:nth-child(2){animation-delay:.3s}
+#invitation.welcome-arrived #welcome .inner>:nth-child(3){animation-delay:.45s}
+#invitation.welcome-arrived #welcome .inner>:nth-child(4){animation-delay:.65s}
+#invitation.welcome-arrived #welcome .groom-wing{animation-delay:.95s}
+#invitation.welcome-arrived #welcome .couple-amp{animation-delay:1.2s}
+#invitation.welcome-arrived #welcome .bride-wing{animation-delay:1.45s}
+@keyframes royal-welcome-reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:640px){#welcome .couple-stack{grid-template-columns:minmax(0,1fr);gap:20px;max-width:390px;padding:22px 8px}#welcome .family-wing{padding:28px 15px 24px}#welcome .couple-amp{font-size:36px}#welcome .family-wing .names{font-size:clamp(36px,10vw,48px)}}
+@media(prefers-reduced-motion:reduce){#invitation.welcome-arrived #welcome:before,#invitation.welcome-arrived #welcome .inner>*,#invitation.welcome-arrived #welcome .family-wing,#invitation.welcome-arrived #welcome .couple-amp{animation:none!important}}
+</style>
+</head>
 <body>
 <section class="intro" id="intro">
  <div class="palace-scene" aria-hidden="true"></div>
@@ -249,13 +279,19 @@
   <h2>Two hearts. One beautiful journey.</h2>
   <p class="copy" id="welcomeCopy">Together with our families, we invite you to be part of our forever.</p>
   <div class="couple-stack" id="coupleNames">
+   <div class="family-wing groom-wing">
+   <div class="family-kicker">The groom</div>
    <div class="names" id="groomName">Sahil Agrawal</div>
    <div class="parents" >Son of<br><span id="groomParents">Deepak Agrawal &amp; Rashmi Agrawal</span></div>
    <div class="parents" id="grandparentsBlock">Grandson of<br><span id="groomGrandparents">Late Ram Bilas Agrawal &amp; Gayatri Devi Agrawal</span></div>
+   </div>
    <div class="names couple-amp" aria-label="and">&amp;</div>
+   <div class="family-wing bride-wing">
+   <div class="family-kicker">The bride</div>
    <div class="names" id="brideName">Ujala Bhojania</div>
    <div class="parents" >Daughter of<br><span id="brideParents">Shyam Sundar Bhojania &amp; Priti Bhojania</span></div>
    <div class="parents" id="brideGrandparentsBlock">Granddaughter of<br><span id="brideGrandparents">Late Biharilal Bhojania &amp; Late Geeta Devi Bhojania</span></div>
+   </div>
   </div>
   <div class="rule"></div><div class="eyebrow">Counting down to forever</div>
   <div class="countdown" aria-live="polite">
@@ -299,7 +335,7 @@
 <script>
 
 const enter=document.getElementById('enter');
-enter.addEventListener('click',()=>{enter.disabled=true;const intro=document.getElementById('intro');intro.classList.add('entering');const audio=document.getElementById('weddingAudio');if(audio.src)audio.play().catch(()=>{});setTimeout(()=>{intro.classList.add('hidden');document.getElementById('invitation').classList.remove('hidden');window.scrollTo(0,0);},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1000);});
+enter.addEventListener('click',()=>{enter.disabled=true;const intro=document.getElementById('intro');intro.classList.add('entering');const audio=document.getElementById('weddingAudio');if(audio.src)audio.play().catch(()=>{});setTimeout(()=>{intro.classList.add('hidden');document.getElementById('invitation').classList.remove('hidden');document.getElementById('invitation').classList.add('welcome-arrived');window.scrollTo(0,0);},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1000);});
 const target=new Date('2027-02-10T10:00:00+05:45').getTime();
 function tick(){let d=Math.max(0,target-Date.now());const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));}
 tick();setInterval(tick,1000);
