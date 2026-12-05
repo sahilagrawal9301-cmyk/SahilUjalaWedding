@@ -498,6 +498,11 @@
 .intro .royal-architecture.wide-architecture{width:max(100vw,177.68svh);top:50%}
 @supports(height:100svh){.intro .royal-architecture.wide-architecture{width:max(100vw,150svh);top:50%}.intro .royal-gates:before{content:'';position:absolute;inset:0;background:url('assets/royal-wide-frame.webp') center/cover no-repeat;filter:blur(18px) brightness(.75);transform:scale(1.08);pointer-events:none}}
 }
+
+@media(max-width:767px) and (orientation:portrait){
+.intro.royal-loading .royal-gates,.intro.royal-art-ready .royal-gates{background:#39231e url('assets/royal-wide-frame.webp') center/cover no-repeat!important}
+.intro.royal-loading .royal-gates:before,.intro.royal-art-ready .royal-gates:before{display:block!important;content:'';position:absolute;inset:0;background:url('assets/royal-wide-frame.webp') center/cover no-repeat;filter:blur(18px) brightness(.75);transform:scale(1.08);pointer-events:none}
+}
 </style></head>
 <body>
 <section class="intro" id="intro">
