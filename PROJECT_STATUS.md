@@ -259,3 +259,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Mobile Phera and Varmala date lines overlapped upper decorations. Lowered entire copy blocks by 3 percentage points (Phera 18% to 21%, Varmala 7% to 10%); all other styling unchanged. Await live clearance verification above and below text.
 
 - Lowered mobile Phera text block further from 21% to 25% at user request; Varmala and all other styling unchanged. Live clearance verification pending.
+
+- Guided auto-scroll inactivity timeout reduced from 5 seconds to 3 seconds at user request. Existing manual interruption, momentum handling, section holds, video waiting, and slideshow timings unchanged. Live verification pending.
