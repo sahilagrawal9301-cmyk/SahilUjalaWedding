@@ -242,6 +242,9 @@
 #welcome .family-wing .names{font-size:clamp(32px,4.3vw,52px);line-height:1.2;overflow-wrap:break-word}
 #welcome .family-wing .parents{font-size:clamp(16px,2vw,20px);line-height:1.55;margin:14px 0 0;color:#654039}
 #welcome .family-wing .parents span{display:inline-block;font-weight:600}
+#welcome #groomGrandparents,#welcome #brideGrandparents{white-space:nowrap;font-size:clamp(12px,1.35vw,17px);letter-spacing:-.015em}
+@media(max-width:640px){#welcome #groomGrandparents,#welcome #brideGrandparents{font-size:clamp(11px,3.25vw,15px)}}
+@media(max-width:340px){#welcome #groomGrandparents,#welcome #brideGrandparents{white-space:normal}}
 #welcome .couple-amp{margin:0;font-size:44px}
 #invitation.welcome-arrived #welcome .inner>:nth-child(-n+4),#invitation.welcome-arrived #welcome .family-wing,#invitation.welcome-arrived #welcome .couple-amp{animation:royal-welcome-reveal .95s ease-out both}
 #invitation.welcome-arrived #welcome .inner>:nth-child(1){animation-delay:.15s}
