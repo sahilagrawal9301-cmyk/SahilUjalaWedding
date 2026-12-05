@@ -114,3 +114,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 ## Opening redesign — 5 December 2026
 - Approved Design 1: Floral Inlay Royal Door, dark wood with gold floral inlay, scalloped arch, lanterns and blush flowers. Supersedes curtain design once implemented.
 - Target ~5 seconds: closed doors, male and female avatars perform Namaste and bow, straighten and turn, each opens one door, move aside to reveal existing palace background and logo. Avatar designs and animation assets pending approval; current live opening unchanged.
+
+- Approved avatar style C: semi-realistic royal hosts; male ivory sherwani and royal safa, female blush pink lehenga with golden embroidery. Concept artwork and motion implementation pending; existing website unchanged.
