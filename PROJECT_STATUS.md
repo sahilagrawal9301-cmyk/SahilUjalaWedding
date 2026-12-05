@@ -265,3 +265,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Hard 3-second manual inactivity resume: skip remaining ordinary current-section hold and move to next section; resumed story skips initial hold but retains video handling, celebrations skip introductory delay but retain slide durations, venue retains slideshow. Subsequent sections use original timings. Live verification pending.
 
 - User chose Option A: reuse existing artwork for mobile-first review of entrance, cover, welcome and countdown. Entrance first: portrait mobile architecture width 150svh instead of 177.68svh, matching blurred image surround to fill vertical margins, camera final scale 4.5 instead of 6, same avatar/door relative alignment and timings. Desktop unchanged. Live visual review required before proceeding to cover.
+
+- Fixed mobile entrance top/bottom cover bleed: existing ready-state rules had hidden the blurred surround and forced transparent background. Override with opaque palace artwork background and visible blurred surround during loading and entrance animation; normal final fade retained. Desktop unchanged; live verification pending.
