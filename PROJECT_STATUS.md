@@ -291,3 +291,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Mobile Welcome portrait courtyard artwork generated for review (proposed assets/palace-courtyard-mobile.png). Based on established royal blush/gold theme, not a verified direct adaptation of desktop image. Await approval/upload before integration; desktop and scrolling unchanged.
 
 - User supplied original desktop courtyard reference. Generated revised portrait artwork directly referencing it, including central fountain, blush curtains, domes and floral arch. Supersedes previous proposed artwork; awaiting approval/upload as assets/palace-courtyard-mobile.png. No live design changes yet.
+
+- Reference-matched mobile Welcome courtyard uploaded and verified at assets/palace-courtyard-mobile.png (2544253 bytes, blob 8d30a1c2e9f728ff4e8c128989b3eb5758801111). Integrated portrait-only <=767px with centered cover and media-specific preload. Existing readability overlay, family layout, glide animation, and five-second holds unchanged. Desktop original preserved. Live cropping/readability review pending.
