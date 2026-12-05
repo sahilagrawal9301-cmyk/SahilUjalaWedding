@@ -110,3 +110,7 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 
 ## RSVP removed — 4 December 2026
 - User superseded earlier RSVP choices: removed entire guest RSVP section, navigation link, styles and submission handler; removed admin RSVP toggle and disabled content flag. Existing backend endpoint and historical responses retained, not exposed on invitation. Venue and footer unchanged. Live deployment verification pending.
+
+## Opening redesign — 5 December 2026
+- Approved Design 1: Floral Inlay Royal Door, dark wood with gold floral inlay, scalloped arch, lanterns and blush flowers. Supersedes curtain design once implemented.
+- Target ~5 seconds: closed doors, male and female avatars perform Namaste and bow, straighten and turn, each opens one door, move aside to reveal existing palace background and logo. Avatar designs and animation assets pending approval; current live opening unchanged.
