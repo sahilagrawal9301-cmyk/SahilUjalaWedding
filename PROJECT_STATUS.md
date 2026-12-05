@@ -197,3 +197,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Storybook: reduced reading hold to 4s; retained 2s flip, replaced midpoint right-page content swap with outgoing cloned leaf rotating over incoming page, with gradual shading/opacity transition. Mobile overlay sized to outgoing text page. Opening/closing unchanged. Live visual verification pending.
 
 - Synchronized storybook photo with page turn: retain old left photo during flip, show next photo on reverse of rotating leaf, commit new left photo when animation finishes; retain 4s hold and 2s flip. Live visual verification pending.
+
+- User requested reverting the latest photo synchronization change. Restored index.html exactly to commit 69577ae62db4a5ec01f286cf0dd1d3c43c3a31c7 (4s reading hold, 2s overlapping page flip). Latest reverse-leaf photo change removed. Live verification pending.
