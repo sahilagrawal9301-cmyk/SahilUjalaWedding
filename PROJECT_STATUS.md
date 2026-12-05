@@ -130,3 +130,8 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Interim browser-controlled pose sequence committed in index.html (d1ae6de). Loads opening.webp and pose-01.webp through pose-16.webp from assets/royal-opening/, plays once with requestAnimationFrame and crossfades into existing invitation at 5 seconds. Existing curtains remain fallback if assets missing or slow; reduced motion skips new animation. User must upload supplied extracted WebP assets. Combined low-resolution pose frames are interim, not independent rigged avatars/door panels; visual and deployment testing pending.
 
 - Verified all 17 nonempty WebP files uploaded directly under assets/ (opening.webp and pose-01.webp through pose-16.webp). Updated index.html asset base to assets/ to match actual upload. No re-upload required. Live Cloudflare playback, timing and visual quality remain unverified.
+
+## Seamless entrance redesign — stage 1
+- User rejected standalone frame sequence as cheap/disconnected. Approved staged approach: seamless doors first, refine camera/logo, then avatars.
+- Removed frame playback and curtain markup from active opening; added independent inline SVG floral-inlay door leaves with CSS 3D hinge rotations directly over existing palace background and invitation. Logo starts at 2.7s while doors open; gates finish at 5s; staggered text follows. Reduced-motion support retained. No new binary assets required. Existing uploaded pose assets retained but unused.
+- Commit fcdc04c. SVG door artwork is a provisional vector interpretation, not the exact approved photorealistic door. Avatars intentionally omitted at this stage. Live desktop/mobile verification and visual refinement pending.
