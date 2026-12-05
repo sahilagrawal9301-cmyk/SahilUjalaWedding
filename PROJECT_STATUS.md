@@ -317,3 +317,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Refined farewell video replacement verified: 2641287 bytes, blob b444f275d1c1640e909b5413e05b74f1e1a90b00. Live blue-gap, knee-opacity and smooth fade review pending.
 
 - Fixed Forever text flashing before reveal: hide copy children until forever-arrived, including replay reset; retain visible text for reduced motion and print. Timing unchanged; live verification pending.
+
+- User approved restoring Forever Starts Here as final section after Venue. Updated markup and guided tour order; retained venue slideshow, farewell reveal/fade/replay, buttons and existing timings. Tour ends on Forever without forced extra scroll. Live verification pending.
