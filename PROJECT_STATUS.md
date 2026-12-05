@@ -141,3 +141,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Verified all three Design 1 architecture WebP assets uploaded at expected assets/ paths. No path correction needed. Live deployment and visual alignment remain unverified.
 
 - User reported initial palace entrance too zoomed/cropped, losing floor. Changed architecture sizing from cover (max) to contain (min) to preserve full original artwork at start across aspect ratios; added blurred matching surround for unused viewport space, fading during entrance. Existing hinge and invitation timing retained. Live framing and surround transition pending user verification.
+
+- User approved extending stationary architecture to fill empty sides. Replaced blurred surround with canvas-generated mirrored repeating outer 19% strips of existing entrance frame, attached to same camera scene; central doorway and floor framing unchanged. This is an interim procedural extension, not bespoke outpainted architecture; repetition/seams and live appearance need verification. No asset uploads required.
