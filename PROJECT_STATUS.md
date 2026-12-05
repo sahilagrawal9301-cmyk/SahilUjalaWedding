@@ -195,3 +195,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User requested slower right-hand flip and six-second reading interval. Updated page-turn animation to 2s and reading hold to 6s (approximately 8s start-to-start); opening and closing remain 1.4s. No other design changes. Live verification pending.
 
 - Storybook: reduced reading hold to 4s; retained 2s flip, replaced midpoint right-page content swap with outgoing cloned leaf rotating over incoming page, with gradual shading/opacity transition. Mobile overlay sized to outgoing text page. Opening/closing unchanged. Live visual verification pending.
+
+- Synchronized storybook photo with page turn: retain old left photo during flip, show next photo on reverse of rotating leaf, commit new left photo when animation finishes; retain 4s hold and 2s flip. Live visual verification pending.
