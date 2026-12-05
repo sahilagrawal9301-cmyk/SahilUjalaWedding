@@ -144,7 +144,8 @@
 .venue-slides{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:inherit}#venue .venue-slides img{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .65s ease}#venue .venue-slides img.active{opacity:1}@media(prefers-reduced-motion:reduce){#venue .venue-slides img{transition:none}}@media(max-width:767px) and (orientation:portrait){.celebration-slide.phera-petals{background-size:cover;background-position:center bottom}}
 @media(max-width:767px) and (orientation:portrait){.celebration-slide.reception-night{background-size:cover;background-position:center bottom}.celebration-slide.reception-night .celebration-copy{top:22%;color:#fff8e9;text-shadow:0 1px 5px #07101e}.celebration-slide.reception-night .celebration-copy h3,.celebration-slide.reception-night .celebration-copy p,.celebration-slide.reception-night .celebration-copy .celebration-date,.celebration-slide.reception-night .celebration-copy .celebration-time{color:#fff0cc;text-shadow:0 1px 5px #07101e}}
 </style>
-<link rel="preload" as="image" href="./palace-courtyard.png">
+<link rel="preload" as="image" href="./palace-courtyard.png" media="(min-width:768px), (orientation:landscape)">
+<link rel="preload" as="image" href="assets/palace-courtyard-mobile.png" media="(max-width:767px) and (orientation:portrait)">
 <style>
 .intro .royal-gates{position:absolute;inset:0;z-index:5;perspective:1400px;perspective-origin:50% 50%;pointer-events:none;overflow:hidden;animation:gate-finish 5s both}
 .royal-leaf{position:absolute;top:0;bottom:0;width:50.05%;backface-visibility:hidden;transform-style:preserve-3d;box-shadow:0 0 24px #2a160f88;will-change:transform}
@@ -528,6 +529,8 @@
 .intro .cover-calendar{width:min(250px,100%);margin:8px auto 14px;font-family:'Cormorant Garamond',Georgia,serif;letter-spacing:0;color:#742e37}.calendar-month{font-size:24px;font-style:italic;font-weight:600;line-height:1.1;margin-bottom:5px}.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px 2px;align-items:center}.calendar-weekday{font-size:12px;color:#79502f;font-weight:600}.calendar-day{position:relative;display:grid;place-items:center;height:23px;font-size:16px;line-height:1}.calendar-day b{font-weight:500;z-index:1}.calendar-day.wedding-day b{font-weight:700}.calendar-day svg{position:absolute;width:31px;height:28px;overflow:visible;fill:#efd2cc80;stroke:#ad626a;stroke-width:1.6;animation:calendar-heart .65s 8s both}.calendar-day svg path{stroke-dasharray:125;animation:calendar-draw .85s 8s both}@keyframes calendar-heart{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@keyframes calendar-draw{from{stroke-dashoffset:125}to{stroke-dashoffset:0}}@media(max-width:767px) and (orientation:portrait){.intro .cover-calendar{width:min(224px,100%);margin:6px auto 10px}.calendar-month{font-size:21px}.calendar-day{height:20px;font-size:14px}.calendar-day svg{width:27px;height:25px}.intro .wedding-logo{width:min(100%,210px,24svh)}.intro .rule{margin:7px auto}.intro .arch{margin-top:-3svh}}@media(prefers-reduced-motion:reduce){.calendar-day svg,.calendar-day svg path{animation:none!important;stroke-dashoffset:0}}
 
 .intro .cover-calendar .calendar-day.wedding-day svg{fill:#8e3546;stroke:#e5b96d;stroke-width:2.3;filter:drop-shadow(0 2px 3px #742e3755)}.intro .cover-calendar .calendar-day.wedding-day b{color:#fffaf0;font-weight:700;text-shadow:0 1px 2px #54202c;font-size:1.12em}.intro .cover-calendar .calendar-day.wedding-day svg path{stroke-linejoin:round}
+
+@media(max-width:767px) and (orientation:portrait){#welcome:before{background-image:url('assets/palace-courtyard-mobile.png');background-position:center center;background-size:cover}}
 </style></head>
 <body>
 <section class="intro" id="intro">
