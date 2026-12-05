@@ -347,3 +347,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User reported reel invisible and requested rectangular full-height video rather than photo-sized frame. Replaced metadata-probe-dependent miniature screen with direct portrait video element overlay, full stage height, object-fit contain, no cropping or decorative frame. Six-photo gallery shows first for 5.5s, then reel fades in; mobile fills portrait stage, desktop centered with gallery visible at sides. Preload starts near countdown; guided tour waits for playback completion, with fallback if play blocked. Live verification pending.
 
 - Clarified story layout: six photographs remain visible throughout reel playback. Reel occupies central gap only, rectangular 9:16 uncropped; desktop width 23% of stage, mobile 43%, centered vertically near photo rows. Existing preload, 5.5s gallery introduction and playback hold unchanged. Live positioning verification pending.
+
+- User approved central portrait reel layout with all six photographs continuously visible. Existing implementation verified in main; awaiting live visual review.
