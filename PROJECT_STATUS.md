@@ -118,3 +118,11 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Approved avatar style C: semi-realistic royal hosts; male ivory sherwani and royal safa, female blush pink lehenga with golden embroidery. Concept artwork and motion implementation pending; existing website unchanged.
 
 - Final combined opening artwork approved: both semi-realistic avatars standing immediately next to each other at center, male left and female right, in Namaste before floral inlay doors. Approved static visual only; animation assets and website integration still pending.
+
+## Royal opening implementation status — 5 December 2026
+- User approved proceeding with coded HTML/CSS/JavaScript animation, not a GIF/video as final implementation. Target approximately 5 seconds, once on page load, responsive mobile/desktop; preserve existing palace background, logo, invitation text and interior.
+- Approved static artwork: Design 1 floral inlay doors, semi-realistic male ivory sherwani and royal safa, female blush pink lehenga with gold embroidery, standing next to each other at center (male left). Sequence: Namaste, bow, straighten, turn toward doors, open one leaf each, step aside, reveal existing invitation.
+- Generated initial 16-frame animation preview and subsequent transparent pose-sheet concept. Neither is approved as final animation asset; doors and avatars remain combined in the pose sheet. Independent door panels and character poses still need preparation for the intended layered implementation.
+- Inspected current index.html curtain markup and CSS. No animation implementation or asset upload has been committed yet; current live opening remains unchanged.
+- Planned asset directory: assets/royal-opening/. GitHub connector writes UTF-8 text, so binary assets may require manual upload by user; provide exact filenames and instructions once ready. No user action required yet.
+- Next: prepare separate assets, implement synchronized door transforms and character pose transitions, integrate with existing logo/text reveal, support reduced motion, test mobile/desktop and verify Cloudflare deployment. Do not treat generated previews as completed implementation.
