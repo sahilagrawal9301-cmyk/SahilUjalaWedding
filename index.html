@@ -311,7 +311,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
 </script>
 <script>
 (()=>{const intro=document.getElementById('intro');if(!intro||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const base='assets/royal-opening/';const load=src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=base+src;});
+const base='assets/';const load=src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=base+src;});
 let cancelled=false;const timeout=setTimeout(()=>{cancelled=true},3500);
 Promise.all([load('opening.webp'),...Array.from({length:16},(_,i)=>load('pose-'+String(i+1).padStart(2,'0')+'.webp'))]).then(images=>{clearTimeout(timeout);if(cancelled)return;const layer=document.createElement('div');layer.className='royal-opening';layer.setAttribute('aria-hidden','true');const picture=images[0];layer.append(picture);intro.append(layer);intro.classList.add('royal-playing');const curtains=intro.querySelectorAll('.palace-curtain');curtains.forEach(x=>x.style.display='none');const start=performance.now();let last=-1;function tick(now){const elapsed=now-start;if(elapsed>=4350){intro.classList.remove('royal-playing');intro.classList.add('royal-reveal');layer.classList.add('done');setTimeout(()=>layer.remove(),650);return;}const index=elapsed<350?0:Math.min(16,1+Math.floor((elapsed-350)/250));if(index!==last){const next=images[index];next.className=index?'pose':'';layer.replaceChildren(next);last=index;}requestAnimationFrame(tick);}requestAnimationFrame(tick);}).catch(()=>clearTimeout(timeout));})();
 </script></body></html>
