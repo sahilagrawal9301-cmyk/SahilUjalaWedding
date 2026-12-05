@@ -277,3 +277,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Front cover typography refinement: increased mobile invitation line sizes, changed cover date to Cinzel semibold on mobile and desktop, bold cover hashtag on both. Button wording options offered; existing wording retained pending selection. Live mobile text fit verification pending.
 
 - User selected Unlock Our Forever for front cover entry button on both mobile and desktop. Date font options presented; Cinzel retained pending selection.
+
+- User approved miniature February 2027 calendar replacing front cover date line on mobile and desktop. Monday-first grid, 10 Wednesday and 11 Thursday highlighted with animated rose heart outlines, accessible date label, responsive sizing. Mobile logo slightly reduced and spacing compacted to accommodate calendar. Unlock Our Forever retained. Calendar fixed to confirmed dates; live fit and animation verification pending.
