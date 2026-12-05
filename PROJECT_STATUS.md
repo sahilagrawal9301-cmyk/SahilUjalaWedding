@@ -289,3 +289,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Mobile portrait Welcome guided tour now holds opening/groom view 5 seconds, scrolls to center bride panel, holds 5 seconds, then proceeds to Countdown. Manual resume retains 3-second idle rule and advances to bride if not already there, otherwise Countdown. Desktop timing and design unchanged. Live viewport fit/timing pending verification.
 
 - Mobile Welcome portrait courtyard artwork generated for review (proposed assets/palace-courtyard-mobile.png). Based on established royal blush/gold theme, not a verified direct adaptation of desktop image. Await approval/upload before integration; desktop and scrolling unchanged.
+
+- User supplied original desktop courtyard reference. Generated revised portrait artwork directly referencing it, including central fountain, blush curtains, domes and floral arch. Supersedes previous proposed artwork; awaiting approval/upload as assets/palace-courtyard-mobile.png. No live design changes yet.
