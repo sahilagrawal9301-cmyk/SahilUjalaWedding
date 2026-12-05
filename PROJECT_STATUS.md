@@ -309,3 +309,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Closing feedback: translucent avatars, no fade, no replay. Confirmed old alpha mask holes in source sample; regenerated opaque foreground WebM locally, awaiting manual replacement of assets/forever-walk.webm. Implemented final 1.5s video-time fade, hide on end, reset below 15% visibility and replay at 65%. Live verification pending.
 
 - Replacement forever-walk.webm verified in main: 2476261 bytes, blob a1f3eac4c5a98c621e5fcdf0750ac060eb81d42e. Awaiting live opacity/fade/replay review.
+
+- User requested Venue as final section. Moved Forever before Venue in markup and guided tour, retained its styling and buttons, allowed 9.5s farewell hold before advancing, removed final forced bottom scroll to preserve venue framing. Live verification pending.
