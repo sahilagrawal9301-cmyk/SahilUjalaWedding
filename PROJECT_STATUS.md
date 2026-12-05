@@ -327,3 +327,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Finale now repeats destination heading, hotel, location, dates and directions in a translucent ivory/gold panel after avatar ended; copies current venue values, resets on replay, fallback on playback error/reduced motion. Existing venue mosaic retained. Live responsive overlap/readability verification pending.
 
 - Venue post-reveal hold reduced from 5s to 1s (800ms text fade plus 1000ms hold), then auto-scroll to Forever. All other timings unchanged. Live verification pending.
+
+- Farewell video now preloads automatically as venue approaches (200px observer margin), rather than first requesting video at finale arrival. No forced seek on first play; reduced-motion preference respected. Existing text, fade and venue reveal timings retained. Mobile network/browser buffering and live verification pending.
