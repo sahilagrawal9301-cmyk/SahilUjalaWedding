@@ -140,6 +140,7 @@
 .intro .tag{font-size:23px}
 @media(max-width:620px){.intro .sub{max-width:100%}.intro .arch .eyebrow{max-width:100%}}
 
+#venue{background:radial-gradient(ellipse at center,#fffaf5,#f8eee9 70%,#efdcd4);padding:56px 20px 64px}#venue .inner{max-width:720px}#venue h2{font-family:'Great Vibes',cursive;font-weight:400;color:#8d5c60;font-size:clamp(38px,7vw,64px);margin:12px 0}#venue .venue-photo{margin:20px auto 24px;padding:5px;border:1px solid #b89559;outline:1px solid #b89559;outline-offset:4px;border-radius:110px 110px 5px 5px;max-width:620px;background:#fffaf5}#venue .venue-photo[hidden]{display:none}#venue .venue-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:105px 105px 3px 3px}#venue .hotel{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(26px,5vw,42px);color:#76534b}#venue #venueLocation{margin:8px 0;color:#76534b}#venue .venue-date{font-size:15px;letter-spacing:.08em;color:#8d5c60}#venue .venue-message{font-style:italic;font-size:18px;line-height:1.4;margin:16px auto 22px}#venue .venue-directions{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;background:#8d5c60;color:#fffaf5;border-color:#8d5c60} @media(max-width:767px){#venue{padding:40px 24px 48px}#venue .venue-photo{border-radius:75px 75px 4px 4px;margin:18px auto 22px}#venue .venue-photo img{border-radius:70px 70px 3px 3px}#venue .venue-directions{width:100%;max-width:300px}}
 </style>
 <link rel="preload" as="image" href="./palace-courtyard.png">
 <style>
@@ -551,10 +552,12 @@
  </div></section>
  <section class="section gallery hidden" id="memories"><div class="inner"><div class="eyebrow">Moments to remember</div><h2>Our Memories</h2><div class="ornament">❦</div><div class="gallery-grid" id="galleryGrid"></div></div></section>
  <section class="section venue" id="venue"><div class="inner">
-  <div class="eyebrow">Where we celebrate</div><h2>The Venue</h2><div class="ornament">⌖</div>
+  <div class="eyebrow">Where we celebrate</div><h2>The Wedding Destination</h2><div class="ornament">❦</div>
+  <figure class="venue-photo" hidden><img src="assets/venue-hotel.webp" alt="Hotel Siddhartha Vilasa, Bhairahawa" loading="lazy" decoding="async" onload="this.parentElement.hidden=false" onerror="this.parentElement.hidden=true"></figure>
   <div class="hotel" id="venueName">Hotel Siddhartha Vilasa</div><p id="venueLocation">Bhairahawa, Nepal</p>
-  <p>We look forward to celebrating with you at the same venue for all wedding festivities.</p>
-  <a class="btn" id="mapLink" href="https://www.google.com/maps/search/?api=1&query=Hotel+Siddhartha+Vilasa+Bhairahawa+Nepal" target="_blank" rel="noopener">Get directions</a>
+  <p class="venue-date">10–11 February 2027</p>
+  <p class="venue-message">A beautiful destination for the beginning of our forever.</p>
+  <a class="btn filled venue-directions" id="mapLink" href="https://www.google.com/maps/search/?api=1&query=Hotel+Siddhartha+Vilasa+Bhairahawa+Nepal" target="_blank" rel="noopener">⌖ &nbsp; Get Directions</a>
  </div></section>
  <footer class="footer"><div class="ornament">✧ ❦ ✧</div><h2>Forever starts here.</h2><div class="names" style="font-size:38px">Sahil <span class="amp">&</span> Ujala</div><p class="hashtag">#FromTrekToUS</p><div class="rule"></div>
   <button class="btn" id="share">Share invitation</button> <button class="btn" id="print">Save as PDF</button>
