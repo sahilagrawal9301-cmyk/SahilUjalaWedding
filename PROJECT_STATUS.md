@@ -333,3 +333,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User confirmed mobile farewell avatar delay resolved after venue-stage video preloading. Mark playback-delay issue closed.
 
 - Mobile welcome second stop now targets full couple-stack rather than bride alone; compact family panel spacing and reduced bottom whitespace to fit both complete family details within typical mobile viewport. First stop and 5s holds retained; desktop unchanged. Very short screens may still require manual scrolling; live verification pending.
+
+- Added approved Option D welcome poem and closing invitation sentence; retained Almighty and elders eyebrow and existing heading. Legacy default welcome copy maps to new sentence, custom admin copy retained. Staggered italic poem reveal and compact mobile spacing; existing full-family second stop unchanged. Live verification pending.
