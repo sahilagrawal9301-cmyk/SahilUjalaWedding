@@ -323,3 +323,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Venue redesigned as responsive full-screen five-photo mosaic, replacing framed slideshow. Photos reveal cumulatively at 2s intervals, then shade and venue copy reveal, followed by 5s hold. Desktop hero plus four tiles; mobile wide top plus four tiles. Existing venue IDs, directions, finale order retained; reduced-motion/print fallback. Live crop and timing verification pending.
 
 - Venue mosaic base and dividers changed to pure white; first photo visible immediately once loaded, removed all-image loading gate. Remaining 2s reveal intervals unchanged. Live verification pending.
+
+- Finale now repeats destination heading, hotel, location, dates and directions in a translucent ivory/gold panel after avatar ended; copies current venue values, resets on replay, fallback on playback error/reduced motion. Existing venue mosaic retained. Live responsive overlap/readability verification pending.
