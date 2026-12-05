@@ -355,3 +355,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Approved romantic story replaces heading on actual reel playing event, with fixed shared header footprint and crossfade; initial title visible immediately. Reel fades into ivory/blush ornamental tile during final 0.5s to avoid black ending, replay supported. Removed extra 1.2s celebration entry wait and hid initial Mayra until timed slideshow starts, so each function has nominal 5s hold. Live verification pending.
 
 - All six Our Story photos now fade in simultaneously over 2 seconds with gentle 4px rise; removed staggered per-photo delays. Immediate heading, 4s reel start and other timings unchanged. Live verification pending.
+
+- Story reel now shares the six photos' simultaneous 2s fade and 4px rise, triggered in the same class update. Removed separate 4s playback delay; romantic copy still swaps on actual playing event, existing ending fade/replay and guided hold retained. Video readiness can still depend on buffering; live verification pending.
