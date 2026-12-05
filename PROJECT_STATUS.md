@@ -357,3 +357,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - All six Our Story photos now fade in simultaneously over 2 seconds with gentle 4px rise; removed staggered per-photo delays. Immediate heading, 4s reel start and other timings unchanged. Live verification pending.
 
 - Story reel now shares the six photos' simultaneous 2s fade and 4px rise, triggered in the same class update. Removed separate 4s playback delay; romantic copy still swaps on actual playing event, existing ending fade/replay and guided hold retained. Video readiness can still depend on buffering; live verification pending.
+
+- User reported side cropping on top-left Pic1 and bottom-right Pic6. Applied targeted object-fit:contain with centered ivory matting on both mobile and desktop to retain full original photographs within existing frames, without altering the other four photographs or reel. If the resulting empty space is visually excessive, revisit individual landscape frames after live review. Live verification pending.
