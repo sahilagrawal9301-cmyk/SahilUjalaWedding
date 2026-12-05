@@ -554,11 +554,12 @@
 .forever-petals i{position:absolute;left:var(--x);top:-20px;width:9px;height:15px;border-radius:75% 10% 70% 30%;background:linear-gradient(130deg,#ffd1dc,#c93e70);opacity:0}
 .forever-scene.forever-arrived .forever-petals i{animation:forever-petal var(--d) linear var(--delay) infinite}
 @keyframes forever-petal{0%{transform:translate(0,-20px) rotate(0);opacity:0}10%{opacity:.8}90%{opacity:.7}100%{transform:translate(45px,110svh) rotate(400deg);opacity:0}}
+.forever-scene:not(.forever-arrived) .forever-copy>*{opacity:0;visibility:hidden}
 .forever-scene.forever-arrived .forever-copy>*{animation:forever-reveal .9s ease both;animation-delay:calc(var(--n,0)*.3s)}
 @keyframes forever-reveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:767px) and (orientation:portrait){.footer.forever-scene{min-height:var(--scene-height,calc(100svh - 48px));background-image:url('assets/forever-background-mobile.png');background-position:center;background-size:cover}.forever-copy{width:82%;padding-top:clamp(40px,10svh,85px)}.forever-copy h2{font-size:clamp(25px,7vw,38px)}.forever-copy .names{font-size:clamp(36px,10vw,52px)}.forever-copy .hashtag{font-size:13px}.forever-actions .btn{font-size:11px;padding:7px 9px;min-height:38px}.forever-walk{width:145%;max-width:none;bottom:0}}
-@media(prefers-reduced-motion:reduce){.forever-scene .forever-copy>*{animation:none!important}.forever-petals,.forever-walk{display:none}}
-@media print{.footer.forever-scene{min-height:0;background:none;color:#702b36}.forever-copy{padding:12px 0}.forever-petals,.forever-walk{display:none!important}.forever-copy>*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.forever-scene .forever-copy>*,.forever-scene:not(.forever-arrived) .forever-copy>*{animation:none!important;opacity:1;visibility:visible}.forever-petals,.forever-walk{display:none}}
+@media print{.footer.forever-scene{min-height:0;background:none;color:#702b36}.forever-copy{padding:12px 0}.forever-petals,.forever-walk{display:none!important}.forever-copy>*,.forever-scene:not(.forever-arrived) .forever-copy>*{animation:none!important;opacity:1;visibility:visible}}
 </style></head>
 <body>
 <section class="intro" id="intro">
