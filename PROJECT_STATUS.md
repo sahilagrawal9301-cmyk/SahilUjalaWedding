@@ -281,3 +281,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User approved miniature February 2027 calendar replacing front cover date line on mobile and desktop. Monday-first grid, 10 Wednesday and 11 Thursday highlighted with animated rose heart outlines, accessible date label, responsive sizing. Mobile logo slightly reduced and spacing compacted to accommodate calendar. Unlock Our Forever retained. Calendar fixed to confirmed dates; live fit and animation verification pending.
 
 - Increased contrast of February 10 and 11 on both cover layouts: opaque burgundy hearts, thicker gold outline, subtle shadow and larger bold ivory numerals. Calendar sizing and animations retained. Live contrast verification pending.
+
+- Removed arrow from Unlock Our Forever on both layouts. Auto-entry after five continuous seconds of fully visible button in foreground, excluding royal-loading; manual click cancels timer and duplicate entry guarded. Reuses existing transition and guided tour. Browser autoplay may block audio on automatic entry; live timing verification pending.
