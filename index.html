@@ -160,6 +160,16 @@
 .intro .rule,.intro .date{animation:soft-cover-rise 1.3s 4.8s both}
 .intro .btn.filled,.intro .tag{animation:soft-cover-rise 1.3s 5.2s both}
 @media(prefers-reduced-motion:reduce){.intro .royal-gates{display:none}.intro .arch *{animation:none!important;visibility:visible!important}}
+</style><style>
+.intro.royal-art-ready .royal-gates{perspective:none;animation:none;overflow:hidden}
+.royal-architecture{position:absolute;left:50%;top:50%;width: max(100vw,117.21svh);aspect-ratio:504/430;transform:translate(-50%,-50%);perspective:1200px;animation:architecture-pass 5.6s cubic-bezier(.45,.05,.2,1) both}
+.royal-architecture .royal-frame{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.royal-architecture .royal-leaf{top:6.279%;bottom:auto;height:86.047%;width:29.365%;box-shadow:none;z-index:1}
+.royal-architecture .royal-leaf.left{left:21.032%}
+.royal-architecture .royal-leaf.right{left:50.198%;right:auto}
+.royal-architecture .royal-leaf img{width:100%;height:100%;display:block}
+@keyframes architecture-pass{0%,48%{transform:translate(-50%,-50%) scale(1);opacity:1}90%{opacity:1}100%{transform:translate(-50%,-50%) scale(3.8);opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.royal-architecture{display:none}}
 </style></head>
 <body>
 <section class="intro" id="intro">
@@ -317,4 +327,6 @@ loadPublishedContent();
 document.getElementById('share').addEventListener('click',async()=>{const data={title:'Sahil & Ujala — Wedding Invitation',text:'Join us on 10–11 February 2027 in Bhairahawa, Nepal. #FromTrekToUS',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Invitation link copied.');}}catch(e){}});
 document.getElementById('print').addEventListener('click',()=>window.print());
 </script>
-</body></html>
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const intro=document.querySelector('.intro'),gates=intro?.querySelector('.royal-gates');if(!gates)return;const names=['frame','left','right'];Promise.all(names.map(n=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='assets/royal-entrance-'+n+'.webp'}))).then(([frame,left,right])=>{if(performance.now()>2200)return;const scene=document.createElement('div');scene.className='royal-architecture';frame.className='royal-frame';scene.append(frame);for(const [side,img] of [['left',left],['right',right]]){const leaf=document.createElement('div');leaf.className='royal-leaf '+side;leaf.append(img);scene.append(leaf)}intro.classList.add('royal-art-ready');gates.replaceChildren(scene)}).catch(()=>{});})();
+</script></body></html>
