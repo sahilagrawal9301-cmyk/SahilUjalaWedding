@@ -204,6 +204,21 @@
 .intro.royal-loading #enter{visibility:hidden}
 .intro.royal-art-ready #enter{animation:wide-text 1.3s 4.2s both;visibility:visible}
 @media(prefers-reduced-motion:reduce){.intro #enter{animation:none!important;visibility:visible}}
+</style><style>
+/* Optional independently rendered transparent character animation, sharing the entrance clock. */
+.wide-architecture .avatar-motion{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:2;pointer-events:none}
+.intro.avatar-ready .wide-architecture{animation:avatar-camera 5.6s cubic-bezier(.45,.05,.2,1) both}
+@keyframes avatar-camera{0%,57.1429%{transform:translate(-50%,-50%) scale(1);opacity:1}88%{opacity:1}100%{transform:translate(-50%,-50%) scale(6);opacity:0;visibility:hidden}}
+.intro.avatar-ready .royal-leaf.left{animation:avatar-hinge-left 2s 2.5s cubic-bezier(.45,.05,.2,1) both}
+.intro.avatar-ready .royal-leaf.right{animation:avatar-hinge-right 2s 2.5s cubic-bezier(.45,.05,.2,1) both}
+@keyframes avatar-hinge-left{from{transform:rotateY(0)}to{transform:rotateY(90deg)}}
+@keyframes avatar-hinge-right{from{transform:rotateY(0)}to{transform:rotateY(-90deg)}}
+.intro.avatar-ready .wedding-logo{animation-delay:5s}
+.intro.avatar-ready .arch .eyebrow{animation-delay:5.3s}
+.intro.avatar-ready .intro-inviting{animation-delay:5.6s}
+.intro.avatar-ready .sub{animation-delay:5.9s}
+.intro.avatar-ready .rule,.intro.avatar-ready .date{animation-delay:6.2s}
+.intro.avatar-ready #enter,.intro.avatar-ready .tag{animation-delay:6.5s}
 </style></head>
 <body>
 <section class="intro" id="intro">
@@ -362,5 +377,5 @@ document.getElementById('share').addEventListener('click',async()=>{const data={
 document.getElementById('print').addEventListener('click',()=>window.print());
 </script>
 <script>
-(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const intro=document.querySelector('.intro'),gates=intro?.querySelector('.royal-gates');if(!gates)return;intro.classList.add('royal-loading');const names=['frame','left','right'];Promise.all([...names.map(n=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='assets/royal-wide-'+n+'.webp'})),new Promise(resolve=>{const img=new Image();img.onload=resolve;img.onerror=resolve;img.src='./palace-background.png'})]).then(([frame,left,right])=>{const scene=document.createElement('div');scene.className='royal-architecture wide-architecture';frame.className='royal-frame';scene.append(frame);for(const [side,img] of [['left',left],['right',right]]){const leaf=document.createElement('div');leaf.className='royal-leaf '+side;leaf.append(img);scene.append(leaf)}gates.replaceChildren(scene);intro.classList.remove('royal-loading');intro.classList.add('royal-art-ready')}).catch(error=>{intro.classList.remove('royal-loading');gates.remove();console.warn('Royal entrance assets unavailable',error)});})();
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const intro=document.querySelector('.intro'),gates=intro?.querySelector('.royal-gates');if(!gates)return;intro.classList.add('royal-loading');const names=['frame','left','right'];Promise.all([...names.map(n=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='assets/royal-wide-'+n+'.webp'})),new Promise(resolve=>{const img=new Image();img.onload=resolve;img.onerror=resolve;img.src='./palace-background.png'})]).then(([frame,left,right])=>{const scene=document.createElement('div');scene.className='royal-architecture wide-architecture';frame.className='royal-frame';scene.append(frame);for(const [side,img] of [['left',left],['right',right]]){const leaf=document.createElement('div');leaf.className='royal-leaf '+side;leaf.append(img);scene.append(leaf)}const start=()=>{gates.replaceChildren(scene);intro.classList.remove('royal-loading');intro.classList.add('royal-art-ready')};const video=document.createElement('video');video.className='avatar-motion';video.muted=true;video.playsInline=true;video.preload='auto';video.setAttribute('aria-hidden','true');let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);if(ok){scene.append(video);video.play().then(()=>{intro.classList.add('avatar-ready');start()}).catch(()=>{video.remove();start()})}else start()};const timer=setTimeout(()=>finish(false),1500);video.addEventListener('canplaythrough',()=>finish(true),{once:true});video.addEventListener('error',()=>finish(false),{once:true});video.src='assets/avatar-motion.webm'}).catch(error=>{intro.classList.remove('royal-loading');gates.remove();console.warn('Royal entrance assets unavailable',error)});})();
 </script></body></html>
