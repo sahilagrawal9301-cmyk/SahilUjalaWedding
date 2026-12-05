@@ -190,6 +190,22 @@
 #invitation.welcome-arrived #welcome .welcome-intro>.ornament{animation-delay:.3s}
 #invitation.welcome-arrived #welcome .welcome-intro>h2{animation-delay:.45s}
 @media(prefers-reduced-motion:reduce){#invitation.welcome-arrived #welcome .welcome-intro>*{animation:none!important}}
+@media(max-width:767px) and (orientation:portrait){
+#welcome .couple-stack{padding:10px 8px 14px;gap:5px;align-content:center}
+#welcome .family-wing{padding:8px 10px 10px;outline-offset:3px}
+#welcome .family-wing:before{font-size:14px;line-height:1;margin-bottom:3px}
+#welcome .family-kicker{margin-bottom:3px;line-height:1.2}
+#welcome .family-wing .names{font-size:clamp(27px,min(8.5vw,5svh),40px);line-height:1.1;margin:0}
+#welcome .family-wing .parents{line-height:1.22;margin:5px 0 0}
+#welcome .couple-amp{font-size:26px;line-height:1;margin:0}
+}
+@media(max-width:767px) and (orientation:portrait) and (max-height:670px){
+#welcome .couple-stack{padding:8px 8px 12px;gap:4px}
+#welcome .family-wing{padding:6px 8px 8px}
+#welcome .family-wing .parents{font-size:14px;margin-top:4px}
+#welcome .family-wing:before{display:none}
+}
+
 </style>
 <link rel="preload" as="image" href="./palace-courtyard.png" media="(min-width:768px), (orientation:landscape)">
 <link rel="preload" as="image" href="assets/palace-courtyard-mobile.png" media="(max-width:767px) and (orientation:portrait)">
