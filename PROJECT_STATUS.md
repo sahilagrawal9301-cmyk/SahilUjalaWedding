@@ -319,3 +319,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Fixed Forever text flashing before reveal: hide copy children until forever-arrived, including replay reset; retain visible text for reduced motion and print. Timing unchanged; live verification pending.
 
 - User approved restoring Forever Starts Here as final section after Venue. Updated markup and guided tour order; retained venue slideshow, farewell reveal/fade/replay, buttons and existing timings. Tour ends on Forever without forced extra scroll. Live verification pending.
+
+- Venue redesigned as responsive full-screen five-photo mosaic, replacing framed slideshow. Photos reveal cumulatively at 2s intervals, then shade and venue copy reveal, followed by 5s hold. Desktop hero plus four tiles; mobile wide top plus four tiles. Existing venue IDs, directions, finale order retained; reduced-motion/print fallback. Live crop and timing verification pending.
