@@ -162,13 +162,13 @@
 @media(prefers-reduced-motion:reduce){.intro .royal-gates{display:none}.intro .arch *{animation:none!important;visibility:visible!important}}
 </style><style>
 .intro.royal-art-ready .royal-gates{perspective:none;animation:none;overflow:hidden;background:transparent;animation:royal-surround 5.6s both}
-@keyframes royal-surround{0%,65%{background-color:#42291e;opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes royal-surround{0%,88%{opacity:1}100%{opacity:0;visibility:hidden}}
 .royal-architecture{position:absolute;left:50%;top:44%;width:min(80vw,93.768svh);aspect-ratio:504/430;transform:translate(-50%,-50%);perspective:1200px;animation:architecture-pass 5.6s cubic-bezier(.45,.05,.2,1) both}
 .royal-architecture .royal-side{position:absolute;top:0;height:100%;width:300%;overflow:hidden;z-index:0;pointer-events:none;transform:none!important;animation:none!important;filter:none!important}
 .royal-architecture .royal-side.side-west{right:100%;left:auto}
 .royal-architecture .royal-side.side-east{left:100%;right:auto}
 .royal-architecture .royal-side canvas{height:100%;width:100%;display:block}
-.intro.royal-art-ready .royal-gates{background:#5b3827}
+.intro.royal-art-ready .royal-gates{background:transparent}
 .royal-architecture .royal-frame{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .royal-architecture .royal-leaf{top:6.279%;bottom:auto;height:86.047%;width:29.365%;box-shadow:none;z-index:1}
 .royal-architecture .royal-leaf.left{left:21.032%}
@@ -198,6 +198,12 @@
 .intro.royal-art-ready .arch .eyebrow,.intro.royal-art-ready .intro-inviting,.intro.royal-art-ready .sub,.intro.royal-art-ready .rule,.intro.royal-art-ready .date,.intro.royal-art-ready .btn.filled,.intro.royal-art-ready .tag{animation-name:wide-text}
 @keyframes wide-logo{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
 @keyframes wide-text{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+</style><link rel="preload" as="image" href="./palace-background.png"><style>
+.intro.royal-art-ready .royal-gates{background:transparent!important}
+.intro #enter{visibility:visible}
+.intro.royal-loading #enter{visibility:hidden}
+.intro.royal-art-ready #enter{animation:wide-text 1.3s 4.2s both;visibility:visible}
+@media(prefers-reduced-motion:reduce){.intro #enter{animation:none!important;visibility:visible}}
 </style></head>
 <body>
 <section class="intro" id="intro">
@@ -356,5 +362,5 @@ document.getElementById('share').addEventListener('click',async()=>{const data={
 document.getElementById('print').addEventListener('click',()=>window.print());
 </script>
 <script>
-(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const intro=document.querySelector('.intro'),gates=intro?.querySelector('.royal-gates');if(!gates)return;intro.classList.add('royal-loading');const names=['frame','left','right'];Promise.all(names.map(n=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='assets/royal-wide-'+n+'.webp'}))).then(([frame,left,right])=>{const scene=document.createElement('div');scene.className='royal-architecture wide-architecture';frame.className='royal-frame';scene.append(frame);for(const [side,img] of [['left',left],['right',right]]){const leaf=document.createElement('div');leaf.className='royal-leaf '+side;leaf.append(img);scene.append(leaf)}gates.replaceChildren(scene);intro.classList.remove('royal-loading');intro.classList.add('royal-art-ready')}).catch(error=>{intro.classList.remove('royal-loading');gates.remove();console.warn('Royal entrance assets unavailable',error)});})();
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const intro=document.querySelector('.intro'),gates=intro?.querySelector('.royal-gates');if(!gates)return;intro.classList.add('royal-loading');const names=['frame','left','right'];Promise.all([...names.map(n=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src='assets/royal-wide-'+n+'.webp'})),new Promise(resolve=>{const img=new Image();img.onload=resolve;img.onerror=resolve;img.src='./palace-background.png'})]).then(([frame,left,right])=>{const scene=document.createElement('div');scene.className='royal-architecture wide-architecture';frame.className='royal-frame';scene.append(frame);for(const [side,img] of [['left',left],['right',right]]){const leaf=document.createElement('div');leaf.className='royal-leaf '+side;leaf.append(img);scene.append(leaf)}gates.replaceChildren(scene);intro.classList.remove('royal-loading');intro.classList.add('royal-art-ready')}).catch(error=>{intro.classList.remove('royal-loading');gates.remove();console.warn('Royal entrance assets unavailable',error)});})();
 </script></body></html>
