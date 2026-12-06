@@ -453,3 +453,5 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - 6 Dec 2026: User requested both parents' names on second-last Forever starts here scene as well. Added matching two-column parent names below Sahil & Ujala and above hashtag, integrated into existing staggered reveal, compacted top spacing on mobile to leave room for walking avatar. Animation video, playback and transition timing unchanged; final page and PDF unchanged. JavaScript syntax passed; mobile visual overlap/fit check pending.
 
 - 6 Dec 2026: Updated default WhatsApp/native sharing message per user request: removed venue line, moved Sahil & Ujala below Come, be a part of our forever, retained wedding dates, hashtag, v=3 preview URL and existing sharing behavior. JavaScript syntax passed; live deployment retest pending.
+
+- 6 Dec 2026: User requested removal of wedding dates from default WhatsApp/native share message as well. Removed date line only; thumbnail, metadata, website event dates and share URL unchanged. JavaScript syntax passed; live retest pending.
