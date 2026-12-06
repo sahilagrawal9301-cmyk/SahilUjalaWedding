@@ -779,8 +779,18 @@
 .intro.ganesha-ready #enter,.intro.ganesha-ready .tag{animation-delay:calc(var(--ganesha-cover-start) + 1.5s)!important}
 .intro.ganesha-ready .calendar-day svg,.intro.ganesha-ready .calendar-day svg path{animation-delay:calc(var(--ganesha-cover-start) + 1.8s)!important}
 @media(prefers-reduced-motion:reduce),print{.intro .ganesha-darshan{display:none!important}}
+</style><style>
+#musicToggle{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:44px;height:44px;display:grid;place-items:center;z-index:1000;border:1px solid #d6b77d;border-radius:50%;background:#fffaf3ed;color:#805b49;box-shadow:0 3px 12px #76534b25;cursor:pointer;padding:0}
+#musicToggle[hidden]{display:none}
+#musicToggle .music-waves{display:none}
+#musicToggle.music-playing .music-waves{display:block}
+#musicToggle.music-playing .music-slash{display:none}
+#musicToggle:focus-visible{outline:2px solid #805b49;outline-offset:3px}
+@media print{#musicToggle{display:none!important}}
 </style></head>
 <body>
+<audio id="weddingAudio" loop preload="auto" aria-hidden="true"></audio>
+<button type="button" id="musicToggle" aria-label="Play background music" title="Play background music" hidden><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="music-waves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="music-slash" d="m15 9 6 6m0-6-6 6"/></svg></button>
 <section class="intro" id="intro">
  <div class="palace-scene" aria-hidden="true"></div>
  <div class="ganesha-darshan" id="ganesha-darshan"></div><div class="royal-gates" aria-hidden="true"></div><div class="palace-petals" aria-hidden="true"><i class="spark" style="--x:0%;--w:8px;--t:9s;--d:-0s"></i><i class="" style="--x:37%;--w:9px;--t:10s;--d:-1s"></i><i class="" style="--x:74%;--w:10px;--t:11s;--d:-2s"></i><i class="spark" style="--x:11%;--w:11px;--t:12s;--d:-3s"></i><i class="" style="--x:48%;--w:12px;--t:13s;--d:-4s"></i><i class="" style="--x:85%;--w:13px;--t:14s;--d:-5s"></i><i class="spark" style="--x:22%;--w:14px;--t:15s;--d:-6s"></i><i class="" style="--x:59%;--w:15px;--t:16s;--d:-7s"></i><i class="" style="--x:96%;--w:16px;--t:9s;--d:-8s"></i><i class="spark" style="--x:33%;--w:8px;--t:10s;--d:-9s"></i><i class="" style="--x:70%;--w:9px;--t:11s;--d:-10s"></i><i class="" style="--x:7%;--w:10px;--t:12s;--d:-11s"></i><i class="spark" style="--x:44%;--w:11px;--t:13s;--d:-0s"></i><i class="" style="--x:81%;--w:12px;--t:14s;--d:-1s"></i><i class="" style="--x:18%;--w:13px;--t:15s;--d:-2s"></i><i class="spark" style="--x:55%;--w:14px;--t:16s;--d:-3s"></i><i class="" style="--x:92%;--w:15px;--t:9s;--d:-4s"></i><i class="" style="--x:29%;--w:16px;--t:10s;--d:-5s"></i><i class="spark" style="--x:66%;--w:8px;--t:11s;--d:-6s"></i><i class="" style="--x:3%;--w:9px;--t:12s;--d:-7s"></i><i class="" style="--x:40%;--w:10px;--t:13s;--d:-8s"></i><i class="spark" style="--x:77%;--w:11px;--t:14s;--d:-9s"></i><i class="" style="--x:14%;--w:12px;--t:15s;--d:-10s"></i><i class="" style="--x:51%;--w:13px;--t:16s;--d:-11s"></i></div>
@@ -831,7 +841,7 @@
 <div class="time"><strong id="days">—</strong><span>days</span></div><div class="time"><strong id="hours">—</strong><span>hours</span></div><div class="time"><strong id="minutes">—</strong><span>minutes</span></div><div class="time"><strong id="seconds">—</strong><span>seconds</span></div>
 </div>
 <p class="small count-date">10 FEBRUARY 2027 · BHAIRAHAWA, NEPAL</p>
-<div class="music-player hidden" id="musicPlayer"><div class="eyebrow">A little music for the celebration</div><audio id="weddingAudio" controls preload="none"></audio></div>
+
 
  </div></section>
 
@@ -877,10 +887,11 @@
 </div>
 <script>
 
+(()=>{const audio=document.getElementById('weddingAudio'),toggle=document.getElementById('musicToggle');let userMuted=false,pending=null,source='',generation=0;const refresh=()=>{const playing=!audio.paused&&!audio.muted;toggle.classList.toggle('music-playing',playing);const label=playing?'Mute background music':'Play background music';toggle.setAttribute('aria-label',label);toggle.title=label;toggle.setAttribute('aria-pressed',String(playing))};const attempt=()=>{if(!source||userMuted)return Promise.resolve(false);if(!audio.paused)return Promise.resolve(true);if(pending)return pending;const g=generation;audio.muted=false;const request=audio.play();pending=Promise.resolve(request).then(()=>{if(g!==generation||userMuted){if(userMuted)audio.pause();return false}return true}).catch(()=>false).finally(()=>{if(g===generation)pending=null;refresh()});return pending};const setSource=url=>{if(!url||source===url)return;generation++;pending=null;source=url;audio.src=url;audio.loop=true;audio.volume=.45;toggle.hidden=false;refresh();attempt()};audio.addEventListener('play',refresh);audio.addEventListener('pause',refresh);audio.addEventListener('error',refresh);toggle.addEventListener('click',()=>{if(!audio.paused&&!audio.muted){userMuted=true;audio.pause();refresh()}else{userMuted=false;attempt()}});const retry=e=>{if(toggle.contains(e.target))return;if(!userMuted)attempt()};document.addEventListener('click',retry,true);document.addEventListener('touchend',retry,{passive:true,capture:true});document.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')retry(e)},true);window.weddingMusic={attempt,setSource};const local='assets/wedding-background.mp3';fetch(local,{method:'HEAD'}).then(r=>{if(r.ok&&/^audio\//i.test(r.headers.get('content-type')||'' )&&!source)setSource(local)}).catch(()=>{});refresh()})();
 const enter=document.getElementById('enter');
 let autoEntryTimer=null,entryStarted=false,visibleSince=null;
 function watchEntry(){if(entryStarted)return;const intro=document.getElementById('intro'),style=getComputedStyle(enter);const ready=!intro.classList.contains('royal-loading')&&style.visibility==='visible'&&Number(style.opacity)>=.99&&enter.getClientRects().length>0&&!document.hidden;if(!ready){visibleSince=null}else{if(visibleSince===null)visibleSince=performance.now();if(performance.now()-visibleSince>=5000){enter.click();return}}autoEntryTimer=setTimeout(watchEntry,100)}
-enter.addEventListener('click',()=>{if(entryStarted)return;entryStarted=true;clearTimeout(autoEntryTimer);enter.disabled=true;const intro=document.getElementById('intro');intro.classList.add('entering');const audio=document.getElementById('weddingAudio');if(audio.src)audio.play().catch(()=>{});setTimeout(()=>{intro.classList.add('hidden');document.getElementById('invitation').classList.remove('hidden');document.getElementById('invitation').classList.add('welcome-arrived');window.scrollTo(0,0);window.startInvitationTour?.();},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1000);});
+enter.addEventListener('click',()=>{if(entryStarted)return;entryStarted=true;clearTimeout(autoEntryTimer);enter.disabled=true;const intro=document.getElementById('intro');intro.classList.add('entering');window.weddingMusic?.attempt();setTimeout(()=>{intro.classList.add('hidden');document.getElementById('invitation').classList.remove('hidden');document.getElementById('invitation').classList.add('welcome-arrived');window.scrollTo(0,0);window.startInvitationTour?.();},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1000);});
 window.addEventListener('load',watchEntry,{once:true});
 const target=new Date('2027-02-10T10:00:00+05:45').getTime();
 function tick(){let d=Math.max(0,target-Date.now());const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));}
@@ -952,7 +963,7 @@ async function loadPublishedContent(){
     renderStory(c.story);
     renderEvents(c.events);
     renderGallery(c.gallery);
-    if(c.musicUrl&&/^https:\/\//i.test(c.musicUrl)){const audio=document.getElementById('weddingAudio');audio.src=c.musicUrl;document.getElementById('musicPlayer').classList.remove('hidden');if(!document.getElementById('invitation').classList.contains('hidden'))audio.play().catch(()=>{});}
+    if(c.musicUrl&&/^https:\/\//i.test(c.musicUrl)){window.weddingMusic?.setSource(c.musicUrl);}
     document.getElementById('venueName').textContent=c.venue?.name||'';
     document.getElementById('venueLocation').textContent=c.venue?.location||'';
     const mapUrl=c.venue?.mapUrl||'';
