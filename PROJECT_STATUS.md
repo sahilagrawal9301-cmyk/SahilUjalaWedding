@@ -489,3 +489,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User confirmed direct link produces thumbnail, while Share Invitation produces message without thumbnail.
 - Changed native share to a single text payload containing the approved invitation message and URL, matching WhatsApp fallback. Removed forced v=5 URL parameter while preserving other query parameters and stripping hash.
 - No artwork or message changes. Pending deployment and real WhatsApp test; preview generation remains controlled by WhatsApp.
+
+
+### 14 December 2026 — Sharing approval and farewell animation
+- User confirmed Share Invitation button shows thumbnail and invitation message; approved leaving direct URL sharing as thumbnail only.
+- User requested removal of avatar fade-out on penultimate Forever starts here page. Removed the scripted final 1.05-second opacity fade and end-of-video hide; avatars retain the final video frame until scrolling away. Existing walk, text, replay/reset and transition to final invitation remain unchanged.
+- Pending live visual verification; source video itself was not modified.
