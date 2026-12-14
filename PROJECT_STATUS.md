@@ -477,3 +477,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - 14 Dec 2026: User reported WhatsApp now renders a compact square thumbnail cropping original landscape preview and requested full image with text beneath. Approved new square gold/ivory wedding artwork, optimized to 1000x1000 JPEG (254899 bytes). Updated OG and Twitter image URLs to assets/wedding-share-preview-square.jpg, OG dimensions to 1000x1000 and shared URL v=4 for fresh preview cache. Existing share message, website and original asset retained. Upload and live WhatsApp testing pending. Square artwork addresses cropping but WhatsApp controls whether preview is compact or large; full-width preview cannot be guaranteed by metadata.
 
 - 14 Dec 2026: User uploaded square preview as PNG instead of JPEG. Verified PNG header, dimensions 1254x1254, GitHub blob 400e03c54a0d2a4e395a95a40ffe1cfdb5d68888. Updated all OG/Twitter preview references and MIME type to PNG, dimensions to actual image size, share URL version to v=5 to avoid cached missing JPEG. JS syntax validation passed; live WhatsApp preview test pending.
+
+
+### 14 December 2026 — Social sharing thumbnail
+- Confirmed `assets/wedding-share-preview-square.jpg` exists (254,899 bytes).
+- Updated Open Graph and Twitter image references in `index.html` from the square PNG to JPG, and MIME type to `image/jpeg`.
+- Pending: verify deployed preview and WhatsApp rendering/cache; no visual invitation changes.
