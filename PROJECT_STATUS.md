@@ -483,3 +483,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Confirmed `assets/wedding-share-preview-square.jpg` exists (254,899 bytes).
 - Updated Open Graph and Twitter image references in `index.html` from the square PNG to JPG, and MIME type to `image/jpeg`.
 - Pending: verify deployed preview and WhatsApp rendering/cache; no visual invitation changes.
+
+
+### 14 December 2026 — Combined WhatsApp sharing
+- User confirmed direct link produces thumbnail, while Share Invitation produces message without thumbnail.
+- Changed native share to a single text payload containing the approved invitation message and URL, matching WhatsApp fallback. Removed forced v=5 URL parameter while preserving other query parameters and stripping hash.
+- No artwork or message changes. Pending deployment and real WhatsApp test; preview generation remains controlled by WhatsApp.
