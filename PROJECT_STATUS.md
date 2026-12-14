@@ -501,3 +501,7 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Removed the second invitation paragraph beginning 'Together with our beloved families' to free space.
 - Retained both sets of parents, added Bharat Agrawal & Sudha Agrawal and Prakash Agrawal & Anju Agrawal on groom side, and Sitaram Bhojania & Lalita Devi Bhojania on bride side.
 - Arranged couples in two top-aligned columns with compact spacing and wrapping; existing responsive fit retained. No change to PDF, share message, other pages or family footer. Pending live mobile/desktop layout verification.
+
+
+### 14 December 2026 — Parent-friendly WhatsApp invitation wording
+- User approved shortened Option 1: 'Two hearts. Two families. One beautiful forever. ❤️\n\nWith immense joy and the blessings of the Almighty, we invite you and your family to celebrate the wedding of our beloved Sahil & Ujala.\n\nWe look forward to your gracious presence and blessings.\n\nWith warm regards,\nThe Kadambiya & Bhojania Families\n\n#FromTrekToUS'. Updated the Share Invitation message in index.html, retaining the existing combined text and URL payload, thumbnail metadata and sharing behavior. Pending live deployment verification.
