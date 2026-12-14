@@ -495,3 +495,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User confirmed Share Invitation button shows thumbnail and invitation message; approved leaving direct URL sharing as thumbnail only.
 - User requested removal of avatar fade-out on penultimate Forever starts here page. Removed the scripted final 1.05-second opacity fade and end-of-video hide; avatars retain the final video frame until scrolling away. Existing walk, text, replay/reset and transition to final invitation remain unchanged.
 - Pending live visual verification; source video itself was not modified.
+
+
+### 14 December 2026 — Extended family names on final page
+- Removed the second invitation paragraph beginning 'Together with our beloved families' to free space.
+- Retained both sets of parents, added Bharat Agrawal & Sudha Agrawal and Prakash Agrawal & Anju Agrawal on groom side, and Sitaram Bhojania & Lalita Devi Bhojania on bride side.
+- Arranged couples in two top-aligned columns with compact spacing and wrapping; existing responsive fit retained. No change to PDF, share message, other pages or family footer. Pending live mobile/desktop layout verification.
