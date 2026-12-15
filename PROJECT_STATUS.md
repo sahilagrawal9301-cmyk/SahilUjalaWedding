@@ -526,3 +526,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Groom variant: replace final-page couple name with Gayatri Devi Agrawal; remove Deepak Agrawal & Rashmi Agrawal from final-page family list; retain Bharat/Sudha and Prakash/Anju.
 - Bride variant: replace final-page couple name with Sitaram Bhojania; remove Shyam Sundar Bhojania & Priti Bhojania; retain Sitaram Bhojania & Lalita Devi Bhojania as previously listed (user did not request removal).
 - Validated rendered final sections and unchanged combined invitation. Other pages, sharing, and PDF unchanged; live verification pending.
+
+
+### 15 December 2026 — Family-specific WhatsApp messages
+- Bride-side share message uses Ujala & Sahil, signed on separate lines by Shyam Sundar Bhojania and Priti Bhojania.
+- Groom-side share message uses Sahil & Ujala, signed on separate lines by Deepak Agrawal and Rashmi Agrawal.
+- Exact requested wording and line breaks validated against generated HTML; existing URL preservation and single text payload retained. Combined invitation unchanged. Pending live WhatsApp verification.
