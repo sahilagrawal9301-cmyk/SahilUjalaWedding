@@ -19,6 +19,9 @@ export function renderInvitation(html, side, origin, brideImageAvailable = false
     css += '#invitation.welcome-arrived #welcome .bride-wing{animation-delay:.95s}#invitation.welcome-arrived #welcome .groom-wing{animation-delay:1.45s}';
     if (brideImageAvailable) html = html.replaceAll('/assets/wedding-share-preview-square.jpg','/assets/wedding-share-preview-bride.jpg');
   }
+  // Customize only the share payload; retain the current invitation URL.
+  html = html.replace('our beloved Sahil & Ujala.', 'our beloved ' + (bride ? 'Ujala & Sahil' : 'Sahil & Ujala') + '.');
+  html = html.replace('With warm regards,\\nThe Kadambiya & Bhojania Families\\n\\n#FromTrekToUS', 'With warm regards,\\n' + (bride ? 'Shyam Sundar Bhojania\\nPriti Bhojania' : 'Deepak Agrawal\\nRashmi Agrawal') + '\\n\\n#FromTrekToUS');
   // Final-page hosts, without changing the couple names on other screens.
   html = html.replace(/<div class="final-names">[^<]*<\/div>/, '<div class="final-names">' + (bride ? 'Sitaram Bhojania' : 'Gayatri Devi Agrawal') + '</div>');
   html = html.replace(bride
