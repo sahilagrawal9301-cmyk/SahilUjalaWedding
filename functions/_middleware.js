@@ -19,6 +19,11 @@ export function renderInvitation(html, side, origin, brideImageAvailable = false
     css += '#invitation.welcome-arrived #welcome .bride-wing{animation-delay:.95s}#invitation.welcome-arrived #welcome .groom-wing{animation-delay:1.45s}';
     if (brideImageAvailable) html = html.replaceAll('/assets/wedding-share-preview-square.jpg','/assets/wedding-share-preview-bride.jpg');
   }
+  // Final-page hosts, without changing the couple names on other screens.
+  html = html.replace(/<div class="final-names">[^<]*<\/div>/, '<div class="final-names">' + (bride ? 'Sitaram Bhojania' : 'Gayatri Devi Agrawal') + '</div>');
+  html = html.replace(bride
+    ? '<span class="final-family-pair">Shyam Sundar Bhojania <span class="final-parent-amp">&amp;</span> Priti Bhojania</span>'
+    : '<span class="final-family-pair">Deepak Agrawal <span class="final-parent-amp">&amp;</span> Rashmi Agrawal</span>', '');
   html = html.replace('</head>', '<style>'+css+'</style></head>');
   html = html.replace(/(<meta property="og:url" content=")[^"]*(")/, '$1'+origin+'/?side='+side+'$2');
   return html;
