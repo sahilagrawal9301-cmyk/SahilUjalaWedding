@@ -505,3 +505,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 
 ### 14 December 2026 — Parent-friendly WhatsApp invitation wording
 - User approved shortened Option 1: 'Two hearts. Two families. One beautiful forever. ❤️\n\nWith immense joy and the blessings of the Almighty, we invite you and your family to celebrate the wedding of our beloved Sahil & Ujala.\n\nWe look forward to your gracious presence and blessings.\n\nWith warm regards,\nThe Kadambiya & Bhojania Families\n\n#FromTrekToUS'. Updated the Share Invitation message in index.html, retaining the existing combined text and URL payload, thumbnail metadata and sharing behavior. Pending live deployment verification.
+
+
+### 15 December 2026 — Separate invitation variants (phase 1)
+- User selected pages 1, 4, 6, 15, 16 and thumbnail 18 for first phase. Added Cloudflare Pages middleware with ?side=groom and ?side=bride, retaining original combined URL.
+- Bride variant reverses landing, cover, welcome family order and reveal timing, penultimate couple name and final couple name. Each variant displays only its own extended family and family surname on the final page. Both parents remain on penultimate page.
+- Tested HTML transformation against current index.html for family order, filtering, names and combined fallback. Live deployment not yet tested. Bride thumbnail target assets/wedding-share-preview-bride.jpg; middleware retains existing thumbnail until new JPEG is present. WhatsApp message, PDF and browser/social preview titles unchanged pending separate approval.
