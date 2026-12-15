@@ -516,3 +516,7 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 ### 15 December 2026 — Family sequence refinement
 - Bride-side Forever starts here page now displays bride's parents first, groom's parents second, alongside Ujala & Sahil.
 - Verified generated groom-side final page contains only Deepak/Rashmi, Bharat/Sudha, Prakash/Anju Agrawal and The Kadambiya Family, with no bride-side details. Existing final-page filter retained. Original combined page unchanged. Live deployment verification pending.
+
+
+### 15 December 2026 — Bride-side thumbnail uploaded
+- Confirmed assets/wedding-share-preview-bride.jpg exists in GitHub (376410 bytes). Existing middleware selects this image for bride-side requests when available. Pending live deployment and WhatsApp preview verification.
