@@ -511,3 +511,8 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - User selected pages 1, 4, 6, 15, 16 and thumbnail 18 for first phase. Added Cloudflare Pages middleware with ?side=groom and ?side=bride, retaining original combined URL.
 - Bride variant reverses landing, cover, welcome family order and reveal timing, penultimate couple name and final couple name. Each variant displays only its own extended family and family surname on the final page. Both parents remain on penultimate page.
 - Tested HTML transformation against current index.html for family order, filtering, names and combined fallback. Live deployment not yet tested. Bride thumbnail target assets/wedding-share-preview-bride.jpg; middleware retains existing thumbnail until new JPEG is present. WhatsApp message, PDF and browser/social preview titles unchanged pending separate approval.
+
+
+### 15 December 2026 — Family sequence refinement
+- Bride-side Forever starts here page now displays bride's parents first, groom's parents second, alongside Ujala & Sahil.
+- Verified generated groom-side final page contains only Deepak/Rashmi, Bharat/Sudha, Prakash/Anju Agrawal and The Kadambiya Family, with no bride-side details. Existing final-page filter retained. Original combined page unchanged. Live deployment verification pending.
