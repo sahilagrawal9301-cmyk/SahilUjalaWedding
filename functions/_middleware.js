@@ -15,6 +15,7 @@ export function renderInvitation(html, side, origin, brideImageAvailable = false
       .replace('Sahil <span class="amp">&</span> Ujala', 'Ujala <span class="amp">&</span> Sahil')
       .replace('<div class="final-names">Sahil &amp; Ujala</div>', '<div class="final-names">Ujala &amp; Sahil</div>');
     html = html.replace(/(<div class="family-wing groom-wing">[\s\S]*?<\/div>\s*<\/div>)(\s*<div class="names couple-amp"[^>]*>[\s\S]*?<\/div>\s*)(<div class="family-wing bride-wing">[\s\S]*?<\/div>\s*<\/div>)/, '$3$2$1');
+    html = html.replace(/(<div class="forever-parents"[^>]*>)(<div>[\s\S]*?<\/div>)(<div>[\s\S]*?<\/div>)(<\/div>)/, '$1$3$2$4');
     css += '#invitation.welcome-arrived #welcome .bride-wing{animation-delay:.95s}#invitation.welcome-arrived #welcome .groom-wing{animation-delay:1.45s}';
     if (brideImageAvailable) html = html.replaceAll('/assets/wedding-share-preview-square.jpg','/assets/wedding-share-preview-bride.jpg');
   }
