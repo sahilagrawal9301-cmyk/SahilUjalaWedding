@@ -520,3 +520,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 
 ### 15 December 2026 — Bride-side thumbnail uploaded
 - Confirmed assets/wedding-share-preview-bride.jpg exists in GitHub (376410 bytes). Existing middleware selects this image for bride-side requests when available. Pending live deployment and WhatsApp preview verification.
+
+
+### 15 December 2026 — Final-page host names
+- Groom variant: replace final-page couple name with Gayatri Devi Agrawal; remove Deepak Agrawal & Rashmi Agrawal from final-page family list; retain Bharat/Sudha and Prakash/Anju.
+- Bride variant: replace final-page couple name with Sitaram Bhojania; remove Shyam Sundar Bhojania & Priti Bhojania; retain Sitaram Bhojania & Lalita Devi Bhojania as previously listed (user did not request removal).
+- Validated rendered final sections and unchanged combined invitation. Other pages, sharing, and PDF unchanged; live verification pending.
