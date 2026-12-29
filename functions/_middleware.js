@@ -1,4 +1,34 @@
 // Family-specific invitation variants; shared HTML and assets remain the source of truth.
+const previewFile = side => 'wedding-share-preview-' + side + '-v3.jpg';
+const previewSize = 640;
+const previewDescription = 'A journey of love. A celebration of togetherness. Join us on 10–11 February 2027.';
+
+// Only explicit link-preview user agents get a compact document.
+// Browser and in-app WebView user agents still receive the complete invitation.
+export function isPreviewCrawler(userAgent) {
+  return /^(?:WhatsApp(?:\/|\s|$)|facebookexternalhit(?:\/|\s|$)|Facebot(?:\/|\s|$))/i.test(userAgent)
+    || /\(compatible;\s*facebookexternalhit\//i.test(userAgent);
+}
+
+export function renderCrawlerPreview(side, origin) {
+  const bride = side === 'bride';
+  const names = bride ? 'Ujala &amp; Sahil' : 'Sahil &amp; Ujala';
+  const alt = (bride ? 'Ujala and Sahil' : 'Sahil and Ujala') + ' wedding invitation, 10–11 February 2027';
+  const title = names + ' | The Wedding Invitation';
+  const url = origin + '/?side=' + side;
+  const image = origin + '/assets/' + previewFile(side);
+  return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + title + '</title>'
+    + '<meta property="og:type" content="website"><meta property="og:url" content="' + url + '">'
+    + '<meta property="og:title" content="' + title + '"><meta property="og:description" content="' + previewDescription + '">'
+    + '<meta property="og:image" content="' + image + '"><meta property="og:image:secure_url" content="' + image + '">'
+    + '<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="' + previewSize + '">'
+    + '<meta property="og:image:height" content="' + previewSize + '"><meta property="og:image:alt" content="' + alt + '">'
+    + '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '">'
+    + '<meta name="twitter:description" content="' + previewDescription + '"><meta name="twitter:image" content="' + image + '">'
+    + '<meta name="description" content="' + previewDescription + '"></head>'
+    + '<body><h1>' + title + '</h1><p>' + previewDescription + '</p><a href="/?side=' + side + '&amp;view=full">Open invitation</a></body></html>';
+}
+
 export function renderInvitation(html, side, origin) {
   if (side !== 'groom' && side !== 'bride') return html;
   const bride = side === 'bride';
@@ -19,14 +49,15 @@ export function renderInvitation(html, side, origin) {
     css += '#invitation.welcome-arrived #welcome .bride-wing{animation-delay:.95s}#invitation.welcome-arrived #welcome .groom-wing{animation-delay:1.45s}';
   }
   // Versioned, optimized previews are deployed atomically with this middleware.
-  const preview = bride ? 'wedding-share-preview-bride-v2.jpg' : 'wedding-share-preview-groom-v2.jpg';
+  const preview = previewFile(side);
   html = html.replaceAll('/assets/wedding-share-preview-square.jpg', '/assets/' + preview);
-  html = html.replace(/(<meta property="og:image:(?:width|height)" content=")[0-9]+(")/g, (_, before, after) => before + '800' + after);
+  html = html.replace(/(<meta property="og:image:(?:width|height)" content=")[0-9]+(")/g, (_, before, after) => before + previewSize + after);
   if (bride) {
     html = html.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")Sahil &amp; Ujala/g, '$1Ujala &amp; Sahil')
       .replace('content="Sahil and Ujala wedding invitation,', 'content="Ujala and Sahil wedding invitation,');
   }
   // Customize only the share payload; retain the current invitation URL.
+  html = html.replace("url.searchParams.delete('v');", "url.searchParams.delete('v');url.searchParams.delete('view');");
   html = html.replace('our beloved Sahil & Ujala.', 'our beloved ' + (bride ? 'Ujala & Sahil' : 'Sahil & Ujala') + '.');
   html = html.replace('With warm regards,\\nThe Kadambiya & Bhojania Families\\n\\n#FromTrekToUS', 'With warm regards,\\n' + (bride ? 'Shyam Sundar Bhojania\\nPriti Bhojania' : 'Deepak Agrawal\\nRashmi Agrawal') + '\\n\\n#FromTrekToUS');
   // Final-page hosts, without changing the couple names on other screens.
@@ -40,7 +71,7 @@ export function renderInvitation(html, side, origin) {
 }
 export async function onRequest(context) {
   const url = new URL(context.request.url);
-  if (/^\/assets\/wedding-share-preview-(?:groom|bride)-v2\.jpg$/.test(url.pathname)) {
+  if (/^\/assets\/wedding-share-preview-(?:groom|bride)-v[23]\.jpg$/.test(url.pathname)) {
     const response = await context.next();
     if (!response.ok || !response.headers.get('content-type')?.includes('image/jpeg')) return response;
     const headers = new Headers(response.headers);
@@ -49,11 +80,20 @@ export async function onRequest(context) {
   }
   const side = url.searchParams.get('side');
   if ((url.pathname !== '/' && url.pathname !== '/index.html') || (side !== 'groom' && side !== 'bride')) return context.next();
+  if ((context.request.method === 'GET' || context.request.method === 'HEAD')
+      && url.searchParams.get('view') !== 'full'
+      && isPreviewCrawler(context.request.headers.get('user-agent') || '')) {
+    const html = renderCrawlerPreview(side, url.origin);
+    return new Response(context.request.method === 'HEAD' ? null : html, {
+      headers: {'content-type':'text/html; charset=utf-8','cache-control':'private, max-age=300','vary':'User-Agent','x-content-type-options':'nosniff'}
+    });
+  }
   const response = await context.next();
   if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return response;
   const html = renderInvitation(await response.text(), side, url.origin);
   const headers = new Headers(response.headers);
   for (const name of ['content-length','content-encoding','etag','last-modified']) headers.delete(name);
   headers.set('cache-control','no-cache');
+  headers.append('vary','User-Agent');
   return new Response(html,{status:response.status,headers});
 }

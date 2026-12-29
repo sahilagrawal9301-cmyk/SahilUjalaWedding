@@ -538,3 +538,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Optimized both family preview JPEGs to 800 × 800 px: groom 95,352 bytes (was 254,899), bride 96,346 bytes (was 376,410). Preserved original files and designs; versioned v2 image URLs avoid stale image caching.
 - Family-specific OG and Twitter preview images use the new assets and correct 800 × 800 metadata; bride preview title/alt use her name first. Corrected original combined preview dimensions to 1000 × 1000. Removed the bride-side image HEAD lookup because both new assets ship in the same commit. Added long-lived caching only for versioned thumbnail assets.
 - Existing invitation URLs, on-page content, share payloads and animations are unchanged. WhatsApp preview rendering and page cache remain outside website control; live share test pending.
+
+
+### 29 December 2026 — Compact share-preview responses and smaller JPEGs
+- Confirmed live v2 JPEGs (95–96 KB) and correct metadata. Reduced thumbnails further to 640 × 640: groom 55,991 bytes, bride 60,128 bytes, regenerated from originals; retained v2/original assets for cached links.
+- Recognized WhatsApp/Facebook link-preview crawlers now receive a small HTML document with the same family-specific Open Graph and Twitter metadata, without reading/transforming the full ~169 KB invitation. Ordinary guest browsers and in-app WebViews receive the full page at the same URLs. Explicit view=full fallback; share handler strips that parameter.
+- Maintains cache separation by user agent, long-lived versioned image caching, family-specific messages and existing layouts. Actual WhatsApp rendering/latency still depends on its preview service and caches.
