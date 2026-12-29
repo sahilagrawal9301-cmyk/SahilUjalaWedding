@@ -1,5 +1,9 @@
 // Family-specific invitation variants; shared HTML and assets remain the source of truth.
-const previewFile = side => 'wedding-share-preview-' + side + '-v3.jpg';
+const isFamilySide = side => side === 'groom' || side === 'bride';
+// The combined invitation uses the same artwork as the groom variant.
+const previewFile = side => 'wedding-share-preview-' + (side === 'bride' ? 'bride' : 'groom') + '-v3.jpg';
+const invitationPath = side => isFamilySide(side) ? '/?side=' + side : '/';
+const fullViewPath = side => isFamilySide(side) ? '/?side=' + side + '&amp;view=full' : '/?view=full';
 const previewSize = 640;
 const previewDescription = 'A journey of love. A celebration of togetherness. Join us on 10–11 February 2027.';
 
@@ -15,7 +19,7 @@ export function renderCrawlerPreview(side, origin) {
   const names = bride ? 'Ujala &amp; Sahil' : 'Sahil &amp; Ujala';
   const alt = (bride ? 'Ujala and Sahil' : 'Sahil and Ujala') + ' wedding invitation, 10–11 February 2027';
   const title = names + ' | The Wedding Invitation';
-  const url = origin + '/?side=' + side;
+  const url = origin + invitationPath(side);
   const image = origin + '/assets/' + previewFile(side);
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + title + '</title>'
     + '<meta property="og:type" content="website"><meta property="og:url" content="' + url + '">'
@@ -26,11 +30,17 @@ export function renderCrawlerPreview(side, origin) {
     + '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="' + title + '">'
     + '<meta name="twitter:description" content="' + previewDescription + '"><meta name="twitter:image" content="' + image + '">'
     + '<meta name="description" content="' + previewDescription + '"></head>'
-    + '<body><h1>' + title + '</h1><p>' + previewDescription + '</p><a href="/?side=' + side + '&amp;view=full">Open invitation</a></body></html>';
+    + '<body><h1>' + title + '</h1><p>' + previewDescription + '</p><a href="' + fullViewPath(side) + '">Open invitation</a></body></html>';
 }
 
 export function renderInvitation(html, side, origin) {
-  if (side !== 'groom' && side !== 'bride') return html;
+  if (!isFamilySide(side)) {
+    // Keep the approved combined names, both family columns and combined message.
+    return html.replaceAll('/assets/wedding-share-preview-square.jpg', '/assets/' + previewFile(side))
+      .replace(/(<meta property="og:image:(?:width|height)" content=")[0-9]+(")/g, (_, before, after) => before + previewSize + after)
+      .replace(/(<meta property="og:url" content=")[^"]*(")/, (_, before, after) => before + origin + invitationPath(side) + after)
+      .replace("url.searchParams.delete('v');", "url.searchParams.delete('v');url.searchParams.delete('view');");
+  }
   const bride = side === 'bride';
   const family = bride ? 'Bhojania' : 'Kadambiya';
   const removeLabel = bride ? 'Groom family' : 'Bride family';
@@ -79,7 +89,7 @@ export async function onRequest(context) {
     return new Response(response.body, {status: response.status, headers});
   }
   const side = url.searchParams.get('side');
-  if ((url.pathname !== '/' && url.pathname !== '/index.html') || (side !== 'groom' && side !== 'bride')) return context.next();
+  if (url.pathname !== '/' && url.pathname !== '/index.html') return context.next();
   if ((context.request.method === 'GET' || context.request.method === 'HEAD')
       && url.searchParams.get('view') !== 'full'
       && isPreviewCrawler(context.request.headers.get('user-agent') || '')) {
