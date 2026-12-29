@@ -35,11 +35,13 @@ export function renderCrawlerPreview(side, origin) {
 
 export function renderInvitation(html, side, origin) {
   if (!isFamilySide(side)) {
-    // Keep the approved combined names, both family columns and combined message.
+    // Keep both family columns; the combined share message is from the couple.
     return html.replaceAll('/assets/wedding-share-preview-square.jpg', '/assets/' + previewFile(side))
       .replace(/(<meta property="og:image:(?:width|height)" content=")[0-9]+(")/g, (_, before, after) => before + previewSize + after)
       .replace(/(<meta property="og:url" content=")[^"]*(")/, (_, before, after) => before + origin + invitationPath(side) + after)
-      .replace("url.searchParams.delete('v');", "url.searchParams.delete('v');url.searchParams.delete('view');");
+      .replace("url.searchParams.delete('v');", "url.searchParams.delete('v');url.searchParams.delete('view');")
+      .replace('we invite you and your family to celebrate the wedding of our beloved Sahil & Ujala.', 'we invite you and your family to join us in celebrating our wedding.')
+      .replace('With warm regards,\\nThe Kadambiya & Bhojania Families\\n\\n#FromTrekToUS', 'With love,\\nSahil & Ujala\\n\\n#FromTrekToUS');
   }
   const bride = side === 'bride';
   const family = bride ? 'Bhojania' : 'Kadambiya';
