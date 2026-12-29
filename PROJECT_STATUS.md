@@ -532,3 +532,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 - Bride-side share message uses Ujala & Sahil, signed on separate lines by Shyam Sundar Bhojania and Priti Bhojania.
 - Groom-side share message uses Sahil & Ujala, signed on separate lines by Deepak Agrawal and Rashmi Agrawal.
 - Exact requested wording and line breaks validated against generated HTML; existing URL preservation and single text payload retained. Combined invitation unchanged. Pending live WhatsApp verification.
+
+
+### 29 December 2026 — Faster WhatsApp share thumbnails
+- Optimized both family preview JPEGs to 800 × 800 px: groom 95,352 bytes (was 254,899), bride 96,346 bytes (was 376,410). Preserved original files and designs; versioned v2 image URLs avoid stale image caching.
+- Family-specific OG and Twitter preview images use the new assets and correct 800 × 800 metadata; bride preview title/alt use her name first. Corrected original combined preview dimensions to 1000 × 1000. Removed the bride-side image HEAD lookup because both new assets ship in the same commit. Added long-lived caching only for versioned thumbnail assets.
+- Existing invitation URLs, on-page content, share payloads and animations are unchanged. WhatsApp preview rendering and page cache remain outside website control; live share test pending.

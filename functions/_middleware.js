@@ -1,5 +1,5 @@
 // Family-specific invitation variants; shared HTML and assets remain the source of truth.
-export function renderInvitation(html, side, origin, brideImageAvailable = false) {
+export function renderInvitation(html, side, origin) {
   if (side !== 'groom' && side !== 'bride') return html;
   const bride = side === 'bride';
   const family = bride ? 'Bhojania' : 'Kadambiya';
@@ -17,7 +17,14 @@ export function renderInvitation(html, side, origin, brideImageAvailable = false
     html = html.replace(/(<div class="family-wing groom-wing">[\s\S]*?<\/div>\s*<\/div>)(\s*<div class="names couple-amp"[^>]*>[\s\S]*?<\/div>\s*)(<div class="family-wing bride-wing">[\s\S]*?<\/div>\s*<\/div>)/, '$3$2$1');
     html = html.replace(/(<div class="forever-parents"[^>]*>)(<div>[\s\S]*?<\/div>)(<div>[\s\S]*?<\/div>)(<\/div>)/, '$1$3$2$4');
     css += '#invitation.welcome-arrived #welcome .bride-wing{animation-delay:.95s}#invitation.welcome-arrived #welcome .groom-wing{animation-delay:1.45s}';
-    if (brideImageAvailable) html = html.replaceAll('/assets/wedding-share-preview-square.jpg','/assets/wedding-share-preview-bride.jpg');
+  }
+  // Versioned, optimized previews are deployed atomically with this middleware.
+  const preview = bride ? 'wedding-share-preview-bride-v2.jpg' : 'wedding-share-preview-groom-v2.jpg';
+  html = html.replaceAll('/assets/wedding-share-preview-square.jpg', '/assets/' + preview);
+  html = html.replace(/(<meta property="og:image:(?:width|height)" content=")[0-9]+(")/g, (_, before, after) => before + '800' + after);
+  if (bride) {
+    html = html.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")Sahil &amp; Ujala/g, '$1Ujala &amp; Sahil')
+      .replace('content="Sahil and Ujala wedding invitation,', 'content="Ujala and Sahil wedding invitation,');
   }
   // Customize only the share payload; retain the current invitation URL.
   html = html.replace('our beloved Sahil & Ujala.', 'our beloved ' + (bride ? 'Ujala & Sahil' : 'Sahil & Ujala') + '.');
@@ -33,18 +40,18 @@ export function renderInvitation(html, side, origin, brideImageAvailable = false
 }
 export async function onRequest(context) {
   const url = new URL(context.request.url);
+  if (/^\/assets\/wedding-share-preview-(?:groom|bride)-v2\.jpg$/.test(url.pathname)) {
+    const response = await context.next();
+    if (!response.ok || !response.headers.get('content-type')?.includes('image/jpeg')) return response;
+    const headers = new Headers(response.headers);
+    headers.set('cache-control', 'public, max-age=31536000, immutable');
+    return new Response(response.body, {status: response.status, headers});
+  }
   const side = url.searchParams.get('side');
   if ((url.pathname !== '/' && url.pathname !== '/index.html') || (side !== 'groom' && side !== 'bride')) return context.next();
   const response = await context.next();
   if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) return response;
-  let brideImageAvailable = false;
-  if (side === 'bride') {
-    try {
-      const image = await context.env.ASSETS.fetch(new Request(new URL('/assets/wedding-share-preview-bride.jpg', url), {method:'HEAD'}));
-      brideImageAvailable = image.ok && image.headers.get('content-type')?.includes('image/jpeg');
-    } catch {}
-  }
-  const html = renderInvitation(await response.text(), side, url.origin, brideImageAvailable);
+  const html = renderInvitation(await response.text(), side, url.origin);
   const headers = new Headers(response.headers);
   for (const name of ['content-length','content-encoding','etag','last-modified']) headers.delete(name);
   headers.set('cache-control','no-cache');
