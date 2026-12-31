@@ -5,7 +5,7 @@ const previewFile = side => 'wedding-share-preview-' + (side === 'bride' ? 'brid
 const invitationPath = side => isFamilySide(side) ? '/?side=' + side : '/';
 const fullViewPath = side => isFamilySide(side) ? '/?side=' + side + '&amp;view=full' : '/?view=full';
 const previewSize = 640;
-const previewDescription = 'A journey of love. A celebration of togetherness. Join us on 10–11 February 2027.';
+const previewDescription = 'A journey of love — A celebration of togetherness — Join us on 10–11 February 2027';
 
 // Only explicit link-preview user agents get a compact document.
 // Browser and in-app WebView user agents still receive the complete invitation.
@@ -40,7 +40,7 @@ export function renderInvitation(html, side, origin) {
       .replace(/(<meta property="og:image:(?:width|height)" content=")[0-9]+(")/g, (_, before, after) => before + previewSize + after)
       .replace(/(<meta property="og:url" content=")[^"]*(")/, (_, before, after) => before + origin + invitationPath(side) + after)
       .replace("url.searchParams.delete('v');", "url.searchParams.delete('v');url.searchParams.delete('view');")
-      .replace('we invite you and your family to celebrate the wedding of our beloved Sahil & Ujala.', 'we invite you and your family to join us in celebrating our wedding.')
+      .replace(/we invite you and your family to celebrate the wedding of our beloved Sahil & Ujala\.?/, 'we invite you and your family to join us in celebrating our wedding')
       .replace('With warm regards,\\nThe Kadambiya & Bhojania Families\\n\\n#FromTrekToUS', 'With love,\\nSahil & Ujala\\n\\n#FromTrekToUS');
   }
   const bride = side === 'bride';
@@ -70,7 +70,7 @@ export function renderInvitation(html, side, origin) {
   }
   // Customize only the share payload; retain the current invitation URL.
   html = html.replace("url.searchParams.delete('v');", "url.searchParams.delete('v');url.searchParams.delete('view');");
-  html = html.replace('our beloved Sahil & Ujala.', 'our beloved ' + (bride ? 'Ujala & Sahil' : 'Sahil & Ujala') + '.');
+  html = html.replace(/our beloved Sahil & Ujala\.?/, 'our beloved ' + (bride ? 'Ujala & Sahil' : 'Sahil & Ujala'));
   html = html.replace('With warm regards,\\nThe Kadambiya & Bhojania Families\\n\\n#FromTrekToUS', 'With warm regards,\\n' + (bride ? 'Shyam Sundar Bhojania\\nPriti Bhojania' : 'Deepak Agrawal\\nRashmi Agrawal') + '\\n\\n#FromTrekToUS');
   // Final-page hosts, without changing the couple names on other screens.
   html = html.replace(/<div class="final-names">[^<]*<\/div>/, '<div class="final-names">' + (bride ? 'Sitaram Bhojania' : 'Gayatri Devi Agrawal') + '</div>');
