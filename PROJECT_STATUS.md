@@ -39,7 +39,7 @@ Guest tour scrolls automatically, pauses on manual navigation/touch and resumes 
 | 10 Feb 2027 | 6 PM | Ring Ceremony & Sangeet Night |
 | 11 Feb 2027 | 10 AM | Haldi Carnival |
 | 11 Feb 2027 | 6 PM | Varmala & Reception |
-| 11 Feb 2027 | 11 PM | Phera |
+| 12 Feb 2027 (internal; omit date on guest slide) | 2 AM | Phera |
 
 Welcome poetry (no full stops):
 - Two souls, brought together by destiny
@@ -694,3 +694,8 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 ### 31 December 2026 — Family-authored logo page for bride and groom variants
 - User approved Option 1 for logo page: keep “With the blessings of the Almighty and our elders”, followed by “We invite you to celebrate the wedding of our beloved”, then “Sahil & Ujala” on groom side or “Ujala & Sahil” on bride side. Main/friends site retains “We, Sahil and Ujala” and “Invite you to celebrate our wedding”. Do not change final invitation message: user clarified the journey of togetherness is for families as well as the couple, so its existing text works for all versions.
 - Implemented exclusively in family middleware, using existing first/second animation slots and family-scoped font/layout rules for the longer lead and script couple names. No other page, thumbnail, share text, music, dates or animation delays changed. Verified generated main HTML byte-for-byte unchanged; groom/bride HTML differs only in cover text and scoped CSS, all preview responses unchanged, inline JS parses. Live mobile/desktop layout verification pending.
+
+
+### 31 December 2026 — Phera timing after midnight
+- User changed Phera from 11 February 2027 at 11 PM to **12 February 2027 at 2 AM Nepal time**, after the evening of 11 February. Explicitly omit the Phera date from guest-facing slide to avoid implying a third day of celebrations; show Phera and 2:00 AM only (existing description retained). Overall wedding dates 10–11 February, calendar, venue and other four event details unchanged.
+- Updated static fallback, renderer normalization and API default/legacy saved event mapping. Internally retain actual 12 February with hideDate:true; omit date element on Phera slide, preserve all artwork, five-second slide cadence and family variants. Verified mock renders for existing old Phera and legacy missing Phera, and API legacy mapping; scripts parse. Downloadable PDF has not been changed and requires a separate timing edit if it lists the old schedule. Live deployment/visual verification pending.

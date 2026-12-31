@@ -10,7 +10,7 @@ const DEFAULT_CONTENT = {
     {name:"Ring Ceremony & Sangeet Night", date:"10 February 2027", time:"6:00 PM", description:"An evening of promises, music, dance and endless celebrations as two hearts come together."},
     {name:"Haldi Carnival", date:"11 February 2027", time:"10:00 AM", description:"A splash of yellow, a whole lot of laughter and beautiful moments filled with love and blessings."},
     {name:"Varmala & Reception", date:"11 February 2027", time:"6:00 PM", description:"The moment two souls begin their forever, celebrated with the love and blessings of everyone who matters."},
-    {"name":"Phera","date":"11 February 2027","time":"11:00 PM","description":"Sacred vows that bind us together for a lifetime."}
+    {"name":"Phera","date":"12 February 2027","time":"2:00 AM","hideDate":true,"description":"Sacred vows that bind us together for a lifetime."}
   ],
   story: "Some journeys begin with a destination. Ours began on a trek.\n\nWhat started as a group adventure with common friends soon turned into something neither of us had planned. Somewhere between conversations, laughter and shared moments, two strangers became good friends.\n\nAnd before we knew it, friendship blossomed into something more. We discovered feelings for each other, took a chance on love, and began a journey together.\n\nNearly four and a half years of dating later, countless memories, little adventures and endless moments have brought us to this beautiful chapter.\n\nFrom meeting on a trek to walking towards forever, our journey has always been about finding our way together.\n\nAnd now, the next adventure begins…",
   gallery: [],
@@ -27,7 +27,9 @@ export async function onRequestGet({request,env}) {
   if(couple.bride==="Ujala Bansal") couple.bride="Ujala Bhojania";
   if(parents.bride==="Sitaram Bansal & Priti Bansal" || parents.bride==="Sitaram Bhojania & Priti Bhojania") parents.bride="Shyam Sundar Bhojania & Priti Bhojania";
   if(parents.brideGrandparents==null || parents.brideGrandparents==='Biharilal Bhojania & Geeta Devi Bhojania') parents.brideGrandparents=DEFAULT_CONTENT.parents.brideGrandparents;
-  return json({content:{...content,couple,parents,rsvpEnabled:false}, saved:Boolean(stored), admin});
+  // Apply the confirmed after-midnight Phera schedule to legacy KV content too.
+  const events=Array.isArray(content.events)?content.events.map(e=>/phera/i.test(e.name||'')?{...e,date:"12 February 2027",time:"2:00 AM",hideDate:true}:e):DEFAULT_CONTENT.events;
+  return json({content:{...content,couple,parents,events,rsvpEnabled:false}, saved:Boolean(stored), admin});
 }
 export async function onRequestPut({request,env}) {
   if (!(await isAdmin(request,env))) return json({error:"Unauthorized."},401);
