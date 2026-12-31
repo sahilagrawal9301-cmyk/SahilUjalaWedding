@@ -943,7 +943,7 @@
    <article class="event"><div class="symbol">♫</div><div class="when">10 February 2027 · 6:00 PM</div><h3>Ring Ceremony & Sangeet Night</h3><p>An evening of promises, music, dance and endless celebrations as two hearts come together</p></article>
    <article class="event"><div class="symbol">✿</div><div class="when">11 February 2027 · 10:00 AM</div><h3>Haldi Carnival</h3><p>A splash of yellow, a whole lot of laughter and beautiful moments filled with love and blessings</p></article>
    <article class="event"><div class="symbol">❀</div><div class="when">11 February 2027 · 6:00 PM</div><h3>Varmala & Reception</h3><p>The moment two souls begin their forever, celebrated with the love and blessings of everyone who matters</p></article>
-   <article class="event"><div class="when">2:00 AM</div><h3>Phera</h3><p>Sacred vows that bind us together for a lifetime</p></article>
+   <article class="event"><div class="when">1:00 AM</div><h3>Phera</h3><p>Sacred vows that bind us together for a lifetime</p></article>
   </div>
  </div></section>
  <section class="section gallery hidden" id="memories"><div class="inner"><div class="eyebrow">Moments to remember</div><h2>Our Memories</h2><div class="ornament">❦</div><div class="gallery-grid" id="galleryGrid"></div></div></section>
@@ -1055,8 +1055,8 @@ function renderEvents(events){
  if(!Array.isArray(events)||!events.length)return;
  // Phera follows the evening of 11 February, after midnight. Keep the actual
  // date internally, but display only the time to avoid confusing guests.
- const list=events.map(e=>/phera/i.test(e.name||'')?{...e,date:"12 February 2027",time:"2:00 AM",hideDate:true}:e);
- if(!list.some(e=>/phera/i.test(e.name||'')))list.push({"name":"Phera","date":"12 February 2027","time":"2:00 AM","hideDate":true,"description":"Sacred vows that bind us together for a lifetime"});
+ const list=events.map(e=>/phera/i.test(e.name||'')?{...e,date:"12 February 2027",time:"1:00 AM",hideDate:true}:e);
+ if(!list.some(e=>/phera/i.test(e.name||'')))list.push({"name":"Phera","date":"12 February 2027","time":"1:00 AM","hideDate":true,"description":"Sacred vows that bind us together for a lifetime"});
  const grid=document.getElementById('eventGrid');window.celebrationCleanup?.();grid.replaceChildren();grid.classList.add('celebration-slider');
  const dates=[...new Set(list.map(e=>e.date))],tabs=document.createElement('div'),stage=document.createElement('div'),controls=document.createElement('div');tabs.className='celebration-dates';stage.className='celebration-stage';controls.className='celebration-controls';
  const art=e=>{const n=(e.name||'').toLowerCase();return n.includes('phera')?'phera':n.includes('haldi')?'haldi':n.includes('sangeet')||n.includes('ring')?'sangeet':n.includes('reception')||n.includes('varmala')?'reception':'mayra'};

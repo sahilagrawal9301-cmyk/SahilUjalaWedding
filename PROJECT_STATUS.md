@@ -39,7 +39,7 @@ Guest tour scrolls automatically, pauses on manual navigation/touch and resumes 
 | 10 Feb 2027 | 6 PM | Ring Ceremony & Sangeet Night |
 | 11 Feb 2027 | 10 AM | Haldi Carnival |
 | 11 Feb 2027 | 6 PM | Varmala & Reception |
-| 12 Feb 2027 (internal; omit date on guest slide) | 2 AM | Phera |
+| 12 Feb 2027 (internal; omit date on guest slide) | 1 AM | Phera |
 
 Welcome poetry (no full stops):
 - Two souls, brought together by destiny
@@ -699,3 +699,7 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 ### 31 December 2026 — Phera timing after midnight
 - User changed Phera from 11 February 2027 at 11 PM to **12 February 2027 at 2 AM Nepal time**, after the evening of 11 February. Explicitly omit the Phera date from guest-facing slide to avoid implying a third day of celebrations; show Phera and 2:00 AM only (existing description retained). Overall wedding dates 10–11 February, calendar, venue and other four event details unchanged.
 - Updated static fallback, renderer normalization and API default/legacy saved event mapping. Internally retain actual 12 February with hideDate:true; omit date element on Phera slide, preserve all artwork, five-second slide cadence and family variants. Verified mock renders for existing old Phera and legacy missing Phera, and API legacy mapping; scripts parse. Downloadable PDF has not been changed and requires a separate timing edit if it lists the old schedule. Live deployment/visual verification pending.
+
+
+### 31 December 2026 — Final Phera time correction
+- User changed Phera from 2:00 AM to **1:00 AM Nepal time on 12 February 2027**. Guest slide continues to show Phera and the time only, without date. Updated static fallback, renderer and default/legacy API schedule. Other functions, wedding dates, artwork and variants unchanged. Downloadable PDF remains unchanged; live deployment verification pending.
