@@ -52,7 +52,6 @@ export function renderInvitation(html, side, origin) {
   if (bride) {
     html = html.replace('SAHIL &amp; UJALA</p>', 'UJALA &amp; SAHIL</p>')
       .replace('id="coupleIntro" class="visually-hidden">Sahil &amp; Ujala', 'id="coupleIntro" class="visually-hidden">Ujala &amp; Sahil')
-      .replace('We, Sahil and Ujala</div>', 'We, Ujala and Sahil</div>')
       .replace('textContent=groom+\' & \'+bride;', 'textContent=bride+\' & \'+groom;')
       .replace('Sahil <span class="amp">&</span> Ujala', 'Ujala <span class="amp">&</span> Sahil')
       .replace('<div class="final-names">Sahil &amp; Ujala</div>', '<div class="final-names">Ujala &amp; Sahil</div>');
@@ -60,6 +59,11 @@ export function renderInvitation(html, side, origin) {
     html = html.replace(/(<div class="forever-parents"[^>]*>)(<div>[\s\S]*?<\/div>)(<div>[\s\S]*?<\/div>)(<\/div>)/, '$1$3$2$4');
     css += '#invitation.welcome-arrived #welcome .bride-wing{animation-delay:.95s}#invitation.welcome-arrived #welcome .groom-wing{animation-delay:1.45s}';
   }
+  // Only family invitations use the approved family-authored logo-cover text.
+  // Keep the two existing animation slots: invitation line first, couple names second.
+  html = html.replace(/<div class="intro-inviting">We, Sahil and Ujala<\/div>\s*<div class="sub">Invite you to celebrate our wedding<\/div>/,
+    '<div class="intro-inviting family-cover-lead">We invite you to celebrate the wedding of our beloved</div><div class="sub family-cover-names">' + (bride ? 'Ujala &amp; Sahil' : 'Sahil &amp; Ujala') + '</div>');
+  css += ".intro .family-cover-lead{font-family:Cinzel,Georgia,serif;font-size:clamp(14px,1.8vw,18px);font-style:normal;line-height:1.5;letter-spacing:.08em;text-transform:none;max-width:min(420px,100%);margin:7px auto 3px;text-wrap:balance}.intro .family-cover-names{font-family:'Great Vibes','Brush Script MT',cursive;font-size:clamp(42px,7vw,72px);font-style:normal;line-height:1.15;letter-spacing:0;text-transform:none;max-width:100%;margin:3px auto 8px}@media(max-width:767px) and (orientation:portrait){.intro .family-cover-lead{font-size:clamp(12px,3.4vw,15px);line-height:1.45;letter-spacing:.055em}.intro .family-cover-names{font-size:clamp(26px,7vw,36px)}}";
   // Versioned, optimized previews are deployed atomically with this middleware.
   const preview = previewFile(side);
   html = html.replaceAll('/assets/wedding-share-preview-square.jpg', '/assets/' + preview);
