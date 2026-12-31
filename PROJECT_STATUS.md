@@ -561,3 +561,9 @@ All eight photos verified and visually reviewed: photos/Pic1.jpeg through photos
 ### Original combined invitation — Couple-authored WhatsApp message
 - User requested the original combined link's Share Invitation message to be authored by Sahil and Ujala, not their families. Updated only the combined middleware branch: “With immense joy and the blessings of the Almighty, we invite you and your family to join us in celebrating our wedding.” Sign-off “With love,\nSahil & Ujala”. The other approved lines, hashtag and shared link are retained.
 - Verified bride and groom render output remains identical, both combined final-page family columns remain intact, all crawler metadata stays unchanged, and inline scripts pass syntax checks. Live deployment pending.
+
+
+### 31 December 2026 — Full-stop removal across all three invitations
+- User approved removing full stops from guest-facing website text, accessibility descriptions, social-preview descriptions and WhatsApp messages. Kept the Our Story written paragraphs hidden and unchanged per user clarification; existing cinematic photo/video presentation, PDF and artwork assets remain unchanged.
+- Updated shared index and family middleware; welcome heading uses an em dash, WhatsApp opening lines use line breaks, and preview sentences use em dashes. Dynamic welcome/event/gallery text is normalized at rendering so published content cannot restore sentence-ending full stops. Preserved technical punctuation in URLs, paths and code.
+- Tested generated combined, groom and bride HTML: no periods in visible text or share messages; correct family-specific names/sign-offs, combined couple-authored share and crawler metadata; inline JavaScript parses for all three. Physical device/live Cloudflare verification pending; embedded image and PDF text not audited or changed.
