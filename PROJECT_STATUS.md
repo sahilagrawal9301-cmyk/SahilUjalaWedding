@@ -1,5 +1,107 @@
 # Sahil & Ujala — Wedding website project status
-Updated: 4 December 2026. Repository: https://github.com/sahilagrawal9301-cmyk/SahilUjalaWedding
+Updated: 31 December 2026. Repository: https://github.com/sahilagrawal9301-cmyk/SahilUjalaWedding
+
+## CURRENT WEBSITE SNAPSHOT — 31 December 2026 (read this first)
+
+**Status:** This is the consolidated description of the latest source on `main` (verified at commit `82f42feca37c146e1e2d3064c2483b4cd9a25efa` before this documentation-only update). The long history below contains earlier prototypes and superseded decisions; use this snapshot and current implementation as authoritative. The user considers the three guest invitation variants complete apart from incremental refinements and device/deployment retests. Do not restart the original questionnaire or redesign approved sections.
+
+### Current links and implementation
+- Combined/main: https://sahilujalawedding.pages.dev/
+- Groom: https://sahilujalawedding.pages.dev/?side=groom
+- Bride: https://sahilujalawedding.pages.dev/?side=bride
+- These are three variants of the same Cloudflare Pages deployment, not three independent codebases. Shared `index.html` controls all visual scenes, audio, animations and device fixes. `functions/_middleware.js` transforms names, family order, final-page hosts, sharing text and thumbnail metadata for each variant. Preserve variant-specific behavior when changing shared text or source anchors.
+- Original US logo, blush/ivory/gold royal styling, Cinzel/Cormorant Garamond/Great Vibes typography, #FromTrekToUS, mobile-first portrait artwork, and responsive desktop presentation remain approved. No RSVP, travel/accommodation section or guest contact section. Do not restore removed features.
+
+### Guest experience in the latest implementation
+| Sequence | What the guest sees / how it behaves |
+|---|---|
+| 1. Experience gate | SAHIL & UJALA (bride side UJALA & SAHIL), “Every forever begins with a beautiful moment”, “A journey of love”, “A celebration of togetherness”, “Come, be a part of ours”, Begin the Experience button, Click here hint and hashtag. Trusted tap starts audio and animation; fresh load requires tap. |
+| 2. Royal entrance | Approved palace door artwork, male avatar in ivory sherwani and royal safa and female avatar in blush lehenga greeting with Namaste, bow and entry sequence; palace reveal. Desktop/portrait architecture assets and transparent avatar media are shared across variants. |
+| 3. Lord Ganesha | Full-screen independently sized royal devotional artwork with ॥ श्री गणेशाय नमः ॥ and “With the divine blessings of Lord Ganesha, we begin this sacred celebration” (no terminal full stop). New `assets/ganesha-desktop-v3.webp` (1672×941) and `assets/ganesha-mobile-v3.webp` (941×1672) correct the baked-in period; original v2 assets retained. Idol, lettering, composition and 3-second fade preserved. |
+| 4. Wedding cover | Palace background, original US logo, “With the blessings of the Almighty and our elders”, “We, Sahil and Ujala” (bride reverses names), “Invite you to celebrate our wedding”, February 2027 calendar highlighting the wedding dates, hashtag. No Unlock Our Forever button; auto-entry 5s after cover hashtag is fully visible. |
+| 5. Welcome & family | Palace courtyard, “Two hearts — One beautiful journey”, three-line welcome poetry and invitation sentence. Mobile intentionally has a welcome stop and a combined family stop (5s each). Bride side leads with bride's family. Both sides' full family details remain present on this page in ALL versions. |
+| 6. Countdown | Royal sunset terrace, ornate clock, golden particles, live Nepal-time clock hands and dynamic days/hours/minutes/seconds to 10 February 2027 10 AM Nepal time; “Every passing second brings us closer to forever”. Mobile one 5s countdown stop; dedicated portrait artwork. |
+| 7. Our Story | “Our Story”, “A journey to forever”, central muted 20s portrait reel (`assets/story-couple.mp4?v=b75e61f3`) and eight original photos in two sets of four: Pic1–4 for first ten seconds and Pic5–8 after 10s. Photos/reel reveal together; video preloads during countdown. Website waits for playback and scrolls onward when finished. Original written story remains deliberately hidden in HTML/API; do not expose it or treat its full stops as visible text. |
+| 8. Celebrations | Five static illustrated event scenes, each 5s (including Mayra, Ring Ceremony & Sangeet Night, Haldi Carnival, Varmala & Reception and Phera). No extra playback tabs/dots/controls. Final mobile Haldi and Sangeet artwork with baked titles uses `celebration-haldi-final-mobile.webp` and `celebration-sangeet-final-mobile.webp`; fallback/desktop assets unchanged. |
+| 9. Venue | “The Wedding Destination”, Hotel Siddhartha Vilasa, Bhairahawa, Nepal, dates and Get Directions. Five venue photos in white mosaic, simultaneous 0–2s fade-in, details begin at 3s and final 1.8s hold (may extend slightly for music fade); Google Maps link. No separate couple picture in mosaic. |
+| 10. Forever | “Forever starts here” (no full stop), With love, couple names (bride variant reverses), both sets of parents (bride variant bride-first), hashtag, walking avatars. No final avatar fade or hide; retains final frame until transition. Walking clip approximately 8s. |
+| 11. Final invitation | “We Await Your Gracious Presence”, invitation sentence, family-specific sign-off/hosts, Share Invitation, Save as PDF, Replay Invitation and repeated destination/date/directions. Main retains both family columns. See exact variant rules below. |
+
+Guest tour scrolls automatically, pauses on manual navigation/touch and resumes from current viewport after 3 seconds of inactivity. Manual story/venue media starts after 180ms of settling. Reduced-motion preference disables guided animation. Replay bypasses the initial Begin the Experience screen, resets media/scene state and returns to the royal avatar welcome. Optional API gallery exists but default is empty (Our Memories hidden). Guest copy is read from fallback HTML and, where available, `/api/content`; custom stored content may supersede fallback values.
+
+### Confirmed wedding details and current text
+- Sahil Agrawal: son of Deepak Agrawal & Rashmi Agrawal; grandson of Late Ram Bilas Agrawal & Gayatri Devi Agrawal.
+- Ujala Bhojania: daughter of Shyam Sundar Bhojania & Priti Bhojania; granddaughter of Late Biharilal Bhojania & Late Geeta Devi Bhojania.
+- Wedding: 10–11 February 2027, Hotel Siddhartha Vilasa, Bhairahawa, Nepal. All event times are Nepal local time.
+| Date | Time | Event |
+|---|---|---|
+| 10 Feb 2027 | 10 AM | Mayra |
+| 10 Feb 2027 | 6 PM | Ring Ceremony & Sangeet Night |
+| 11 Feb 2027 | 10 AM | Haldi Carnival |
+| 11 Feb 2027 | 6 PM | Varmala & Reception |
+| 11 Feb 2027 | 11 PM | Phera |
+
+Welcome poetry (no full stops):
+- Two souls, brought together by destiny
+- Two families, united by love
+- A thousand little moments, leading to one beautiful forever
+- With hearts full of joy, we invite you to celebrate this special beginning with us
+
+Final invitation sentence: “As we embark on this beautiful journey of togetherness, we invite you to grace our celebrations with your presence and shower us with your love and blessings”
+
+### Variant-specific final page
+| | Combined | Groom | Bride |
+|---|---|---|---|
+| Couple ordering in opening/cover/intro/Forever | Sahil & Ujala | Sahil & Ujala | Ujala & Sahil |
+| Final-page primary name | Sahil & Ujala | Gayatri Devi Agrawal | Sitaram Bhojania |
+| Groom family list | Deepak & Rashmi Agrawal; Bharat & Sudha Agrawal; Prakash & Anju Agrawal | Bharat & Sudha Agrawal; Prakash & Anju Agrawal | None |
+| Bride family list | Shyam Sundar & Priti Bhojania; Sitaram & Lalita Devi Bhojania | None | Sitaram & Lalita Devi Bhojania |
+| Final family footer | The Kadambiya & Bhojania Families | The Kadambiya Family | The Bhojania Family |
+
+### Current WhatsApp invitation messages
+Shared opening:
+```text
+Two hearts
+Two families
+One beautiful forever ❤️
+```
+Combined body: “With immense joy and the blessings of the Almighty, we invite you and your family to join us in celebrating our wedding”
+Groom body: “With immense joy and the blessings of the Almighty, we invite you and your family to celebrate the wedding of our beloved Sahil & Ujala”
+Bride body: “With immense joy and the blessings of the Almighty, we invite you and your family to celebrate the wedding of our beloved Ujala & Sahil”
+All versions then: “We look forward to your gracious presence and blessings”
+Combined sign-off: With love, / Sahil & Ujala. Groom sign-off: With warm regards, / Deepak Agrawal / Rashmi Agrawal. Bride sign-off: With warm regards, / Shyam Sundar Bhojania / Priti Bhojania. Each slash indicates a new line in the actual message, not a literal slash or period. Each ends with #FromTrekToUS and its own invitation URL. The combined invitation is from the couple, NOT the families.
+- Share Invitation uses a single text+URL payload for native share and WhatsApp fallback; direct-link sharing produces thumbnail only (user approved). Combined/groom use `assets/wedding-share-preview-groom-v3.jpg` (640×640, 55,991 bytes); bride uses `assets/wedding-share-preview-bride-v3.jpg` (640×640, 60,128 bytes) with bride-first OG/Twitter title and alt text. Compact HTML for explicit WhatsApp/Facebook preview crawlers; normal browsers receive full invitation; `view=full` bypass; user-agent cache separation and immutable versioned JPEGs. WhatsApp caching/preview latency is externally controlled.
+- Save as PDF downloads the original 6-page `assets/wedding-invitation.pdf?v=c87cc866`. Do not assume this file was updated in recent web-only changes.
+
+### Latest music design (all three websites)
+| Chapter | Track / asset | Music behavior |
+|---|---|---|
+| Royal entrance and Ganesha | Aaj Sajeya — `assets/wedding-royal.mp3` | Starts after Begin the Experience or replay; from start of supplied asset. |
+| Cover, Welcome, Countdown, Our Story | Ishq Hai — `assets/wedding-background.mp3` | Supplied track trimmed 37s; player starts at additional 3s offset into that asset. At logo reveal: original 2.5s equal-power crossfade from Aaj Sajeya, overlap intentional and unchanged. |
+| Celebrations and Venue | Shubhaarambh — `assets/wedding-celebrations.mp3` | Supplied track trimmed 42.5s. Ishq Hai fades to complete silence on previous page, then Shubhaarambh begins only at Celebrations boundary. NO overlap. |
+| Forever and final invitation | Kudmayi — `assets/wedding-forever.mp3` | Supplied track trimmed first 10s. Shubhaarambh fades to complete silence on Venue, then Kudmayi begins only at Forever boundary. NO overlap. |
+
+- Both outgoing sequential fades are NOW **2 seconds** (`chapterFadeMs=2000`, updated from 1.5s at user request); fade starts at existing cues: near last 1.5s of the story reel and when venue details reveal during final hold. The guide waits for silence before advancing, so the outgoing scene may hold briefly longer. New tracks start at normal gain on their own chapter, not concurrently.
+- Existing chapter boundary: section top reaches 45% of viewport. Manual scrolling fades by forward proximity; rapid jumps stop the old player before starting next, so there is never simultaneous audible playback in the two later transitions. Manual interruption can restore outgoing track.
+- Volume 45% when browser permits. Final page: hold for 3 seconds then fade linearly for 5 seconds, stop after 8 seconds. Opening overlap, final fade, existing source audio, shared speaker toggle, visibility pause/resume, autoplay gesture priming and replay reset preserved. Do not alter song files to change these timing settings.
+
+### Latest corrections, tests and open verification
+- 29 Dec: iPhone blue horizontal background behind both avatar videos corrected using packed side-by-side H.264 RGB/alpha (`avatar-motion-ios-alpha-v1.mp4`, `forever-walk-ios-alpha-v1.mp4`) and WebGL/Canvas2D reconstruction. Android/desktop retain original transparent WebM. User confirmed physical iPhone and Android testing passed. Combined version inherits all fixes.
+- 29 Dec: combined invite sharing authored by Sahil and Ujala, not families. All three optimized previews and crawler HTML in parity.
+- 31 Dec: removed English full stops in visible HTML text, WhatsApp messages, social descriptions and Ganesha alt description; dynamically published welcome/event/gallery copy normalized. Welcome heading uses em dash; WhatsApp opening three lines separate. Hidden Our Story text is intentionally unchanged; no technical URLs, filenames, code punctuation or Hindi shloka punctuation altered. Ganesha baked-in terminal period separately corrected in v3 artwork after user reported remaining period. Other raster artwork and downloadable PDF have not been comprehensively audited for embedded punctuation.
+- 31 Dec: changed only two later music transitions from overlapping crossfades to fully sequential outgoing fades and extended 1.5s to 2s. Latest source changes committed. Mocked timing tests passed for previous 1.5s implementation (no overlap, manual/quick skip, interruption, replay and final fade); 2s adjustment syntax checked; source confirms existing await and untouched opening/final settings.
+- Snapshot verification: rendered all three variants using latest middleware and source. Confirmed correct family/host names, exact distinct share messages, preview image references and inline JavaScript syntax. This is source-level verification, NOT a live deployment or real-device visual/audio test. Cloudflare release status, latest Ganesha crop and music behavior on real iPhone/Android remain to be retested. Browser audio volume limitations may affect fades.
+- No known user-requested feature work pending beyond their ongoing refinements. Do not claim actual Cloudflare deployment, website-device success or secure admin/KV configuration without verification. Admin/PDF personalization and domain options remain historical/deferred unless the user requests them. Existing website-use rights for supplied songs/assets must be ensured by user.
+
+### Recent implementation commit references
+- Full-stop cleanup: `6aee96b51e84f2b0a3396dc3676be3f5dde3d083`
+- Ganesha artwork v3: `df16eb7b33760a0fc2a54266a3ae4ebcef9046a4`
+- Sequential chapter music: `61c7fb7fe923c4789b14df98690c40425c1fd35d`
+- Outgoing fade 2s: `82f42feca37c146e1e2d3064c2483b4cd9a25efa`
+
+---
+
+## Historical project log (earlier decisions may be superseded by the snapshot above)
 
 ## Continuation instructions
 Read this file and current index.html before changing anything. Latest explicit user decisions override earlier questionnaire answers. Work one section at a time; preserve approved sections. Update this file after significant changes. Do not ask the original questionnaire again. Distinguish committed code from deployed/visually verified behavior.
