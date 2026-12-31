@@ -968,7 +968,7 @@ const base=document.getElementById('weddingAudio'),toggle=document.getElementByI
 foreverTrack.preload='auto';foreverTrack.loop=true;foreverTrack.setAttribute('aria-hidden','true');document.body.append(foreverTrack);
 royal.preload='auto';royal.loop=true;royal.setAttribute('aria-hidden','true');document.body.append(royal);
 fest.preload='auto';fest.loop=true;fest.setAttribute('aria-hidden','true');document.body.append(fest);
-const players=[base,fest,royal,foreverTrack],volume=.45,fadeMs=2500,chapterFadeMs=1500,romanceOffset=3,finalHold=3000,finalFade=5000,finalDuration=finalHold+finalFade;
+const players=[base,fest,royal,foreverTrack],volume=.45,fadeMs=2500,chapterFadeMs=2000,romanceOffset=3,finalHold=3000,finalFade=5000,finalDuration=finalHold+finalFade;
 let current=royal,wanted=royal,royalFailed=false,foreverFailed=false,userMuted=false,pageAway=false,started=false,available=false,frame=0,version=0,requested=false,finalEnded=false,finalProgress=0,finalFrame=0,finalStamp=null,inFinal=false,romanceReady=false,priming=false,primeVersion=0,departure=null;
 const inactive=()=>document.hidden||pageAway;
 const allowed=()=>started&&(romanceReady||!royalFailed)&&!userMuted&&!inactive()&&!finalEnded;
